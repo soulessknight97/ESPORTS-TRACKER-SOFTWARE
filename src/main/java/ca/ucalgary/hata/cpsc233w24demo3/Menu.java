@@ -7,13 +7,12 @@ package ca.ucalgary.hata.cpsc233w24demo3; /**
  * 03/20/2024
  *
  */
-
-import Core.comparators.GamePlayerCountComparator;
-import Core.objects.Game;
-import Core.objects.GameAndPlayer;
-import Core.objects.Player;
-import Core.util.FileLoader;
-import Core.util.FileSaver;
+import ca.ucalgary.hata.cpsc233w24demo3.objects.Game;
+import ca.ucalgary.hata.cpsc233w24demo3.objects.GameAndPlayer;
+import ca.ucalgary.hata.cpsc233w24demo3.comparators.GamePlayerCountComparator;
+import ca.ucalgary.hata.cpsc233w24demo3.objects.Player;
+import ca.ucalgary.hata.cpsc233w24demo3.util.FileLoader;
+import ca.ucalgary.hata.cpsc233w24demo3.util.FileSaver;
 
 import java.io.File;
 import java.util.*;

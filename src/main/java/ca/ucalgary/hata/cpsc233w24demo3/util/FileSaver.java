@@ -8,10 +8,9 @@ package ca.ucalgary.hata.cpsc233w24demo3.util;
  * 03/20/2024
  *
  */
-import Core.Data;
-import ca.ucalgary.hata.cpsc233w24demo3.objects.Game;
+
+import ca.ucalgary.hata.cpsc233w24demo3.Data;
 import ca.ucalgary.hata.cpsc233w24demo3.objects.GameAndPlayer;
-import ca.ucalgary.hata.cpsc233w24demo3.objects.Player;
 
 import java.io.File;
 import java.io.FileWriter;
