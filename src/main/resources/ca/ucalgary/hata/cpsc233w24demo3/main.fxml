@@ -15,15 +15,15 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.hata.cpsc233w24demo3.HelloController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.hata.cpsc233w24demo3.MainController">
    <top>
       <MenuBar prefWidth="643.0" BorderPane.alignment="CENTER">
         <menus>
           <Menu mnemonicParsing="false" text="File">
             <items>
-                  <MenuItem mnemonicParsing="false" text="Load" />
-                  <MenuItem mnemonicParsing="false" text="Save" />
-              <MenuItem mnemonicParsing="false" text="Close" />
+                  <MenuItem mnemonicParsing="false" onAction="#load" text="Load" />
+                  <MenuItem mnemonicParsing="false" onAction="#save" text="Save" />
+              <MenuItem mnemonicParsing="false" onAction="#close" text="Close" />
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Edit">
@@ -33,7 +33,7 @@
           </Menu>
           <Menu mnemonicParsing="false" text="Help">
             <items>
-              <MenuItem mnemonicParsing="false" text="About" />
+              <MenuItem mnemonicParsing="false" onAction="#about" text="About" />
             </items>
           </Menu>
         </menus>
@@ -47,29 +47,29 @@
                   <Font name="System Bold" size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="gameNameTextField" />
             <Label alignment="CENTER" prefHeight="20.0" prefWidth="297.0" text="Game Platform">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>
             </Label>
-            <CheckBox mnemonicParsing="false" text="PC">
+            <CheckBox fx:id="pcCheckBox" mnemonicParsing="false" text="PC">
                <font>
                   <Font name="System Italic" size="12.0" />
                </font>
             </CheckBox>
-            <CheckBox mnemonicParsing="false" text="Console" />
+            <CheckBox fx:id="consoleCheckBox" mnemonicParsing="false" text="Console" />
             <Label alignment="CENTER" prefHeight="20.0" prefWidth="156.0" text="Game PlatformType">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
             </Label>
-            <CheckBox mnemonicParsing="false" text="XBOX">
+            <CheckBox mnemonicParsing="false" text="XBOX" fx:id="xboxCheckBox">
                <font>
                   <Font name="System Italic" size="12.0" />
                </font>
             </CheckBox>
-            <CheckBox mnemonicParsing="false" text="PS5">
+            <CheckBox fx:id="ps5CheckBox" mnemonicParsing="false" text="PS5">
                <font>
                   <Font name="System Italic" size="12.0" />
                </font>
@@ -79,48 +79,48 @@
                   <Font name="System Bold" size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="gameVersionTextField" />
             <Label alignment="CENTER" prefHeight="17.0" prefWidth="267.0" text="Player Name">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="playerNameTextField" />
             <Label alignment="CENTER" prefHeight="20.0" prefWidth="192.0" text="Record Holder">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>
             </Label>
-            <RadioButton contentDisplay="CENTER" mnemonicParsing="false" prefHeight="17.0" prefWidth="0.0" />
+            <RadioButton fx:id="recordRadioButton" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="17.0" prefWidth="0.0" />
             <Label alignment="CENTER" prefHeight="17.0" prefWidth="200.0" text="Player ID">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="playerIDTextField" />
             <Label alignment="CENTER" prefHeight="17.0" prefWidth="218.0" text="Player Rank">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>
             </Label>
-            <TextField />
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" text="Add Record" />
+            <TextField fx:id="playerRankTextField" />
+            <Button mnemonicParsing="false" onAction="#addRecord" prefHeight="25.0" prefWidth="104.0" text="Add Record" />
          </children>
       </VBox>
    </left>
    <right>
       <VBox prefHeight="841.0" prefWidth="170.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="176.0" text="Game and Player" />
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="178.0" text="Game Only" />
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="178.0" text="Player Only" />
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="257.0" text="Search player info" />
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="202.0" text="Remove Specific player info" />
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="186.0" text="Top Players Certain Game " />
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="177.0" text="Filter with game version" />
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="209.0" text="Filter using platform" />
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="199.0" text="filter using player ID" />
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="207.0" text="Clear All data" />
+            <Button mnemonicParsing="false" onAction="#gameAndPlayer" prefHeight="25.0" prefWidth="176.0" text="Game and Player" />
+            <Button mnemonicParsing="false" onAction="#gameOnly" prefHeight="25.0" prefWidth="178.0" text="Game Only" />
+            <Button mnemonicParsing="false" onAction="#playerOnly" prefHeight="25.0" prefWidth="178.0" text="Player Only" />
+            <Button mnemonicParsing="false" onAction="#searchPlayerInfo" prefHeight="25.0" prefWidth="257.0" text="Search player info" />
+            <Button mnemonicParsing="false" onAction="#removePlayerInfo" prefHeight="25.0" prefWidth="202.0" text="Remove Specific player info" />
+            <Button mnemonicParsing="false" onAction="#topPlayersCertainGame" prefHeight="25.0" prefWidth="186.0" text="Top Players Certain Game " />
+            <Button mnemonicParsing="false" onAction="#filterGameVersion" prefHeight="25.0" prefWidth="177.0" text="Filter with game version" />
+            <Button mnemonicParsing="false" onAction="#filterPlatform" prefHeight="25.0" prefWidth="209.0" text="Filter using platform" />
+            <Button mnemonicParsing="false" onAction="#filterPlayerID" prefHeight="25.0" prefWidth="199.0" text="filter using player ID" />
+            <Button mnemonicParsing="false" onAction="#clearAllData" prefHeight="25.0" prefWidth="207.0" text="Clear All data" />
          </children>
       </VBox>
    </right>
@@ -136,7 +136,7 @@
                     <content>
                       <AnchorPane prefHeight="1040.0" prefWidth="803.0">
                            <children>
-                              <Label layoutX="85.0" layoutY="92.0" text="Label" />
+                              <Label fx:id="gameLabel" layoutX="85.0" layoutY="92.0" text="Label" />
                            </children>
                         </AnchorPane>
                     </content>
@@ -149,7 +149,7 @@
                     <content>
                       <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="1040.0" prefWidth="823.0">
                            <children>
-                              <Label layoutX="86.0" layoutY="100.0" text="Label" />
+                              <Label fx:id="playerLabel" layoutX="86.0" layoutY="100.0" text="Label" />
                            </children>
                         </AnchorPane>
                     </content>
