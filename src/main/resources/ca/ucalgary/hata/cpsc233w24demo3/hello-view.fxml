@@ -1,19 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="883.0" prefWidth="908.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1080.0" prefWidth="1920.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.hata.cpsc233w24demo3.HelloController">
    <top>
       <MenuBar prefWidth="643.0" BorderPane.alignment="CENTER">
         <menus>
@@ -40,13 +42,67 @@
    <left>
       <VBox prefHeight="784.0" prefWidth="131.0" BorderPane.alignment="CENTER">
          <children>
+            <Label alignment="CENTER" prefHeight="17.0" prefWidth="168.0" text="Game Name" textAlignment="CENTER">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
             <TextField />
+            <Label alignment="CENTER" prefHeight="20.0" prefWidth="297.0" text="Game Platform">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <CheckBox mnemonicParsing="false" text="PC">
+               <font>
+                  <Font name="System Italic" size="12.0" />
+               </font>
+            </CheckBox>
+            <CheckBox mnemonicParsing="false" text="Console" />
+            <Label alignment="CENTER" prefHeight="20.0" prefWidth="156.0" text="Game PlatformType">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <CheckBox mnemonicParsing="false" text="XBOX">
+               <font>
+                  <Font name="System Italic" size="12.0" />
+               </font>
+            </CheckBox>
+            <CheckBox mnemonicParsing="false" text="PS5">
+               <font>
+                  <Font name="System Italic" size="12.0" />
+               </font>
+            </CheckBox>
+            <Label alignment="CENTER" prefHeight="17.0" prefWidth="310.0" text="Game Version">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
             <TextField />
+            <Label alignment="CENTER" prefHeight="17.0" prefWidth="267.0" text="Player Name">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
             <TextField />
+            <Label alignment="CENTER" prefHeight="20.0" prefWidth="192.0" text="Record Holder">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <RadioButton contentDisplay="CENTER" mnemonicParsing="false" prefHeight="17.0" prefWidth="0.0" />
+            <Label alignment="CENTER" prefHeight="17.0" prefWidth="200.0" text="Player ID">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
             <TextField />
-            <TextField />
-            <TextField />
-            <TextField />
+            <Label alignment="CENTER" prefHeight="17.0" prefWidth="218.0" text="Player Rank">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
             <TextField />
             <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="104.0" text="Add Record" />
          </children>
@@ -58,6 +114,8 @@
             <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="176.0" text="Game and Player" />
             <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="178.0" text="Game Only" />
             <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="178.0" text="Player Only" />
+            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="257.0" text="Search player info" />
+            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="202.0" text="Remove Specific player info" />
             <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="186.0" text="Top Players Certain Game " />
             <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="177.0" text="Filter with game version" />
             <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="209.0" text="Filter using platform" />
@@ -74,9 +132,9 @@
         <items>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="356.0" prefWidth="209.0">
                <children>
-                  <ScrollPane layoutX="-5.0" prefHeight="837.0" prefWidth="300.0">
+                  <ScrollPane layoutX="-5.0" prefHeight="1037.0" prefWidth="802.0">
                     <content>
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="837.0" prefWidth="299.0">
+                      <AnchorPane prefHeight="1040.0" prefWidth="803.0">
                            <children>
                               <Label layoutX="85.0" layoutY="92.0" text="Label" />
                            </children>
@@ -87,9 +145,9 @@
             </AnchorPane>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="356.0" prefWidth="196.0">
                <children>
-                  <ScrollPane prefHeight="837.0" prefWidth="305.0">
+                  <ScrollPane prefHeight="1037.0" prefWidth="819.0">
                     <content>
-                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="838.0" prefWidth="304.0">
+                      <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="1040.0" prefWidth="823.0">
                            <children>
                               <Label layoutX="86.0" layoutY="100.0" text="Label" />
                            </children>
