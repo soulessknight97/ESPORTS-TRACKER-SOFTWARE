@@ -111,16 +111,16 @@
    <right>
       <VBox prefHeight="841.0" prefWidth="170.0" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" onAction="#gameAndPlayer" prefHeight="25.0" prefWidth="176.0" text="Game and Player" />
-            <Button mnemonicParsing="false" onAction="#gameOnly" prefHeight="25.0" prefWidth="178.0" text="Game Only" />
-            <Button mnemonicParsing="false" onAction="#playerOnly" prefHeight="25.0" prefWidth="178.0" text="Player Only" />
-            <Button mnemonicParsing="false" onAction="#searchPlayerInfo" prefHeight="25.0" prefWidth="257.0" text="Search player info" />
-            <Button mnemonicParsing="false" onAction="#removePlayerInfo" prefHeight="25.0" prefWidth="202.0" text="Remove Specific player info" />
-            <Button mnemonicParsing="false" onAction="#topPlayersCertainGame" prefHeight="25.0" prefWidth="186.0" text="Top Players Certain Game " />
-            <Button mnemonicParsing="false" onAction="#filterGameVersion" prefHeight="25.0" prefWidth="177.0" text="Filter with game version" />
-            <Button mnemonicParsing="false" onAction="#filterPlatform" prefHeight="25.0" prefWidth="209.0" text="Filter using platform" />
-            <Button mnemonicParsing="false" onAction="#filterPlayerID" prefHeight="25.0" prefWidth="199.0" text="filter using player ID" />
-            <Button mnemonicParsing="false" onAction="#clearAllData" prefHeight="25.0" prefWidth="207.0" text="Clear All data" />
+            <Button fx:id="gameAndPlayerButton" mnemonicParsing="false" onAction="#gameAndPlayer" prefHeight="25.0" prefWidth="176.0" text="Game and Player" />
+            <Button fx:id="gameOnlyButton" mnemonicParsing="false" onAction="#gameOnly" prefHeight="25.0" prefWidth="178.0" text="Game Only" />
+            <Button fx:id="playerOnlyButton" mnemonicParsing="false" onAction="#playerOnly" prefHeight="25.0" prefWidth="178.0" text="Player Only" />
+            <Button fx:id="searchPlayerInfoButton" mnemonicParsing="false" onAction="#searchPlayerInfo" prefHeight="25.0" prefWidth="257.0" text="Search player info" />
+            <Button fx:id="removePlayerButton" mnemonicParsing="false" onAction="#removePlayerInfo" prefHeight="25.0" prefWidth="202.0" text="Remove Specific player info" />
+            <Button fx:id="topPlayersButton" mnemonicParsing="false" onAction="#topPlayersCertainGame" prefHeight="25.0" prefWidth="186.0" text="Top Players Certain Game " />
+            <Button fx:id="filterGameVersionButton" mnemonicParsing="false" onAction="#filterGameVersion" prefHeight="25.0" prefWidth="177.0" text="Filter with game version" />
+            <Button fx:id="filterPlatformButton" mnemonicParsing="false" onAction="#filterPlatform" prefHeight="25.0" prefWidth="209.0" text="Filter using platform" />
+            <Button fx:id="filterPlayerIDButton" mnemonicParsing="false" onAction="#filterPlayerID" prefHeight="25.0" prefWidth="199.0" text="filter using player ID" />
+            <Button fx:id="clearAllDataButton" mnemonicParsing="false" onAction="#clearAllData" prefHeight="25.0" prefWidth="207.0" text="Clear All data" />
          </children>
       </VBox>
    </right>

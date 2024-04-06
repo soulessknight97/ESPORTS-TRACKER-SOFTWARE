@@ -2,13 +2,20 @@ package ca.ucalgary.hata.cpsc233w24demo3;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 public class MainController {
 
+    public Button gameAndPlayerButton;
+    public Button gameOnlyButton;
+    public Button playerOnlyButton;
+    public Button searchPlayerInfoButton;
+    public Button removePlayerButton;
+    public Button topPlayersButton;
+    public Button filterGameVersionButton;
+    public Button filterPlatformButton;
+    public Button filterPlayerIDButton;
+    public Button clearAllDataButton;
     @FXML
     private CheckBox consoleCheckBox;
 
