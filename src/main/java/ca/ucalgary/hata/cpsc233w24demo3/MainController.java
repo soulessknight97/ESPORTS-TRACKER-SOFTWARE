@@ -4,6 +4,8 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+import java.util.Optional;
+
 public class MainController {
 
     public Button gameAndPlayerButton;
@@ -54,7 +56,20 @@ public class MainController {
 
     @FXML
     void about(ActionEvent event) {
+        // Create an alert of type INFORMATION
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        // Set the header text
+        alert.setHeaderText("Message");
+        // Set the title
+        alert.setTitle("About");
+        // Set the content text with information about the application
+        alert.setContentText(" Demo 3 of the E-SPORTS TRACKER\n Tutorial 14(All three of us)\n John Vu 30204314\n Hamza Ata 30227411\n Martin Van 10130563\n");
 
+        // Show alert and wait for the user's response
+        Optional<ButtonType> result = alert.showAndWait();
+
+        // Initialize default button type as CANCEL
+        ButtonType button = ButtonType.CANCEL;
     }
 
     @FXML
