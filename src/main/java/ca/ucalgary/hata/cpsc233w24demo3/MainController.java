@@ -21,6 +21,7 @@ public class MainController {
     public Button filterPlayerIDButton;
     public Button clearAllDataButton;
     public BorderPane MenuPage;
+    public Label outputLabel;
     @FXML
     private CheckBox consoleCheckBox;
 
