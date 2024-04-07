@@ -234,25 +234,25 @@ public class MainController {
 
     @FXML
     void filterGameVersion(ActionEvent event) {
-        outputLabel.setText("THIS BUTTON IS WORKING");
+        outputLabel.setText("THIS BUTTON IS WORKING FilterGameVersion");
 
     }
 
     @FXML
     void filterPlatform(ActionEvent event) {
-        outputLabel.setText("THIS BUTTON IS WORKING");
+        outputLabel.setText("THIS BUTTON IS WORKING FilterPlatform");
 
     }
 
     @FXML
     void filterPlayerID(ActionEvent event) {
-        outputLabel.setText("THIS BUTTON IS WORKING");
+        outputLabel.setText("THIS BUTTON IS WORKING FilterPlayerID");
 
     }
 
     @FXML
     void gameAndPlayer(ActionEvent event) {
-        outputLabel.setText("THIS BUTTON IS WORKING");
+        outputLabel.setText("THIS BUTTON IS WORKING GameAndPlayer");
         viewRecords();
     }
 
