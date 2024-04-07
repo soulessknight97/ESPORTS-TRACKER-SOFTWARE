@@ -479,21 +479,28 @@ public class MainController {
     ///needs to be tested
     @FXML
     void topPlayersCertainGame(ActionEvent event) {
-        // Get the player counts for each game from the Data class
-        HashMap<String, Integer> gamePlayerCounts = data.getGamesWithPlayerCounts();
-        //convert the hashMap to an ArrayList
-        ArrayList<String> games = new ArrayList<>(gamePlayerCounts.keySet());
-        //using the GamePlayerCountComparator (custom comparator)
-        Collections.sort(games, new GamePlayerCountComparator(gamePlayerCounts));
+        try {
+            // Get the player counts for each game from the Data class
+            HashMap<String, Integer> gamePlayerCounts = data.getGamesWithPlayerCounts();
+            //convert the hashMap to an ArrayList
+            ArrayList<String> games = new ArrayList<>(gamePlayerCounts.keySet());
+            //using the GamePlayerCountComparator (custom comparator)
+            Collections.sort(games, new GamePlayerCountComparator(gamePlayerCounts));
 
-        // Initialize StringBuilder
-        StringBuilder sb = new StringBuilder();
-        // Loop through each game in the sorted list of games
-        for (String gameName: games){
-            sb.append(String.format("Game: %s , Players: %d%n", gameName, gamePlayerCounts.get(gameName)));
+            // Initialize StringBuilder
+            StringBuilder sb = new StringBuilder();
+            // Loop through each game in the sorted list of games
+            for (String gameName: games){
+                sb.append(String.format("Game: %s , Players: %d%n", gameName, gamePlayerCounts.get(gameName)));
+            }
+            // set this to a label of choice, i put it as Player Label as a placeholder
+            displayRecords.setText(sb.toString());
+            outputLabel.setTextFill(Color.GREEN);
+            outputLabel.setText("Successfully loaded top players for certain game data.");
+        } catch (Exception e) {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Failed to load top players for certain game data. Error: " + e.getMessage());
         }
-        // set this to a label of choice, i put it as Player Label as a placeholder
-        displayRecords.setText(sb.toString());
     }
 
 }
