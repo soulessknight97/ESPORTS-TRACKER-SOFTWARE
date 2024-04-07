@@ -2,8 +2,10 @@ package ca.ucalgary.hata.cpsc233w24demo3;
 
 import ca.ucalgary.hata.cpsc233w24demo3.comparators.GameAndPlayerComparator;
 import ca.ucalgary.hata.cpsc233w24demo3.comparators.GameComparator;
+import ca.ucalgary.hata.cpsc233w24demo3.comparators.PlayerComparator;
 import ca.ucalgary.hata.cpsc233w24demo3.objects.Game;
 import ca.ucalgary.hata.cpsc233w24demo3.objects.GameAndPlayer;
+import ca.ucalgary.hata.cpsc233w24demo3.objects.Player;
 import ca.ucalgary.hata.cpsc233w24demo3.util.FileLoader;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -19,6 +21,11 @@ import java.util.ArrayList;
 import java.util.Optional;
 
 
+    /**
+     * Load a file
+     *
+     * Johnathan Hudson
+     */
 public class MainController {
 
     private static Data data;
@@ -173,52 +180,37 @@ public class MainController {
 
     @FXML
     void gameAndPlayer(ActionEvent event) {
-
+        viewRecords();
     }
+
+        ///VIEW RECORDS
+        private void viewRecords() {
+            ArrayList <GameAndPlayer> gameAndPlayerList = data.getGameAndPlayerList();
+            gameAndPlayerList.sort(new GameAndPlayerComparator());
+            viewRecords(gameAndPlayerList);
+        }
+
+        private void viewRecords(ArrayList<GameAndPlayer> gameAndPlayerList) {
+            StringBuilder sb = new StringBuilder();
+            // Print the header for the game records
+            sb.append(GAME_HEADER);
+            // Print a separator line
+            sb.append(GAME_SEP);
+            sb.append("\n");
+            // Loop through each game record in the list of game records
+            for (GameAndPlayer a : data.getGameAndPlayerList()) {
+                // Print a new line for each game record
+                sb.append("\n");
+                // Print the details of the game record, including game name, platform, platform type, version, player name, player record, player ID, and player rank
+                sb.append(String.format(GAME_NAME_FORMAT, a.getGame().getGameName(), a.getGame().getGamePlatform(), a.getGame().getGamePlatformType(), a.getGame().getGameVersion(), a.getPlayer().getPlayerName(), a.getPlayer().isPlayerRecord(), a.getPlayer().getPlayerID(), a.getPlayer().getPlayerRank()));
+            }
+            RecordLabel.setText(sb.toString());
+        }
+
 
     @FXML
     void gameOnly(ActionEvent event) {
-
-    }
-    /**
-     * Load a file
-     *
-     * Johnathan Hudson
-     */
-    void load(ActionEvent event) {
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Load a File");
-        fileChooser.setInitialDirectory(new File("."));
-        fileChooser.setInitialFileName("data.csv");
-        File file = fileChooser.showOpenDialog(new Stage());
-        load(file);
-        viewRecords();
         viewGames();
-        viewPlayers();
-        }
-
-        ///VIEW RECORDS
-    private void viewRecords() {
-        ArrayList <GameAndPlayer> gameAndPlayerList = data.getGameAndPlayerList();
-        gameAndPlayerList.sort(new GameAndPlayerComparator());
-        viewRecords(gameAndPlayerList);
-    }
-
-    private void viewRecords(ArrayList<GameAndPlayer> gameAndPlayerList) {
-        StringBuilder sb = new StringBuilder();
-        // Print the header for the game records
-        sb.append(GAME_HEADER);
-        // Print a separator line
-        sb.append(GAME_SEP);
-        sb.append("\n");
-        // Loop through each game record in the list of game records
-        for (GameAndPlayer a : data.getGameAndPlayerList()) {
-            // Print a new line for each game record
-            sb.append("\n");
-            // Print the details of the game record, including game name, platform, platform type, version, player name, player record, player ID, and player rank
-            sb.append(String.format(GAME_NAME_FORMAT, a.getGame().getGameName(), a.getGame().getGamePlatform(), a.getGame().getGamePlatformType(), a.getGame().getGameVersion(), a.getPlayer().getPlayerName(), a.getPlayer().isPlayerRecord(), a.getPlayer().getPlayerID(), a.getPlayer().getPlayerRank()));
-        }
-        RecordLabel.setText(sb.toString());
     }
     //VIEW GAME ONLY
 
@@ -245,7 +237,21 @@ public class MainController {
         gameLabel.setText(sb.toString());
     }
 
-    ///VIEW PLAYER ONLY
+
+void load(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Load a File");
+        fileChooser.setInitialDirectory(new File("."));
+        fileChooser.setInitialFileName("data.csv");
+        File file = fileChooser.showOpenDialog(new Stage());
+        load(file);
+        viewRecords();
+        viewGames();
+        viewPlayers();
+        }
+
+
+
 
 
     ///LOAD
@@ -267,8 +273,31 @@ public class MainController {
 
     @FXML
     void playerOnly(ActionEvent event) {
-
+        viewPlayers();
     }
+        ///VIEW PLAYER ONLY
+        private void viewPlayers() {
+            ArrayList<Player> playerOnlyList = data.getPlayerOnlyList();
+            playerOnlyList.sort(new PlayerComparator());
+            viewPlayers(playerOnlyList);
+        }
+
+        private void viewPlayers(ArrayList<Player> playerOnlyList) {
+            StringBuilder sb = new StringBuilder();
+            // Print the header for the players
+            sb.append(PLAYER_ONLY_HEADER);
+            // Print a separator line
+            sb.append(PLAYER_ONLY_SEP);
+            sb.append("\n");
+            // Loop through each player in the list of players
+            for (Player player : playerOnlyList) {
+                // Print the details of the player in a new line
+                // The details include player name, record, ID, and rank
+                sb.append(String.format(PLAYER_ONLY_NAME_FORMAT + "%n", player.getPlayerName(), player.isPlayerRecord(), player.getPlayerID(), player.getPlayerRank()));
+            }
+            playerLabel.setText(sb.toString());
+        }
+
 
     @FXML
     void removePlayerInfo(ActionEvent event) {
