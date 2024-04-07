@@ -158,7 +158,18 @@ public class MainController {
      */
     @FXML
     void close(ActionEvent event) {
-        Platform.exit();
+        // Create a confirmation dialog alert to ensure that the user really wants to quit the application
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirmation"); // Title of the confirmation dialog
+        alert.setHeaderText("Are you sure you want to quit the application?"); // The main text to prompt the user
+        alert.setContentText("Any unsaved changes will be lost."); // Additional details
+
+        // Display alert and wait for the user's response
+        Optional<ButtonType> result = alert.showAndWait();
+        // Check if user pressed the "OK" button, if so, proceed to close the application
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            Platform.exit(); // Close the application
+        }
     }
 
     @FXML
