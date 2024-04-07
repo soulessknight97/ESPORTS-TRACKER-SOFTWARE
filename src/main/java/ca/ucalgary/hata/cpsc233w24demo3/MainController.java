@@ -173,6 +173,7 @@ public class MainController {
             outputLabel.setText("Data Not Cleared");
         }
     }
+        @FXML
         private void clearAllData() {
             data.clearData(); //Goes to the clearData() in data.class which clears all data stored in ArrayLists/HM/HS
             System.out.println("Your data has now been cleared");
@@ -274,6 +275,7 @@ public class MainController {
     }
 
 
+    @FXML
     void load(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load a File");

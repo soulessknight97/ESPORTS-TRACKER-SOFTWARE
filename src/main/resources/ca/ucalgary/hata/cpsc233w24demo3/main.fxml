@@ -16,8 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox fx:id="MenuPage" prefHeight="769.0" prefWidth="956.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.hata.cpsc233w24demo3.MainController">
+<VBox prefHeight="769.0" prefWidth="956.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.hata.cpsc233w24demo3.MainController">
    <children>
       <MenuBar prefHeight="11.0" prefWidth="1302.0">
         <menus>
