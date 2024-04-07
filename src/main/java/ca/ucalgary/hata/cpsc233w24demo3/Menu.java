@@ -163,17 +163,17 @@ public class Menu {
      *
      * @return The name of the game entered by the user.
      */
-    private static String getName() {
-        String name;
+    private static String getGameName() {
+        String gameName;
         do {
             // Ask the user to enter the game name
             System.out.println("Enter a new game name:");
             //get user input and convert it to uppercase
-            name = scanner.nextLine().trim().toUpperCase();
+            gameName = scanner.nextLine().trim().toUpperCase();
             // Repeat the process until the user enters a non-empty name
-        } while (name.isEmpty());
+        } while (gameName.isEmpty());
         // Return the entered name
-        return name;
+        return gameName;
     }
 
 
@@ -184,19 +184,18 @@ public class Menu {
      *
      * @return The platform of the game selected by the user. Returns "PC" if the user selects 1, "Console" if the user selects 2, and "Invalid selection" otherwise.
      */
-    private static String getPlatform() {
-        String platform;
-        int selection = 0;
-        while(selection != 1 && selection != 2){
+    private static String getGamePlatform() {
+        int gamePlatform = 0;
+        while(gamePlatform != 1 && gamePlatform != 2){
             // Ask the user to select the platform
             System.out.println("Press 1 for PC and 2 for console");
             // store the user's selection
-            selection = scanner.nextInt();
+            gamePlatform = scanner.nextInt();
         }
         // if the user selects 1, return "PC", if the user selects 2, return "Console", otherwise return "Invalid selection"
-        if (selection == 1) {
+        if (gamePlatform == 1) {
             return "PC";
-        } else if (selection == 2) {
+        } else if (gamePlatform == 2) {
             return "Console";
         }
         return "Invalid selection";
@@ -211,18 +210,18 @@ public class Menu {
      *
      * @return The platform type of the game selected by the user. Returns 1 if the user selects Xbox, 2 if the user selects PS5, and 0 if the user selects PC.
      */
-    private static int getPlatformType() {
-        int platformType = -1;
+    private static int getGamePlatformType() {
+        int gamePlatformType = -1;
         // Repeat the process until the user enters a valid platform type
-        while (platformType != 1 && platformType != 2 && platformType != 0){
+        while (gamePlatformType != 1 && gamePlatformType != 2 && gamePlatformType != 0){
             // Ask the user to enter the platform type
             System.out.println("Please enter the platform type, for xbox press 1 and for PS5 press 2 \n " +
                     "(if you selected PC in the previous option select 0)");
             // Read the user's selection
-            platformType = scanner.nextInt();
+            gamePlatformType = scanner.nextInt();
         }
         // Return the selected platform type
-        return platformType;
+        return gamePlatformType;
     }
 
     /**
@@ -233,11 +232,11 @@ public class Menu {
      *
      * @return The version of the game entered by the user.
      */
-    private static double getVersion() {
+    private static double getGameVersion() {
         System.out.println("Please enter the game version:");
         String input;
         while (true) {
-            input = scanner.nextLine(); // Assuming scanner is already defined
+            input = scanner.nextLine();
             // Skip the rest of the loop if the input is empty or whitespace and prompt again
             if (input.trim().isEmpty()) {
                 continue;
@@ -268,16 +267,16 @@ public class Menu {
      *
      * @return The name of the player entered by the user.
      */
-    private static String getName_Player() {
-        String name;
+    private static String getPlayerName() {
+        String playerName;
         System.out.println("Enter a new player name:");
         do {
             // Read the input from the user and remove any leading or trailing spaces
-            name = scanner.nextLine().trim();
+            playerName = scanner.nextLine().trim();
             // Repeat the process until the user enters a non-empty name
-        }while (name.isEmpty());
+        }while (playerName.isEmpty());
         // Return the entered name
-        return name;
+        return playerName;
     }
 
 
@@ -291,7 +290,7 @@ public class Menu {
      *
      * @return playerRecord - a boolean value if the player holds a record in the game.
      */
-    private static boolean getRecord_Player() {
+    private static boolean getPlayerRecord() {
         boolean playerRecord;
         do{
             // Ask the user if the player holds a record in the game
@@ -312,16 +311,16 @@ public class Menu {
      *
      * @return getplayerID - The ID of the player entered by the user.
      */
-    private static String getID_Player() {
-        String getplayerID = "";
+    private static String getPlayerID() {
+        String getPlayerID = "";
         System.out.println("Please enter a 5 digit player ID");
         do{
             // Read the user's input
-            getplayerID = scanner.nextLine();
+            getPlayerID = scanner.nextLine();
             // Repeat the process until the user enters a 5 digit ID
-        }while(getplayerID.length() != 5);
+        }while(getPlayerID.length() != 5);
         // Return the entered ID
-        return getplayerID;
+        return getPlayerID;
     }
 
 
@@ -334,16 +333,16 @@ public class Menu {
      *
      * @return selectRank - The rank of the player entered by the user.
      */
-    private static int getRank_Player() {
-        int selectRank;
+    private static int getPlayerRank() {
+        int playerRank;
         System.out.println("Please indicate the player's game rank ");
         do {
             // Read the user's input
-            selectRank = scanner.nextInt();
+            playerRank = scanner.nextInt();
             // Repeat the process until the user enters a positive number
-        }while (selectRank == 0 || selectRank < 0);
+        }while (playerRank == 0 || playerRank < 0);
         // Return the entered rank
-        return  selectRank;
+        return  playerRank;
     }
 
 
@@ -360,17 +359,17 @@ public class Menu {
         do {
             System.out.println("Enter information about a new game!");
             // Get the game details from the user
-            String name = getName();
-            String platform = getPlatform();
-            int platformType = getPlatformType();
-            double version = getVersion();
+            String gameName = getGameName();
+            String gamePlatform = getGamePlatform();
+            int gamePlatformType = getGamePlatformType();
+            double gameVersion = getGameVersion();
             // Get the player details from the user
-            String playerName = getName_Player();
-            boolean playerRecord = getRecord_Player();
-            String playerID = getID_Player();
-            int playerRank = getRank_Player();
+            String playerName = getPlayerName();
+            boolean playerRecord = getPlayerRecord();
+            String playerID = getPlayerID();
+            int playerRank = getPlayerRank();
             // Store the new game record
-            doIT = data.StoreNewGame(name, platform,  platformType, version, playerName, playerRecord, playerID, playerRank);
+            doIT = data.StoreNewGame(gameName, gamePlatform,  gamePlatformType, gameVersion, playerName, playerRecord, playerID, playerRank);
             // Repeat the process until the game record is successfully stored
             if(doIT == true){
                 System.out.println("Stored a new game");
