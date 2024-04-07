@@ -32,7 +32,7 @@ import java.util.Optional;
      */
 public class MainController {
 
-    private static Data data;
+    private Data data;
 
     public Button gameAndPlayerButton;
     public Button gameOnlyButton;
@@ -46,6 +46,7 @@ public class MainController {
     public Button clearAllDataButton;
     public BorderPane MenuPage;
     public Label outputLabel;
+    public Button addRecordButton;
 
     @FXML
     private CheckBox consoleCheckBox;
@@ -79,7 +80,7 @@ public class MainController {
     private CheckBox ps5CheckBox;
 
     @FXML
-    private RadioButton recordRadioButton;
+    private RadioButton playerRecordRadioButton;
 
     @FXML
     private CheckBox xboxCheckBox;
@@ -148,7 +149,39 @@ public class MainController {
     }
 
     @FXML
-    void addRecord(ActionEvent event) {
+    public void addRecord() {
+        //outputLabel.setText("THIS BUTTON IS WORKING");
+        boolean doIT;
+        String gameName = gameNameTextField.getText();
+        String gamePlatform = null;
+
+        if (pcCheckBox.isSelected()) {
+            gamePlatform = "PC";
+        } else if (consoleCheckBox.isSelected()) {
+            gamePlatform = "Console";
+        }
+
+        int gamePlatformType = 0;
+        if (xboxCheckBox.isSelected()) {
+            gamePlatformType = 1;
+        } else if (ps5CheckBox.isSelected()) {
+            gamePlatformType = 2;
+        }
+
+        double gameVersion = Double.parseDouble(gameVersionTextField.getText());
+        String playerName = playerNameTextField.getText();
+        boolean playerRecord = playerRecordRadioButton.isSelected();
+        String playerID = playerIDTextField.getText();
+        int playerRank = Integer.parseInt(playerRankTextField.getText());
+
+        doIT = data.StoreNewGame(gameName, gamePlatform, gamePlatformType, gameVersion, playerName, playerRecord, playerID, playerRank);
+
+        if(doIT == true){
+            outputLabel.setText("Stored a new game.");
+        } else if (doIT == false) {
+            outputLabel.setText("Could not add the game to the record due to duplication.");
+        }
+
 
     }
 
@@ -201,21 +234,25 @@ public class MainController {
 
     @FXML
     void filterGameVersion(ActionEvent event) {
+        outputLabel.setText("THIS BUTTON IS WORKING");
 
     }
 
     @FXML
     void filterPlatform(ActionEvent event) {
+        outputLabel.setText("THIS BUTTON IS WORKING");
 
     }
 
     @FXML
     void filterPlayerID(ActionEvent event) {
+        outputLabel.setText("THIS BUTTON IS WORKING");
 
     }
 
     @FXML
     void gameAndPlayer(ActionEvent event) {
+        outputLabel.setText("THIS BUTTON IS WORKING");
         viewRecords();
     }
 
@@ -300,7 +337,7 @@ public class MainController {
         } else {
             outputLabel.setTextFill(Color.GREEN);
             outputLabel.setText("Data loaded successfully: " + file.getName());
-            MainController.data = data;
+            //MainController.data = data;
         }
 
 
