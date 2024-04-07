@@ -245,11 +245,39 @@ public class MainController {
 
     }
 
-    @FXML
-    void filterPlayerID(ActionEvent event) {
-//        outputLabel.setText("THIS BUTTON IS WORKING FilterPlayerID");
 
-    }
+        @FXML
+        void filterPlayerID(ActionEvent event) {
+
+            // Get the player ID from the text field
+            ///todo: needs to change the player id textfield to some sort of popup or dialog box to enter id
+            String playerID = playerIDTextField.getText().trim();
+
+            // Check if the input is a 5-digit number
+            if (playerID.length() != 5 || !playerID.matches("[0-9]+")) {
+                outputLabel.setText("That is not a number or the number is not 5 digits. Please enter a 5 digit number.");
+                return;
+            }
+
+            // Use flag to check if player is found
+            boolean isPlayerFound = false;
+
+            // Loop through to see if any id matches
+            for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+                // If id is found, print the details
+                if (gameAndPlayer.getPlayer().getPlayerID().equals(playerID)) {
+                    // Print the details attached to the playerid
+                    outputLabel.setText(gameAndPlayer.toString());
+                    isPlayerFound = true;
+                    break;
+                }
+            }
+
+            // If no player found print error message
+            if (!isPlayerFound) {
+                outputLabel.setText("No player found with ID " + playerID);
+            }
+        }
 
         @FXML
         void gameAndPlayer(ActionEvent event) {
