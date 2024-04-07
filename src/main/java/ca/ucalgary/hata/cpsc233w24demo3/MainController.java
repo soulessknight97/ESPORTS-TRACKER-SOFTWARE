@@ -1,10 +1,10 @@
 package ca.ucalgary.hata.cpsc233w24demo3;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
-import javafx.stage.Stage;
 
 import java.util.Optional;
 
@@ -84,7 +84,6 @@ public class MainController {
 
     @FXML
     void clearAllData(ActionEvent event) {
-
     }
 
     /**
@@ -93,8 +92,7 @@ public class MainController {
      */
     @FXML
     void close(ActionEvent event) {
-        Stage Battlepage = (Stage) MenuPage.getScene().getWindow();
-        Battlepage.close();
+        Platform.exit();
     }
 
     @FXML
