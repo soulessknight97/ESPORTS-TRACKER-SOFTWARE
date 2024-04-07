@@ -288,10 +288,17 @@ public class MainController {
     }
 
 
-    @FXML
-    void gameOnly(ActionEvent event) {
-        viewGames();
-    }
+        @FXML
+        void gameOnly(ActionEvent event) {
+            try {
+                viewGames();
+                outputLabel.setTextFill(Color.GREEN);
+                outputLabel.setText("Successfully loaded game data.");
+            } catch (Exception e) {
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Failed to load game data. Error: " + e.getMessage());
+            }
+        }
     //VIEW GAME ONLY
 
 
@@ -350,11 +357,17 @@ public class MainController {
 
     }
 
-    @FXML
-    void playerOnly(ActionEvent event) {
-        viewPlayers();
-    }
-
+        @FXML
+        void playerOnly(ActionEvent event) {
+            try {
+                viewPlayers();
+                outputLabel.setTextFill(Color.GREEN);
+                outputLabel.setText("Successfully loaded player data.");
+            } catch (Exception e) {
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Failed to load player data. Error: " + e.getMessage());
+            }
+        }
     ///VIEW PLAYER ONLY
     private void viewPlayers() {
         ArrayList<Player> playerOnlyList = data.getPlayerOnlyList();
