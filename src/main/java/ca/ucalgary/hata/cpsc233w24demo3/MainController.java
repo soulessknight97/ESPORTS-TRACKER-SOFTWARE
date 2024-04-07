@@ -3,6 +3,8 @@ package ca.ucalgary.hata.cpsc233w24demo3;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
 
 import java.util.Optional;
 
@@ -18,6 +20,7 @@ public class MainController {
     public Button filterPlatformButton;
     public Button filterPlayerIDButton;
     public Button clearAllDataButton;
+    public BorderPane MenuPage;
     @FXML
     private CheckBox consoleCheckBox;
 
@@ -54,6 +57,8 @@ public class MainController {
     @FXML
     private CheckBox xboxCheckBox;
 
+
+
     @FXML
     void about(ActionEvent event) {
         // Create an alert of type INFORMATION
@@ -82,9 +87,14 @@ public class MainController {
 
     }
 
+    /**
+     * Close the application
+     *
+     */
     @FXML
     void close(ActionEvent event) {
-
+        Stage Battlepage = (Stage) MenuPage.getScene().getWindow();
+        Battlepage.close();
     }
 
     @FXML
