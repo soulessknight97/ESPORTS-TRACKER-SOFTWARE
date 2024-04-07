@@ -186,7 +186,7 @@ public class MainController {
     }
 
 
-    void ClearAllData(ActionEvent event) {
+    void clearAllData(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirmation Dialog");
         alert.setHeaderText("Clear All Data");
