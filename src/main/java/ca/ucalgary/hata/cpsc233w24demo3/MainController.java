@@ -1,6 +1,8 @@
 package ca.ucalgary.hata.cpsc233w24demo3;
 
 import ca.ucalgary.hata.cpsc233w24demo3.comparators.GameAndPlayerComparator;
+import ca.ucalgary.hata.cpsc233w24demo3.comparators.GameComparator;
+import ca.ucalgary.hata.cpsc233w24demo3.objects.Game;
 import ca.ucalgary.hata.cpsc233w24demo3.objects.GameAndPlayer;
 import ca.ucalgary.hata.cpsc233w24demo3.util.FileLoader;
 import javafx.application.Platform;
@@ -191,8 +193,11 @@ public class MainController {
         File file = fileChooser.showOpenDialog(new Stage());
         load(file);
         viewRecords();
+        viewGames();
+        viewPlayers();
         }
 
+        ///VIEW RECORDS
     private void viewRecords() {
         ArrayList <GameAndPlayer> gameAndPlayerList = data.getGameAndPlayerList();
         gameAndPlayerList.sort(new GameAndPlayerComparator());
@@ -215,10 +220,35 @@ public class MainController {
         }
         RecordLabel.setText(sb.toString());
     }
+    //VIEW GAME ONLY
 
 
+    private void viewGames() {
+        ArrayList<Game> gameOnlyList = data.getGameOnlyList();
+        gameOnlyList.sort(new GameComparator());
+        viewGames(gameOnlyList);
+    }
+    private void viewGames(ArrayList<Game> gameOnlyList) {
+        StringBuilder sb = new StringBuilder();
+        // Print the header for the games
+        sb.append(GAME_ONLY_HEADER);
+        // Print a separator line
+        sb.append(GAME_ONLY_SEP);
+        sb.append("\n");
+        // Loop through each game in the list of games
+        for (Game game : data.getGameOnlyList()) {
+            // Print the details of the game in a new line
+            // The details include game name, platform, platform type, and version
+            sb.append(String.format(GAME_ONLY_NAME_FORMAT + "%n", game.getGameName(), game.getGamePlatform(),
+                    game.getGamePlatformType(), game.getGameVersion()));
+        }
+        gameLabel.setText(sb.toString());
+    }
+
+    ///VIEW PLAYER ONLY
 
 
+    ///LOAD
     private void load(File file) {
         outputLabel.setTextFill(Color.BLACK);
         outputLabel.setText("");
