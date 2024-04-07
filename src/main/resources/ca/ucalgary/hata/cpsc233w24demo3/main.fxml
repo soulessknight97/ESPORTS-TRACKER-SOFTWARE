@@ -183,16 +183,72 @@
             </VBox>
             <VBox prefHeight="510.0" prefWidth="668.0">
                <children>
-                  <Button fx:id="gameAndPlayerButton" mnemonicParsing="false" onAction="#gameAndPlayer" prefHeight="25.0" prefWidth="176.0" text="Game and Player" />
-                  <Button fx:id="gameOnlyButton" mnemonicParsing="false" onAction="#gameOnly" prefHeight="25.0" prefWidth="178.0" text="Game Only" />
-                  <Button fx:id="playerOnlyButton" mnemonicParsing="false" onAction="#playerOnly" prefHeight="25.0" prefWidth="178.0" text="Player Only" />
-                  <Button fx:id="searchPlayerInfoButton" mnemonicParsing="false" onAction="#searchPlayerInfo" prefHeight="25.0" prefWidth="257.0" text="Search player info" />
-                  <Button fx:id="removePlayerButton" mnemonicParsing="false" onAction="#removePlayerInfo" prefHeight="25.0" prefWidth="202.0" text="Remove Specific player info" />
-                  <Button fx:id="topPlayersButton" mnemonicParsing="false" onAction="#topPlayersCertainGame" prefHeight="25.0" prefWidth="186.0" text="Top Players Certain Game " />
-                  <Button fx:id="filterGameVersionButton" mnemonicParsing="false" onAction="#filterGameVersion" prefHeight="25.0" prefWidth="177.0" text="Filter with game version" />
-                  <Button fx:id="filterPlatformButton" mnemonicParsing="false" onAction="#filterPlatform" prefHeight="25.0" prefWidth="209.0" text="Filter using platform" />
-                  <Button fx:id="filterPlayerIDButton" mnemonicParsing="false" onAction="#filterPlayerID" prefHeight="25.0" prefWidth="199.0" text="filter using player ID" />
-                  <Button fx:id="clearAllDataButton" mnemonicParsing="false" onAction="#clearAllData" prefHeight="25.0" prefWidth="207.0" text="Clear All data" />
+                  <Label text="VIEW">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="10.0" top="10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Button fx:id="gameAndPlayerButton" mnemonicParsing="false" onAction="#gameAndPlayer" prefHeight="25.0" prefWidth="200.0" text="Game and Player">
+                     <VBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button fx:id="gameOnlyButton" mnemonicParsing="false" onAction="#gameOnly" prefHeight="25.0" prefWidth="200.0" text="Game Only">
+                     <VBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button fx:id="playerOnlyButton" mnemonicParsing="false" onAction="#playerOnly" prefHeight="25.0" prefWidth="200.0" text="Player Only">
+                     <VBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button fx:id="searchPlayerInfoButton" mnemonicParsing="false" onAction="#searchPlayerInfo" prefHeight="25.0" prefWidth="200.0" text="Search player info">
+                     <VBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button fx:id="topPlayersButton" mnemonicParsing="false" onAction="#topPlayersCertainGame" prefHeight="25.0" prefWidth="200.0" text="Top Players Certain Game ">
+                     <VBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button fx:id="filterGameVersionButton" mnemonicParsing="false" onAction="#filterGameVersion" prefHeight="25.0" prefWidth="200.0" text="Filter with game version">
+                     <VBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button fx:id="filterPlatformButton" mnemonicParsing="false" onAction="#filterPlatform" prefHeight="25.0" prefWidth="200.0" text="Filter using platform">
+                     <VBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button fx:id="filterPlayerIDButton" mnemonicParsing="false" onAction="#filterPlayerID" prefHeight="25.0" prefWidth="200.0" text="Filter using player ID">
+                     <VBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Label text="CONTROLS">
+                     <VBox.margin>
+                        <Insets left="10.0" top="10.0" />
+                     </VBox.margin>
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Button fx:id="removePlayerButton" mnemonicParsing="false" onAction="#removePlayerInfo" prefHeight="25.0" prefWidth="200.0" text="Remove Specific player info">
+                     <VBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button fx:id="clearAllDataButton" mnemonicParsing="false" onAction="#clearAllData" prefHeight="25.0" prefWidth="200.0" text="Clear All data">
+                     <VBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </VBox.margin>
+                  </Button>
                </children>
             </VBox>
         </items>
@@ -201,11 +257,11 @@
         <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="364.0" prefWidth="1467.0">
                <children>
-                  <Label fx:id="displayRecords" text="Display Records" />
+                  <Label fx:id="displayRecords" text="Display Records Here" />
                </children>
             </AnchorPane>
         </content>
       </ScrollPane>
-      <Label fx:id="outputLabel" text="Label" />
+      <Label fx:id="outputLabel" text="Status Messages" />
    </children>
 </VBox>
