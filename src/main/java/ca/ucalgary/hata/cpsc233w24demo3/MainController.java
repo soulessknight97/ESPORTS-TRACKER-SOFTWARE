@@ -1,5 +1,7 @@
 package ca.ucalgary.hata.cpsc233w24demo3;
 
+import ca.ucalgary.hata.cpsc233w24demo3.comparators.GameAndPlayerComparator;
+import ca.ucalgary.hata.cpsc233w24demo3.objects.GameAndPlayer;
 import ca.ucalgary.hata.cpsc233w24demo3.util.FileLoader;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -11,6 +13,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Optional;
 
 
@@ -30,9 +33,11 @@ public class MainController {
     public Button clearAllDataButton;
     public BorderPane MenuPage;
     public Label outputLabel;
+
     @FXML
     private CheckBox consoleCheckBox;
-
+    @FXML
+    private static Label RecordLabel;
     @FXML
     private Label gameLabel;
 
@@ -65,6 +70,51 @@ public class MainController {
 
     @FXML
     private CheckBox xboxCheckBox;
+
+
+
+    ///FORMATTING VARIABLES
+
+    //Formating variables set as static FINAL GAME_NAME_FORMAT is used for spacing (used in gameplayer list)
+    private static final String GAME_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s";
+    //Game Header uses GAME_NAME_FORMAT to do indentation for the Headings (used in gameplayer list)
+    private static final String GAME_HEADER = String.format(GAME_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version", "Player Name", "Player Record", "Player ID", "Player Rank");
+    //used in gameOnlyList
+    private static final String GAME_ONLY_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s";
+    //used in gameOnlyList
+    private static final String GAME_ONLY_HEADER = String.format(GAME_ONLY_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version");
+    //used in playerOnly list
+    private static final String PLAYER_ONLY_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s";
+    //used in playerOnly list
+    private static final String PLAYER_ONLY_HEADER = String.format(PLAYER_ONLY_NAME_FORMAT, "Player Name", "Player Record", "Player ID", "Player Rank");
+
+    // creates a "---------------" based on the length of the headings of the header used in gameplayerlist
+    private static String GAME_SEP = "";
+    static
+    {
+        for (int i = 0; i < GAME_HEADER.length(); i++) {
+            GAME_SEP += "-";
+        }
+    }
+    // creates a "---------------" based on the length of the headings of the header used in gameonlylist
+    private static String GAME_ONLY_SEP = "";
+    static {
+        for (int i = 0; i < GAME_ONLY_HEADER.length(); i++) {
+            GAME_ONLY_SEP += "-";
+        }
+    }
+    // creates a "---------------" based on the length of the headings of the header used in playeronlylist
+    private static String PLAYER_ONLY_SEP = "";
+    static {
+
+        for (int i = 0; i < PLAYER_ONLY_HEADER.length(); i++) {
+            PLAYER_ONLY_SEP += "-";
+        }
+    }
+
+
+
+
 
 
 
@@ -128,7 +178,11 @@ public class MainController {
     void gameOnly(ActionEvent event) {
 
     }
-
+    /**
+     * Load a file
+     *
+     * Johnathan Hudson
+     */
     void load(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load a File");
@@ -136,9 +190,35 @@ public class MainController {
         fileChooser.setInitialFileName("data.csv");
         File file = fileChooser.showOpenDialog(new Stage());
         load(file);
+        viewRecords();
+        }
+
+    private void viewRecords() {
+        ArrayList <GameAndPlayer> gameAndPlayerList = data.getGameAndPlayerList();
+        gameAndPlayerList.sort(new GameAndPlayerComparator());
+        viewRecords(gameAndPlayerList);
     }
 
-    @FXML
+    private void viewRecords(ArrayList<GameAndPlayer> gameAndPlayerList) {
+        StringBuilder sb = new StringBuilder();
+        // Print the header for the game records
+        sb.append(GAME_HEADER);
+        // Print a separator line
+        sb.append(GAME_SEP);
+        sb.append("\n");
+        // Loop through each game record in the list of game records
+        for (GameAndPlayer a : data.getGameAndPlayerList()) {
+            // Print a new line for each game record
+            sb.append("\n");
+            // Print the details of the game record, including game name, platform, platform type, version, player name, player record, player ID, and player rank
+            sb.append(String.format(GAME_NAME_FORMAT, a.getGame().getGameName(), a.getGame().getGamePlatform(), a.getGame().getGamePlatformType(), a.getGame().getGameVersion(), a.getPlayer().getPlayerName(), a.getPlayer().isPlayerRecord(), a.getPlayer().getPlayerID(), a.getPlayer().getPlayerRank()));
+        }
+        RecordLabel.setText(sb.toString());
+    }
+
+
+
+
     private void load(File file) {
         outputLabel.setTextFill(Color.BLACK);
         outputLabel.setText("");
