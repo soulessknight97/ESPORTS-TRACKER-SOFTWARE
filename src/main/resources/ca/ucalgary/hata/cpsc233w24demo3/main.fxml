@@ -125,7 +125,7 @@
       </VBox>
    </right>
    <bottom>
-      <Label fx:id="outputStatus" text="Label" BorderPane.alignment="CENTER" />
+      <Label fx:id="outputLabel" text="Label" BorderPane.alignment="CENTER" />
    </bottom>
    <center>
       <SplitPane dividerPositions="0.49246231155778897" prefHeight="160.0" prefWidth="200.0" BorderPane.alignment="CENTER">
@@ -136,7 +136,7 @@
                     <content>
                       <AnchorPane prefHeight="1040.0" prefWidth="803.0">
                            <children>
-                              <Label fx:id="gameLabel" layoutX="85.0" layoutY="92.0" text="Label" />
+                              <Label fx:id="RecordLabel" layoutX="85.0" layoutY="92.0" text="Label" />
                            </children>
                         </AnchorPane>
                     </content>
@@ -150,6 +150,7 @@
                       <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="1040.0" prefWidth="823.0">
                            <children>
                               <Label fx:id="playerLabel" layoutX="86.0" layoutY="100.0" text="Label" />
+                              <Label fx:id="gameLabel" layoutX="86.0" layoutY="352.0" text="Label" />
                            </children>
                         </AnchorPane>
                     </content>
