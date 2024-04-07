@@ -47,6 +47,7 @@ public class MainController {
     public BorderPane MenuPage;
     public Label outputLabel;
     public Button addRecordButton;
+    public Label displayRecords;
 
     @FXML
     private CheckBox consoleCheckBox;
@@ -234,27 +235,33 @@ public class MainController {
 
     @FXML
     void filterGameVersion(ActionEvent event) {
-        outputLabel.setText("THIS BUTTON IS WORKING FilterGameVersion");
+//        outputLabel.setText("THIS BUTTON IS WORKING FilterGameVersion");
 
     }
 
     @FXML
     void filterPlatform(ActionEvent event) {
-        outputLabel.setText("THIS BUTTON IS WORKING FilterPlatform");
+//        outputLabel.setText("THIS BUTTON IS WORKING FilterPlatform");
 
     }
 
     @FXML
     void filterPlayerID(ActionEvent event) {
-        outputLabel.setText("THIS BUTTON IS WORKING FilterPlayerID");
+//        outputLabel.setText("THIS BUTTON IS WORKING FilterPlayerID");
 
     }
 
-    @FXML
-    void gameAndPlayer(ActionEvent event) {
-        outputLabel.setText("THIS BUTTON IS WORKING GameAndPlayer");
-        viewRecords();
-    }
+        @FXML
+        void gameAndPlayer(ActionEvent event) {
+            try {
+                viewRecords();
+                outputLabel.setTextFill(Color.GREEN);
+                outputLabel.setText("Successfully loaded game and player data.");
+            } catch (Exception e) {
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Failed to load game and player data. Error: " + e.getMessage());
+            }
+        }
 
     ///VIEW RECORDS
     private void viewRecords() {
@@ -277,7 +284,7 @@ public class MainController {
             // Print the details of the game record, including game name, platform, platform type, version, player name, player record, player ID, and player rank
             sb.append(String.format(GAME_NAME_FORMAT, a.getGame().getGameName(), a.getGame().getGamePlatform(), a.getGame().getGamePlatformType(), a.getGame().getGameVersion(), a.getPlayer().getPlayerName(), a.getPlayer().isPlayerRecord(), a.getPlayer().getPlayerID(), a.getPlayer().getPlayerRank()));
         }
-        RecordLabel.setText(sb.toString());
+        displayRecords.setText(sb.toString());
     }
 
 
@@ -308,7 +315,7 @@ public class MainController {
             sb.append(String.format(GAME_ONLY_NAME_FORMAT + "%n", game.getGameName(), game.getGamePlatform(),
                     game.getGamePlatformType(), game.getGameVersion()));
         }
-        gameLabel.setText(sb.toString());
+        displayRecords.setText(sb.toString());
     }
 
 
@@ -368,7 +375,7 @@ public class MainController {
             // The details include player name, record, ID, and rank
             sb.append(String.format(PLAYER_ONLY_NAME_FORMAT + "%n", player.getPlayerName(), player.isPlayerRecord(), player.getPlayerID(), player.getPlayerRank()));
         }
-        playerLabel.setText(sb.toString());
+        displayRecords.setText(sb.toString());
     }
 
         //needs to be tested in gui
@@ -473,7 +480,7 @@ public class MainController {
             sb.append(String.format("Game: %s , Players: %d%n", gameName, gamePlayerCounts.get(gameName)));
         }
         // set this to a label of choice, i put it as Player Label as a placeholder
-        playerLabel.setText(sb.toString());
+        displayRecords.setText(sb.toString());
     }
 
 }
