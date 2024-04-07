@@ -332,12 +332,48 @@ public class MainController {
         playerLabel.setText(sb.toString());
     }
 
+        //needs to be tested in gui
+        @FXML
+        void removePlayerInfo(ActionEvent event) {
+            //create a dialog for player name
+            TextInputDialog nameDialog = new TextInputDialog();
+            nameDialog.setTitle("Remove Player");
+            nameDialog.setHeaderText("Enter the player name you want to remove:");
+            Optional<String> nameResult = nameDialog.showAndWait();
+            if (!nameResult.isPresent()) {
+                return;
+            }
+            String name = nameResult.get();
 
-    @FXML
-    void removePlayerInfo(ActionEvent event) {
+            // Create a dialog for player ID
+            TextInputDialog idDialog = new TextInputDialog();
+            idDialog.setTitle("Remove Player");
+            idDialog.setHeaderText("Enter the player ID associated with player " + name + ":");
+            Optional<String> idResult = idDialog.showAndWait();
+            if (!idResult.isPresent()) {
+                return;
+            }
+            String ID = idResult.get();
 
-    }
+            // Create a confirmation dialog
+            Alert confirmDialog = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmDialog.setTitle("Confirmation Dialog");
+            confirmDialog.setHeaderText("Clear All Data");
+            confirmDialog.setContentText("Would you like to clear all data associated with " + name + ", player ID: " + ID + " ?");
+            Optional<ButtonType> confirmResult = confirmDialog.showAndWait();
 
+            // If the user confirmed
+            if (confirmResult.isPresent() && confirmResult.get() == ButtonType.OK) {
+                // Accessing data.deleteSpecificPlayer function
+                data.deleteSpecificPlayer(name, ID);
+                outputLabel.setTextFill(Color.GREEN);
+                outputLabel.setText("Player information has been deleted");
+            } else {
+                // If not confirmed
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Data was not cleared. Returning back to main menu.");
+            }
+        }
     @FXML
     void save(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
