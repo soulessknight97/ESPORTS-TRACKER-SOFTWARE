@@ -33,7 +33,6 @@ import java.util.Optional;
 public class MainController {
 
     private Data data;
-
     public Button gameAndPlayerButton;
     public Button gameOnlyButton;
     public Button playerOnlyButton;
@@ -130,6 +129,10 @@ public class MainController {
         }
     }
 
+    @FXML
+    public void initialize () {
+        data = new Data();
+    }
 
     @FXML
     void about(ActionEvent event) {
@@ -151,7 +154,6 @@ public class MainController {
 
     @FXML
     public void addRecord() {
-        //outputLabel.setText("THIS BUTTON IS WORKING");
         boolean doIT;
         String gameName = gameNameTextField.getText();
         String gamePlatform = null;
