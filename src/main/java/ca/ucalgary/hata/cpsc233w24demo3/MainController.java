@@ -149,9 +149,31 @@ public class MainController {
 
     }
 
-    @FXML
-    void clearAllData(ActionEvent event) {
+
+    void ClearAllData(ActionEvent event) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirmation Dialog");
+        alert.setHeaderText("Clear All Data");
+        alert.setContentText("Would you like to clear all data?");
+
+        // Show the dialog and wait for user's response
+        Optional<ButtonType> result = alert.showAndWait();
+
+        // If the user clicked OK
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            clearAllData();
+            outputLabel.setTextFill(Color.GREEN);
+            outputLabel.setText("Data Cleared");
+        } else {
+            // User chose CANCEL or closed the dialog
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Data Not Cleared");
+        }
     }
+        private void clearAllData() {
+            data.clearData(); //Goes to the clearData() in data.class which clears all data stored in ArrayLists/HM/HS
+            System.out.println("Your data has now been cleared");
+        }
 
     /**
      * Close the application
