@@ -1,14 +1,22 @@
 package ca.ucalgary.hata.cpsc233w24demo3;
 
+import ca.ucalgary.hata.cpsc233w24demo3.util.FileLoader;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.paint.Color;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
+import java.io.File;
 import java.util.Optional;
 
+
 public class MainController {
+
+    private static Data data;
 
     public Button gameAndPlayerButton;
     public Button gameOnlyButton;
@@ -121,8 +129,29 @@ public class MainController {
 
     }
 
-    @FXML
     void load(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Load a File");
+        fileChooser.setInitialDirectory(new File("."));
+        fileChooser.setInitialFileName("data.csv");
+        File file = fileChooser.showOpenDialog(new Stage());
+        load(file);
+    }
+
+    @FXML
+    private void load(File file) {
+        outputLabel.setTextFill(Color.BLACK);
+        outputLabel.setText("");
+        Data data = FileLoader.load(file);
+        if(data == null){
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Failed to load data from file: " + file.getName());
+        }else {
+            outputLabel.setTextFill(Color.GREEN);
+            outputLabel.setText("Data loaded successfully: " + file.getName());
+            MainController.data = data;
+        }
+
 
     }
 
