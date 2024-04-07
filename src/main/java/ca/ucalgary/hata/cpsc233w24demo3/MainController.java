@@ -192,6 +192,7 @@ public class MainController {
         if (result.isPresent() && result.get() == ButtonType.OK) {
             Platform.exit(); // Close the application
         }
+
     }
 
     @FXML
