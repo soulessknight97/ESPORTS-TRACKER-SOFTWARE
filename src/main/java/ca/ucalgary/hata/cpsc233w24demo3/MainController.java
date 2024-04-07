@@ -293,7 +293,7 @@ public class MainController {
             }
         }
 
-    ///VIEW RECORDS
+    ///Helper methods: VIEW RECORDS
     private void viewRecords() {
         ArrayList<GameAndPlayer> gameAndPlayerList = data.getGameAndPlayerList();
         gameAndPlayerList.sort(new GameAndPlayerComparator());
@@ -329,7 +329,7 @@ public class MainController {
                 outputLabel.setText("Failed to load game data. Error: " + e.getMessage());
             }
         }
-    //VIEW GAME ONLY
+    //Helper methods: VIEW GAME ONLY
 
 
     private void viewGames() {
@@ -355,7 +355,7 @@ public class MainController {
         displayRecords.setText(sb.toString());
     }
 
-
+    //todo: need to fix formatting fo txt or file load/reader so that files can be loaded
     @FXML
     void load(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
@@ -370,7 +370,7 @@ public class MainController {
     }
 
 
-    ///LOAD
+    ///Helper method: LOAD
     private void load(File file) {
         outputLabel.setTextFill(Color.BLACK);
         outputLabel.setText("");
@@ -398,7 +398,7 @@ public class MainController {
                 outputLabel.setText("Failed to load player data. Error: " + e.getMessage());
             }
         }
-    ///VIEW PLAYER ONLY
+    ///Helper methods: VIEW PLAYER ONLY
     private void viewPlayers() {
         ArrayList<Player> playerOnlyList = data.getPlayerOnlyList();
         playerOnlyList.sort(new PlayerComparator());
@@ -421,7 +421,7 @@ public class MainController {
         displayRecords.setText(sb.toString());
     }
 
-        //needs to be tested in gui
+        //todo:needs to be tested in gui
         @FXML
         void removePlayerInfo(ActionEvent event) {
             //create a dialog for player name
@@ -463,6 +463,8 @@ public class MainController {
                 outputLabel.setText("Data was not cleared. Returning back to main menu.");
             }
         }
+
+        //todo:needs to be saved in the same format its read from
     @FXML
     void save(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
