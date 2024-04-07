@@ -7,6 +7,7 @@ import ca.ucalgary.hata.cpsc233w24demo3.objects.Game;
 import ca.ucalgary.hata.cpsc233w24demo3.objects.GameAndPlayer;
 import ca.ucalgary.hata.cpsc233w24demo3.objects.Player;
 import ca.ucalgary.hata.cpsc233w24demo3.util.FileLoader;
+import ca.ucalgary.hata.cpsc233w24demo3.util.FileSaver;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -81,7 +82,6 @@ public class MainController {
     private CheckBox xboxCheckBox;
 
 
-
     ///FORMATTING VARIABLES
 
     //Formating variables set as static FINAL GAME_NAME_FORMAT is used for spacing (used in gameplayer list)
@@ -99,32 +99,31 @@ public class MainController {
 
     // creates a "---------------" based on the length of the headings of the header used in gameplayerlist
     private static String GAME_SEP = "";
-    static
-    {
+
+    static {
         for (int i = 0; i < GAME_HEADER.length(); i++) {
             GAME_SEP += "-";
         }
     }
+
     // creates a "---------------" based on the length of the headings of the header used in gameonlylist
     private static String GAME_ONLY_SEP = "";
+
     static {
         for (int i = 0; i < GAME_ONLY_HEADER.length(); i++) {
             GAME_ONLY_SEP += "-";
         }
     }
+
     // creates a "---------------" based on the length of the headings of the header used in playeronlylist
     private static String PLAYER_ONLY_SEP = "";
+
     static {
 
         for (int i = 0; i < PLAYER_ONLY_HEADER.length(); i++) {
             PLAYER_ONLY_SEP += "-";
         }
     }
-
-
-
-
-
 
 
     @FXML
@@ -156,7 +155,6 @@ public class MainController {
 
     /**
      * Close the application
-     *
      */
     @FXML
     void close(ActionEvent event) {
@@ -183,29 +181,29 @@ public class MainController {
         viewRecords();
     }
 
-        ///VIEW RECORDS
-        private void viewRecords() {
-            ArrayList <GameAndPlayer> gameAndPlayerList = data.getGameAndPlayerList();
-            gameAndPlayerList.sort(new GameAndPlayerComparator());
-            viewRecords(gameAndPlayerList);
-        }
+    ///VIEW RECORDS
+    private void viewRecords() {
+        ArrayList<GameAndPlayer> gameAndPlayerList = data.getGameAndPlayerList();
+        gameAndPlayerList.sort(new GameAndPlayerComparator());
+        viewRecords(gameAndPlayerList);
+    }
 
-        private void viewRecords(ArrayList<GameAndPlayer> gameAndPlayerList) {
-            StringBuilder sb = new StringBuilder();
-            // Print the header for the game records
-            sb.append(GAME_HEADER);
-            // Print a separator line
-            sb.append(GAME_SEP);
+    private void viewRecords(ArrayList<GameAndPlayer> gameAndPlayerList) {
+        StringBuilder sb = new StringBuilder();
+        // Print the header for the game records
+        sb.append(GAME_HEADER);
+        // Print a separator line
+        sb.append(GAME_SEP);
+        sb.append("\n");
+        // Loop through each game record in the list of game records
+        for (GameAndPlayer a : data.getGameAndPlayerList()) {
+            // Print a new line for each game record
             sb.append("\n");
-            // Loop through each game record in the list of game records
-            for (GameAndPlayer a : data.getGameAndPlayerList()) {
-                // Print a new line for each game record
-                sb.append("\n");
-                // Print the details of the game record, including game name, platform, platform type, version, player name, player record, player ID, and player rank
-                sb.append(String.format(GAME_NAME_FORMAT, a.getGame().getGameName(), a.getGame().getGamePlatform(), a.getGame().getGamePlatformType(), a.getGame().getGameVersion(), a.getPlayer().getPlayerName(), a.getPlayer().isPlayerRecord(), a.getPlayer().getPlayerID(), a.getPlayer().getPlayerRank()));
-            }
-            RecordLabel.setText(sb.toString());
+            // Print the details of the game record, including game name, platform, platform type, version, player name, player record, player ID, and player rank
+            sb.append(String.format(GAME_NAME_FORMAT, a.getGame().getGameName(), a.getGame().getGamePlatform(), a.getGame().getGamePlatformType(), a.getGame().getGameVersion(), a.getPlayer().getPlayerName(), a.getPlayer().isPlayerRecord(), a.getPlayer().getPlayerID(), a.getPlayer().getPlayerRank()));
         }
+        RecordLabel.setText(sb.toString());
+    }
 
 
     @FXML
@@ -220,6 +218,7 @@ public class MainController {
         gameOnlyList.sort(new GameComparator());
         viewGames(gameOnlyList);
     }
+
     private void viewGames(ArrayList<Game> gameOnlyList) {
         StringBuilder sb = new StringBuilder();
         // Print the header for the games
@@ -238,7 +237,7 @@ public class MainController {
     }
 
 
-void load(ActionEvent event) {
+    void load(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load a File");
         fileChooser.setInitialDirectory(new File("."));
@@ -248,10 +247,7 @@ void load(ActionEvent event) {
         viewRecords();
         viewGames();
         viewPlayers();
-        }
-
-
-
+    }
 
 
     ///LOAD
@@ -259,10 +255,10 @@ void load(ActionEvent event) {
         outputLabel.setTextFill(Color.BLACK);
         outputLabel.setText("");
         Data data = FileLoader.load(file);
-        if(data == null){
+        if (data == null) {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Failed to load data from file: " + file.getName());
-        }else {
+        } else {
             outputLabel.setTextFill(Color.GREEN);
             outputLabel.setText("Data loaded successfully: " + file.getName());
             MainController.data = data;
@@ -275,28 +271,29 @@ void load(ActionEvent event) {
     void playerOnly(ActionEvent event) {
         viewPlayers();
     }
-        ///VIEW PLAYER ONLY
-        private void viewPlayers() {
-            ArrayList<Player> playerOnlyList = data.getPlayerOnlyList();
-            playerOnlyList.sort(new PlayerComparator());
-            viewPlayers(playerOnlyList);
-        }
 
-        private void viewPlayers(ArrayList<Player> playerOnlyList) {
-            StringBuilder sb = new StringBuilder();
-            // Print the header for the players
-            sb.append(PLAYER_ONLY_HEADER);
-            // Print a separator line
-            sb.append(PLAYER_ONLY_SEP);
-            sb.append("\n");
-            // Loop through each player in the list of players
-            for (Player player : playerOnlyList) {
-                // Print the details of the player in a new line
-                // The details include player name, record, ID, and rank
-                sb.append(String.format(PLAYER_ONLY_NAME_FORMAT + "%n", player.getPlayerName(), player.isPlayerRecord(), player.getPlayerID(), player.getPlayerRank()));
-            }
-            playerLabel.setText(sb.toString());
+    ///VIEW PLAYER ONLY
+    private void viewPlayers() {
+        ArrayList<Player> playerOnlyList = data.getPlayerOnlyList();
+        playerOnlyList.sort(new PlayerComparator());
+        viewPlayers(playerOnlyList);
+    }
+
+    private void viewPlayers(ArrayList<Player> playerOnlyList) {
+        StringBuilder sb = new StringBuilder();
+        // Print the header for the players
+        sb.append(PLAYER_ONLY_HEADER);
+        // Print a separator line
+        sb.append(PLAYER_ONLY_SEP);
+        sb.append("\n");
+        // Loop through each player in the list of players
+        for (Player player : playerOnlyList) {
+            // Print the details of the player in a new line
+            // The details include player name, record, ID, and rank
+            sb.append(String.format(PLAYER_ONLY_NAME_FORMAT + "%n", player.getPlayerName(), player.isPlayerRecord(), player.getPlayerID(), player.getPlayerRank()));
         }
+        playerLabel.setText(sb.toString());
+    }
 
 
     @FXML
@@ -306,8 +303,39 @@ void load(ActionEvent event) {
 
     @FXML
     void save(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Load a File");
+        fileChooser.setInitialDirectory(new File("."));
+        fileChooser.setInitialFileName("data.csv");
+        File file = fileChooser.showOpenDialog(new Stage());
 
+        // Check if the file is null or can't be written to
+        if (file == null) {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("No file selected.");
+            return;
+        } else if (!file.canWrite()) {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Cannot write to the selected file: " + file.getName());
+            return;
+        }
+
+        // Check if data is null
+        if (data == null) {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("No data to save.");
+            return;
+        }
+
+        if (FileSaver.save(file, data)) {
+            outputLabel.setTextFill(Color.GREEN);
+            outputLabel.setText("Data saved successfully to file: " + file.getName());
+        } else {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Failed to save data to file: " + file.getName());
+        }
     }
+
 
     @FXML
     void searchPlayerInfo(ActionEvent event) {
