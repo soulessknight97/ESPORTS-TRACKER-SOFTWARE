@@ -179,7 +179,7 @@ public class MainController {
 
         doIT = data.StoreNewGame(gameName, gamePlatform, gamePlatformType, gameVersion, playerName, playerRecord, playerID, playerRank);
 
-        if(doIT == true){
+        if (doIT == true) {
             outputLabel.setText("Stored a new game.");
             gameNameTextField.clear();
             pcCheckBox.setSelected(false);
@@ -324,6 +324,7 @@ public class MainController {
         StringBuilder sb = new StringBuilder();
         // Print the header for the game records
         sb.append(GAME_HEADER);
+        sb.append("\n");
         // Print a separator line
         sb.append(GAME_SEP);
         sb.append("\n");
