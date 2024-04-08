@@ -440,7 +440,7 @@ public class MainController {
         displayRecords.setText(sb.toString());
     }
 
-        //todo:needs to be tested in gui
+
         @FXML
         void removePlayerInfo(ActionEvent event) {
             //create a dialog for player name
@@ -527,7 +527,7 @@ public class MainController {
 
 
 
-    ///todo:needs to be tested
+
     @FXML
     void topPlayersCertainGame(ActionEvent event) {
         try {
