@@ -206,7 +206,7 @@ public class MainController {
             playerRankTextField.clear();
         }
     }
-
+    @FXML
     void clearAllData(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirmation Dialog");
@@ -227,7 +227,7 @@ public class MainController {
             outputLabel.setText("Data Not Cleared");
         }
     }
-        @FXML
+
         private void clearAllData() {
             data.clearData(); //Goes to the clearData() in data.class which clears all data stored in ArrayLists/HM/HS
             System.out.println("Your data has now been cleared");
@@ -262,44 +262,43 @@ public class MainController {
     @FXML
     void filterPlatform(ActionEvent event) {
 //        outputLabel.setText("THIS BUTTON IS WORKING FilterPlatform");
+    }
+    @FXML
+    void filterPlayerID(ActionEvent event) {
+        try {
+            // Get the player ID from the text field
+            String playerID = playerIDTextField.getText().trim();
 
+            // Check if the input is a 5-digit number
+            if (playerID.length() != 5 || !playerID.matches("[0-9]+")) {
+                outputLabel.setText("That is not a number or the number is not 5 digits. Please enter a 5 digit number.");
+                return;
+            }
+
+            // Use flag to check if player is found
+            boolean isPlayerFound = false;
+
+            // Loop through to see if any id matches
+            for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+                // If id is found, print the details
+                if (gameAndPlayer.getPlayer().getPlayerID().equals(playerID)) {
+                    // Print the details attached to the playerid
+                    outputLabel.setText(gameAndPlayer.toString());
+                    isPlayerFound = true;
+                    break;
+                }
+            }
+
+            // If no player found print error message
+            if (!isPlayerFound) {
+                outputLabel.setText("No player found with ID " + playerID);
+            }
+        } catch (NullPointerException e) {
+            outputLabel.setText("An error occurred while processing the request. Please make sure all fields are properly set.");
+        }
     }
 
 
-        @FXML
-        void filterPlayerID(ActionEvent event) {
-            try {
-                // Get the player ID from the text field
-                String playerID = playerIDTextField.getText().trim();
-
-                // Check if the input is a 5-digit number
-                if (playerID.length() != 5 || !playerID.matches("[0-9]+")) {
-                    outputLabel.setText("That is not a number or the number is not 5 digits. Please enter a 5 digit number.");
-                    return;
-                }
-
-                // Use flag to check if player is found
-                boolean isPlayerFound = false;
-
-                // Loop through to see if any id matches
-                for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
-                    // If id is found, print the details
-                    if (gameAndPlayer.getPlayer().getPlayerID().equals(playerID)) {
-                        // Print the details attached to the playerid
-                        outputLabel.setText(gameAndPlayer.toString());
-                        isPlayerFound = true;
-                        break;
-                    }
-                }
-
-                // If no player found print error message
-                if (!isPlayerFound) {
-                    outputLabel.setText("No player found with ID " + playerID);
-                }
-            } catch (NullPointerException e) {
-                outputLabel.setText("An error occurred while processing the request. Please make sure all fields are properly set.");
-            }
-        }
 
         @FXML
         void gameAndPlayer(ActionEvent event) {
@@ -442,7 +441,7 @@ public class MainController {
         displayRecords.setText(sb.toString());
     }
 
-        //todo:needs to be tested in gui
+
         @FXML
         void removePlayerInfo(ActionEvent event) {
             //create a dialog for player name
@@ -529,7 +528,7 @@ public class MainController {
 
 
 
-    ///todo:needs to be tested
+
     @FXML
     void topPlayersCertainGame(ActionEvent event) {
         try {
