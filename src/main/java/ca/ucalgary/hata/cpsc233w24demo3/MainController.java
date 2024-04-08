@@ -257,6 +257,7 @@ public class MainController {
         void filterGameVersion(ActionEvent event) {
             try {
                 //todo need its separate filter textbox in scenebuilder
+                //todo optional make it so that it shows all versions when clicked(have a button beside that shows the versions when clicked)
                 String gameVersionStr = gameVersionTextField.getText().trim();
                 double gameVersion = Double.parseDouble(gameVersionStr);
                 // Use flag to check if game is found
@@ -296,6 +297,7 @@ public class MainController {
         void filterPlatform(ActionEvent event) {
             try {
                 //todo need its separate filter textbox in scenebuilder wont work without its own textfield
+                //todo optional make it so that it shows all platforms when clicked(have a button beside that shows the platforms when clicked)
                 String platform = filterPlatformButton.getText().trim();
 
                 // Use flag to check if game is found
@@ -330,6 +332,7 @@ public class MainController {
     void filterPlayerID(ActionEvent event) {
         try {
             //todo need its separate filter textbox in scenebuilder
+            //todo optional make it so that it shows all ID when clicked(have a button beside that shows the ids when clicked)
             String playerID = playerIDTextField.getText().trim();
             // Check if the input is a 5-digit number
             if (playerID.length() != 5 || !playerID.matches("[0-9]+")) {
