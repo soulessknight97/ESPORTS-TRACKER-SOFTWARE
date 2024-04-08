@@ -181,13 +181,31 @@ public class MainController {
 
         if(doIT == true){
             outputLabel.setText("Stored a new game.");
+            gameNameTextField.clear();
+            pcCheckBox.setSelected(false);
+            consoleCheckBox.setSelected(false);
+            xboxCheckBox.setSelected(false);
+            ps5CheckBox.setSelected(false);
+            gameVersionTextField.clear();
+            playerNameTextField.clear();
+            playerRecordRadioButton.setSelected(false);
+            playerIDTextField.clear();
+            playerRankTextField.clear();
+
         } else if (doIT == false) {
             outputLabel.setText("Could not add the game to the record due to duplication.");
+            gameNameTextField.clear();
+            pcCheckBox.setSelected(false);
+            consoleCheckBox.setSelected(false);
+            xboxCheckBox.setSelected(false);
+            ps5CheckBox.setSelected(false);
+            gameVersionTextField.clear();
+            playerNameTextField.clear();
+            playerRecordRadioButton.setSelected(false);
+            playerIDTextField.clear();
+            playerRankTextField.clear();
         }
-
-
     }
-
 
     void clearAllData(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
