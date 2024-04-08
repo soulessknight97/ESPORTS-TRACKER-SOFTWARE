@@ -274,6 +274,7 @@ public class MainController {
                         sb.append(GAME_SEP);
                         sb.append("\n");
                         sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
+                        sb.append("\n");
                         displayRecords.setText(sb.toString());
                         isGameFound = true;
                         break;
@@ -311,6 +312,7 @@ public class MainController {
                         sb.append(GAME_SEP);
                         sb.append("\n");
                         sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
+                        sb.append("\n");
                         displayRecords.setText(sb.toString());
                         isGameFound = true;
                         break;
@@ -347,6 +349,7 @@ public class MainController {
                     sb.append(GAME_SEP);
                     sb.append("\n");
                     sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
+                    sb.append("\n");
                     displayRecords.setText(sb.toString());
                     isPlayerFound = true;
                     break;
@@ -426,6 +429,7 @@ public class MainController {
         StringBuilder sb = new StringBuilder();
         // Print the header for the games
         sb.append(GAME_ONLY_HEADER);
+        sb.append("\n");
         // Print a separator line
         sb.append(GAME_ONLY_SEP);
         sb.append("\n");
@@ -434,6 +438,7 @@ public class MainController {
             // Print the details of the game in a new line
             // The details include game name, platform, platform type, and version
             sb.append(String.format(GAME_ONLY_NAME_FORMAT + "%n", game.getGameName(), game.getGamePlatform(),
+
                     game.getGamePlatformType(), game.getGameVersion()));
         }
         displayRecords.setText(sb.toString());
@@ -493,6 +498,7 @@ public class MainController {
         StringBuilder sb = new StringBuilder();
         // Print the header for the players
         sb.append(PLAYER_ONLY_HEADER);
+        sb.append("\n");
         // Print a separator line
         sb.append(PLAYER_ONLY_SEP);
         sb.append("\n");
