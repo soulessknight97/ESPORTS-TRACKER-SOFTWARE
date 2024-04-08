@@ -157,13 +157,37 @@ public class MainController {
     public void addRecord() {
         try {
             boolean doIT;
-            String gameName = gameNameTextField.getText();
+            String gameName = null;
+            if(gameNameTextField.getText().isEmpty()){
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Game name field is empty");
+                return;
+            }
+            else {
+                try {
+                    gameName = gameNameTextField.getText();
+                } catch (Exception e) {
+                    outputLabel.setTextFill(Color.RED);
+                    outputLabel.setText("Enter a valid game name");
+                }
+            }
             String gamePlatform = null;
 
-            if (pcCheckBox.isSelected()) {
-                gamePlatform = "PC";
-            } else if (consoleCheckBox.isSelected()) {
-                gamePlatform = "Console";
+            if(pcCheckBox.isSelected() == false && consoleCheckBox.isSelected() == false){
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Please select a game platform (PC or Console).");
+                return;
+            }
+            else if (pcCheckBox.isSelected() == true && consoleCheckBox.isSelected() == true){
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Please select only one of the following either PC or Console");
+                return;
+            }else{
+                if (pcCheckBox.isSelected()) {
+                    gamePlatform = "PC";
+                } else if (consoleCheckBox.isSelected()) {
+                    gamePlatform = "Console";
+                }
             }
 
             int gamePlatformType = 0;
@@ -208,7 +232,7 @@ public class MainController {
                 playerRankTextField.clear();
             }
         } catch (Exception e) {
-            throw new RuntimeException("One or more invalid inputs");
+            outputLabel.setText("One or more invalid entries");
         }
     }
     @FXML
