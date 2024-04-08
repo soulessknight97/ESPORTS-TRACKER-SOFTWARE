@@ -151,7 +151,7 @@ public class MainController {
         // Initialize default button type as CANCEL
         ButtonType button = ButtonType.CANCEL;
     }
-
+    //todo check for invalid input for all textfields and toggle group for the checkboxes
     @FXML
     public void addRecord() {
         boolean doIT;
@@ -253,48 +253,118 @@ public class MainController {
 
     }
 
-    @FXML
-    void filterGameVersion(ActionEvent event) {
-//        outputLabel.setText("THIS BUTTON IS WORKING FilterGameVersion");
+        @FXML
+        void filterGameVersion(ActionEvent event) {
+            try {
+                //todo need its separate filter textbox in scenebuilder
+                //todo optional make it so that it shows all versions when clicked(have a button beside that shows the versions when clicked)
+                String gameVersionStr = gameVersionTextField.getText().trim();
+                double gameVersion = Double.parseDouble(gameVersionStr);
+                // Use flag to check if game is found
+                boolean isGameFound = false;
 
-    }
+                // Loop through to see if any game version matches
+                for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+                    // If game version is found, print the details
 
-    @FXML
-    void filterPlatform(ActionEvent event) {
-//        outputLabel.setText("THIS BUTTON IS WORKING FilterPlatform");
-    }
+                    if (gameAndPlayer.getGame().getGameVersion() == gameVersion) {
+                        // Print the details attached to the game version
+                        StringBuilder sb = new StringBuilder();
+                        sb.append(GAME_HEADER);
+                        sb.append("\n");
+                        sb.append(GAME_SEP);
+                        sb.append("\n");
+                        sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
+                        sb.append("\n");
+                        displayRecords.setText(sb.toString());
+                        isGameFound = true;
+                        break;
+                    }
+                }
+
+                // If no game found print error message
+                if (!isGameFound) {
+                    outputLabel.setText("No game found with version " + gameVersion);
+                }
+            } catch (NumberFormatException e) {
+                outputLabel.setText("Invalid input. Please enter a valid number.");
+            } catch (NullPointerException e) {
+                outputLabel.setText("An error occurred while processing the request. Please make sure all fields are properly set.");
+            }
+        }
+
+        @FXML
+        void filterPlatform(ActionEvent event) {
+            try {
+                //todo need its separate filter textbox in scenebuilder wont work without its own textfield
+                //todo optional make it so that it shows all platforms when clicked(have a button beside that shows the platforms when clicked)
+                String platform = filterPlatformButton.getText().trim();
+
+                // Use flag to check if game is found
+                boolean isGameFound = false;
+
+                // Loop through to see if any platform matches
+                for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+                    // If platform is found, print the details
+                    if (gameAndPlayer.getGame().getGamePlatform().equals(platform)) {
+                        // Print the details attached to the platform
+                        StringBuilder sb = new StringBuilder();
+                        sb.append(GAME_HEADER);
+                        sb.append("\n");
+                        sb.append(GAME_SEP);
+                        sb.append("\n");
+                        sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
+                        sb.append("\n");
+                        displayRecords.setText(sb.toString());
+                        isGameFound = true;
+                        break;
+                    }
+                }
+                // If no game found print error message
+                if (!isGameFound) {
+                    outputLabel.setText("No game found with platform " + platform);
+                }
+            } catch (Exception e) {
+                outputLabel.setText("An error occurred while filtering by platform.");
+            }
+        }
     @FXML
     void filterPlayerID(ActionEvent event) {
         try {
-            // Get the player ID from the text field
+            //todo need its separate filter textbox in scenebuilder
+            //todo optional make it so that it shows all ID when clicked(have a button beside that shows the ids when clicked)
             String playerID = playerIDTextField.getText().trim();
-
             // Check if the input is a 5-digit number
             if (playerID.length() != 5 || !playerID.matches("[0-9]+")) {
                 outputLabel.setText("That is not a number or the number is not 5 digits. Please enter a 5 digit number.");
                 return;
             }
-
             // Use flag to check if player is found
             boolean isPlayerFound = false;
-
             // Loop through to see if any id matches
             for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
                 // If id is found, print the details
                 if (gameAndPlayer.getPlayer().getPlayerID().equals(playerID)) {
                     // Print the details attached to the playerid
-                    outputLabel.setText(gameAndPlayer.toString());
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(GAME_HEADER);
+                    sb.append("\n");
+                    sb.append(GAME_SEP);
+                    sb.append("\n");
+                    sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
+                    sb.append("\n");
+                    displayRecords.setText(sb.toString());
                     isPlayerFound = true;
                     break;
                 }
             }
 
-            // If no player found print error message
+            // If no player is found, print a message
             if (!isPlayerFound) {
                 outputLabel.setText("No player found with ID " + playerID);
             }
-        } catch (NullPointerException e) {
-            outputLabel.setText("An error occurred while processing the request. Please make sure all fields are properly set.");
+        } catch (Exception e) {
+            outputLabel.setText("An error occurred while filtering by Player ID.");
         }
     }
 
@@ -362,6 +432,7 @@ public class MainController {
         StringBuilder sb = new StringBuilder();
         // Print the header for the games
         sb.append(GAME_ONLY_HEADER);
+        sb.append("\n");
         // Print a separator line
         sb.append(GAME_ONLY_SEP);
         sb.append("\n");
@@ -370,6 +441,7 @@ public class MainController {
             // Print the details of the game in a new line
             // The details include game name, platform, platform type, and version
             sb.append(String.format(GAME_ONLY_NAME_FORMAT + "%n", game.getGameName(), game.getGamePlatform(),
+
                     game.getGamePlatformType(), game.getGameVersion()));
         }
         displayRecords.setText(sb.toString());
@@ -429,6 +501,7 @@ public class MainController {
         StringBuilder sb = new StringBuilder();
         // Print the header for the players
         sb.append(PLAYER_ONLY_HEADER);
+        sb.append("\n");
         // Print a separator line
         sb.append(PLAYER_ONLY_SEP);
         sb.append("\n");
@@ -521,10 +594,41 @@ public class MainController {
     }
 
 
-    @FXML
-    void searchPlayerInfo(ActionEvent event) {
+        @FXML
+        void searchPlayerInfo(ActionEvent event) {
+            try {
+                // TODO: You need a separate filter textbox in SceneBuilder for this
+                String playerName = playerNameTextField.getText().trim();
 
-    }
+                // Use flag to check if player is found
+                boolean isPlayerFound = false;
+
+                //loop through to see if any player name matches
+                for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+                    // if player name is found
+                    if (gameAndPlayer.getPlayer().getPlayerName().equals(playerName)) {
+                        //put the details of the player in a string builder
+                        StringBuilder sb = new StringBuilder();
+                        sb.append(GAME_HEADER);
+                        sb.append("\n");
+                        sb.append(GAME_SEP);
+                        sb.append("\n");
+                        sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
+                        sb.append("\n");
+                        displayRecords.setText(sb.toString());
+                        isPlayerFound = true;
+                        break;
+                    }
+                }
+
+                // If no player is found, print a message
+                if (!isPlayerFound) {
+                    outputLabel.setText("No player found with name " + playerName);
+                }
+            } catch (Exception e) {
+                outputLabel.setText("An error occurred while searching for Player Info.");
+            }
+        }
 
 
 
