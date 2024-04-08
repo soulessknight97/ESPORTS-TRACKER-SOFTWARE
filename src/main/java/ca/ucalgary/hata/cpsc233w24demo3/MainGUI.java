@@ -12,7 +12,7 @@ public class MainGUI extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MainGUI.class.getResource("main.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 900, 800);
+        Scene scene = new Scene(fxmlLoader.load(), 900, 600);
         stage.setTitle("ESPORTS TRACKER V1.0");
         Image icon = new Image("esports.png");
         stage.getIcons().add(icon);

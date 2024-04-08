@@ -9,16 +9,18 @@
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="769.0" prefWidth="956.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.hata.cpsc233w24demo3.MainController">
+<VBox prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.hata.cpsc233w24demo3.MainController">
    <children>
-      <MenuBar prefHeight="11.0" prefWidth="1302.0">
+      <MenuBar prefHeight="28.0" prefWidth="945.0">
         <menus>
           <Menu mnemonicParsing="false" text="File">
             <items>
@@ -39,224 +41,280 @@
           </Menu>
         </menus>
       </MenuBar>
-      <SplitPane dividerPositions="0.4189736664415935" prefHeight="160.0" prefWidth="200.0">
-        <items>
-            <VBox prefHeight="382.0" prefWidth="271.0">
-               <children>
-                  <Label alignment="CENTER" text="Game Name" textAlignment="CENTER">
-                     <font>
-                        <Font name="System Bold" size="14.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets left="10.0" top="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <TextField fx:id="gameNameTextField" prefHeight="26.0" prefWidth="234.0">
-                     <VBox.margin>
-                        <Insets left="10.0" right="15.0" />
-                     </VBox.margin>
-                  </TextField>
-                  <Label alignment="CENTER" text="Game Platform">
-                     <font>
-                        <Font name="System Bold" size="14.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets left="10.0" top="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <CheckBox fx:id="pcCheckBox" mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="PC">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </CheckBox>
-                  <CheckBox fx:id="consoleCheckBox" mnemonicParsing="false" text="Console">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </CheckBox>
-                  <Label alignment="CENTER" text="Game Platform  Type">
-                     <font>
-                        <Font name="System Bold" size="14.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets left="10.0" top="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <CheckBox mnemonicParsing="false" text="XBOX" fx:id="xboxCheckBox">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </CheckBox>
-                  <CheckBox fx:id="ps5CheckBox" mnemonicParsing="false" text="PS5">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </CheckBox>
-                  <HBox>
+      <TabPane prefHeight="211.0" prefWidth="714.0" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+          <Tab text="Add Information">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="197.0" prefWidth="714.0">
                      <children>
-                        <Label alignment="CENTER" text="Game Version">
-                           <font>
-                              <Font name="System Bold" size="14.0" />
-                           </font>
-                           <HBox.margin>
-                              <Insets left="10.0" top="10.0" />
-                           </HBox.margin>
-                        </Label>
-                        <TextField fx:id="gameVersionTextField">
-                           <HBox.margin>
-                              <Insets left="10.0" top="10.0" />
-                           </HBox.margin>
-                        </TextField>
+                        <VBox layoutX="-7.0" layoutY="-2.0" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="5.0" AnchorPane.topAnchor="-2.0">
+                           <children>
+                              <HBox>
+                                 <children>
+                                    <Label alignment="CENTER" text="Game Name" textAlignment="CENTER">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="10.0" top="14.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <TextField fx:id="gameNameTextField" prefHeight="26.0" prefWidth="258.0" promptText="Enter game name...">
+                                       <HBox.margin>
+                                          <Insets left="20.0" top="10.0" />
+                                       </HBox.margin>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                              <HBox>
+                                 <children>
+                                    <Label alignment="CENTER" text="Game Version">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="10.0" top="8.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <TextField fx:id="gameVersionTextField" promptText="Enter game version...">
+                                       <HBox.margin>
+                                          <Insets left="10.0" top="5.0" />
+                                       </HBox.margin>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                              <HBox>
+                                 <children>
+                                    <VBox prefHeight="200.0" prefWidth="100.0">
+                                       <children>
+                                          <Label alignment="CENTER" text="Game Platform">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                             <VBox.margin>
+                                                <Insets left="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </Label>
+                                          <CheckBox fx:id="pcCheckBox" mnemonicParsing="false" text="PC">
+                                             <VBox.margin>
+                                                <Insets left="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </CheckBox>
+                                          <CheckBox fx:id="consoleCheckBox" mnemonicParsing="false" text="Console">
+                                             <VBox.margin>
+                                                <Insets bottom="10.0" left="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </CheckBox>
+                                       </children>
+                                    </VBox>
+                                    <Pane prefHeight="78.0" prefWidth="23.0">
+                                       <HBox.margin>
+                                          <Insets />
+                                       </HBox.margin>
+                                    </Pane>
+                                    <VBox prefHeight="53.0" prefWidth="142.0">
+                                       <children>
+                                          <Label alignment="CENTER" text="Game Platform  Type">
+                                             <font>
+                                                <Font size="14.0" />
+                                             </font>
+                                             <VBox.margin>
+                                                <Insets left="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </Label>
+                                          <CheckBox mnemonicParsing="false" text="XBOX" fx:id="xboxCheckBox">
+                                             <VBox.margin>
+                                                <Insets left="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </CheckBox>
+                                          <CheckBox fx:id="ps5CheckBox" mnemonicParsing="false" text="PS5">
+                                             <VBox.margin>
+                                                <Insets bottom="10.0" left="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </CheckBox>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox layoutX="392.0" layoutY="-2.0" AnchorPane.bottomAnchor="5.0" AnchorPane.leftAnchor="400.0" AnchorPane.topAnchor="-2.0">
+                           <children>
+                              <HBox>
+                                 <children>
+                                    <Label alignment="CENTER" text="Player Name">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="10.0" top="15.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <TextField fx:id="playerNameTextField" prefHeight="26.0" prefWidth="219.0" promptText="Enter player name...">
+                                       <HBox.margin>
+                                          <Insets left="10.0" top="10.0" />
+                                       </HBox.margin>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                              <HBox>
+                                 <children>
+                                    <Label alignment="CENTER" text=" Player ID">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="8.0" top="4.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <TextField fx:id="playerIDTextField" promptText="5 characters max...">
+                                       <HBox.margin>
+                                          <Insets left="32.0" />
+                                       </HBox.margin>
+                                    </TextField>
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets top="5.0" />
+                                 </VBox.margin>
+                              </HBox>
+                              <HBox>
+                                 <children>
+                                    <Label alignment="CENTER" text=" Player Rank">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="8.0" top="8.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <TextField fx:id="playerRankTextField" promptText="Enter player ranking...">
+                                       <HBox.margin>
+                                          <Insets left="15.0" top="5.0" />
+                                       </HBox.margin>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                              <HBox>
+                                 <children>
+                                    <Label alignment="CENTER" text="Does the player hold a record?">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                       <HBox.margin>
+                                          <Insets left="10.0" top="10.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                    <RadioButton fx:id="playerRecordRadioButton" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="17.0" prefWidth="0.0">
+                                       <HBox.margin>
+                                          <Insets left="10.0" top="10.0" />
+                                       </HBox.margin>
+                                    </RadioButton>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <Button fx:id="addRecordButton" layoutX="787.0" layoutY="38.0" mnemonicParsing="false" onAction="#addRecord" prefHeight="96.0" prefWidth="79.0" text="Add Data" />
                      </children>
-                  </HBox>
-                  <Label alignment="CENTER" text="Player Name">
-                     <font>
-                        <Font name="System Bold" size="14.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets left="10.0" top="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <TextField fx:id="playerNameTextField">
-                     <VBox.margin>
-                        <Insets left="10.0" right="15.0" />
-                     </VBox.margin>
-                  </TextField>
-                  <HBox>
+                  </AnchorPane>
+            </content>
+          </Tab>
+          <Tab text="Toolbar">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <Label alignment="CENTER" text="Player Record Holder">
-                           <font>
-                              <Font name="System Bold" size="14.0" />
-                           </font>
-                           <HBox.margin>
-                              <Insets left="10.0" top="10.0" />
-                           </HBox.margin>
-                        </Label>
-                        <RadioButton fx:id="playerRecordRadioButton" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="17.0" prefWidth="0.0">
-                           <HBox.margin>
-                              <Insets left="10.0" top="10.0" />
-                           </HBox.margin>
-                        </RadioButton>
+                        <AnchorPane prefHeight="173.0" prefWidth="889.0">
+                           <children>
+                              <HBox prefHeight="160.0" prefWidth="890.0">
+                                 <children>
+                                    <VBox>
+                                       <children>
+                                          <Button fx:id="gameAndPlayerButton" mnemonicParsing="false" onAction="#gameAndPlayer" prefWidth="1900.0" text="View Games and Players">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="10.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                          <Button fx:id="gameOnlyButton" mnemonicParsing="false" onAction="#gameOnly" prefWidth="1900.0" text="View Games">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                          <Button fx:id="playerOnlyButton" mnemonicParsing="false" onAction="#playerOnly" prefWidth="1900.0" text="View Players">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                          <Button fx:id="topPlayersButton" mnemonicParsing="false" onAction="#topPlayersCertainGame" prefWidth="1900.0" text="View Top Players for Games">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                          <Button fx:id="searchPlayerInfoButton" mnemonicParsing="false" onAction="#searchPlayerInfo" prefWidth="1900.0" text="Search for Player Information">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                       </children>
+                                    </VBox>
+                                    <VBox>
+                                       <children>
+                                          <Button fx:id="filterGameVersionButton" mnemonicParsing="false" onAction="#filterGameVersion" prefWidth="1900.0" text="Filter Games by Version">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="10.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                          <Button fx:id="filterPlatformButton" mnemonicParsing="false" onAction="#filterPlatform" prefWidth="1900.0" text="Filter by Platform">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                          <Button fx:id="filterPlayerIDButton" mnemonicParsing="false" onAction="#filterPlayerID" prefWidth="1900.0" text="Filter by Player ID">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                       </children>
+                                    </VBox>
+                                    <VBox>
+                                       <children>
+                                          <Button fx:id="removePlayerButton" mnemonicParsing="false" onAction="#removePlayerInfo" prefWidth="1900.0" text="Remove Player Information">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="10.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                          <Button fx:id="clearAllDataButton" mnemonicParsing="false" onAction="#clearAllData" prefWidth="1900.0" text="Clear All Data" textFill="RED">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="98.0" />
+                                             </VBox.margin>
+                                          </Button>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </AnchorPane>
                      </children>
-                  </HBox>
-                  <HBox prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <Label alignment="CENTER" text=" Player ID (5 Digit)">
-                           <font>
-                              <Font name="System Bold" size="14.0" />
-                           </font>
-                           <HBox.margin>
-                              <Insets left="8.0" top="10.0" />
-                           </HBox.margin>
-                        </Label>
-                        <TextField fx:id="playerIDTextField">
-                           <HBox.margin>
-                              <Insets left="10.0" top="10.0" />
-                           </HBox.margin>
-                        </TextField>
-                     </children>
-                  </HBox>
-                  <HBox prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <Label alignment="CENTER" text=" Player Rank">
-                           <font>
-                              <Font name="System Bold" size="14.0" />
-                           </font>
-                           <HBox.margin>
-                              <Insets left="10.0" top="10.0" />
-                           </HBox.margin>
-                        </Label>
-                        <TextField fx:id="playerRankTextField">
-                           <HBox.margin>
-                              <Insets left="10.0" top="10.0" />
-                           </HBox.margin>
-                        </TextField>
-                     </children>
-                  </HBox>
-                  <Button fx:id="addRecordButton" mnemonicParsing="false" onAction="#addRecord" prefHeight="25.0" prefWidth="104.0" text="Add Record">
-                     <VBox.margin>
-                        <Insets bottom="10.0" left="10.0" top="15.0" />
-                     </VBox.margin>
-                  </Button>
-               </children>
-            </VBox>
-            <VBox prefHeight="510.0" prefWidth="668.0">
-               <children>
-                  <Label text="VIEW">
-                     <font>
-                        <Font name="System Bold" size="14.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets left="10.0" top="10.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Button fx:id="gameAndPlayerButton" mnemonicParsing="false" onAction="#gameAndPlayer" prefHeight="25.0" prefWidth="200.0" text="Game and Player">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="gameOnlyButton" mnemonicParsing="false" onAction="#gameOnly" prefHeight="25.0" prefWidth="200.0" text="Game Only">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="playerOnlyButton" mnemonicParsing="false" onAction="#playerOnly" prefHeight="25.0" prefWidth="200.0" text="Player Only">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="searchPlayerInfoButton" mnemonicParsing="false" onAction="#searchPlayerInfo" prefHeight="25.0" prefWidth="200.0" text="Search player info">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="topPlayersButton" mnemonicParsing="false" onAction="#topPlayersCertainGame" prefHeight="25.0" prefWidth="200.0" text="Top Players Certain Game ">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="filterGameVersionButton" mnemonicParsing="false" onAction="#filterGameVersion" prefHeight="25.0" prefWidth="200.0" text="Filter with game version">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="filterPlatformButton" mnemonicParsing="false" onAction="#filterPlatform" prefHeight="25.0" prefWidth="200.0" text="Filter using platform">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="filterPlayerIDButton" mnemonicParsing="false" onAction="#filterPlayerID" prefHeight="25.0" prefWidth="200.0" text="Filter using player ID">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Label text="CONTROLS">
-                     <VBox.margin>
-                        <Insets left="10.0" top="10.0" />
-                     </VBox.margin>
-                     <font>
-                        <Font name="System Bold" size="14.0" />
-                     </font>
-                  </Label>
-                  <Button fx:id="removePlayerButton" mnemonicParsing="false" onAction="#removePlayerInfo" prefHeight="25.0" prefWidth="200.0" text="Remove Specific player info">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button fx:id="clearAllDataButton" mnemonicParsing="false" onAction="#clearAllData" prefHeight="25.0" prefWidth="200.0" text="Clear All data">
-                     <VBox.margin>
-                        <Insets left="10.0" top="5.0" />
-                     </VBox.margin>
-                  </Button>
-               </children>
-            </VBox>
-        </items>
-      </SplitPane>
-      <ScrollPane prefHeight="347.0" prefWidth="1393.0">
+                  </AnchorPane>
+            </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+      <AnchorPane>
+         <children>
+            <Label text="Records">
+               <padding>
+                  <Insets left="5.0" />
+               </padding>
+            </Label>
+         </children>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+      </AnchorPane>
+      <ScrollPane>
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="364.0" prefWidth="1467.0">
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="365.0">
                <children>
-                  <Label fx:id="displayRecords" text="Display Records Here" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0">
+                  <Label fx:id="displayRecords" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0">
                      <font>
                         <Font name="Courier New Bold" size="13.0" />
                      </font>
@@ -265,6 +323,10 @@
             </AnchorPane>
         </content>
       </ScrollPane>
-      <Label fx:id="outputLabel" text="Status Messages" />
+      <AnchorPane>
+         <children>
+            <Label fx:id="outputLabel" text="Boot up operational." textFill="#a1a1a1" />
+         </children>
+      </AnchorPane>
    </children>
 </VBox>
