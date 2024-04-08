@@ -104,6 +104,7 @@ public class MainController {
     // creates a "---------------" based on the length of the headings of the header used in gameplayerlist
     private static String GAME_SEP = "";
 
+
     static {
         for (int i = 0; i < GAME_HEADER.length(); i++) {
             GAME_SEP += "-";
