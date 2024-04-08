@@ -89,15 +89,15 @@ public class MainController {
     ///FORMATTING VARIABLES
 
     //Formating variables set as static FINAL GAME_NAME_FORMAT is used for spacing (used in gameplayer list)
-    private static final String GAME_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s";
+    private static final String GAME_NAME_FORMAT = "%-15s%-15s%-15s%-15s%-15s%-15s%-15s%-15s";
     //Game Header uses GAME_NAME_FORMAT to do indentation for the Headings (used in gameplayer list)
     private static final String GAME_HEADER = String.format(GAME_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version", "Player Name", "Player Record", "Player ID", "Player Rank");
     //used in gameOnlyList
-    private static final String GAME_ONLY_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s";
+    private static final String GAME_ONLY_NAME_FORMAT = "%-15s%-15s%-15s%-15s";
     //used in gameOnlyList
     private static final String GAME_ONLY_HEADER = String.format(GAME_ONLY_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version");
     //used in playerOnly list
-    private static final String PLAYER_ONLY_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s";
+    private static final String PLAYER_ONLY_NAME_FORMAT = "%-15s%-15s%-15s%-15s";
     //used in playerOnly list
     private static final String PLAYER_ONLY_HEADER = String.format(PLAYER_ONLY_NAME_FORMAT, "Player Name", "Player Record", "Player ID", "Player Rank");
 

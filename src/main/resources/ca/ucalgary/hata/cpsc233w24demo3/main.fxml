@@ -256,7 +256,11 @@
         <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="364.0" prefWidth="1467.0">
                <children>
-                  <Label fx:id="displayRecords" text="Display Records Here" />
+                  <Label fx:id="displayRecords" text="Display Records Here" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0">
+                     <font>
+                        <Font name="Courier New Bold" size="13.0" />
+                     </font>
+                  </Label>
                </children>
             </AnchorPane>
         </content>
