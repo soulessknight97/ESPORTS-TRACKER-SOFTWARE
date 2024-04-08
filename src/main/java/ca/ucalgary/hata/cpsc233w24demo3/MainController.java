@@ -155,56 +155,60 @@ public class MainController {
     //todo check for invalid input for all textfields and toggle group for the checkboxes
     @FXML
     public void addRecord() {
-        boolean doIT;
-        String gameName = gameNameTextField.getText();
-        String gamePlatform = null;
+        try {
+            boolean doIT;
+            String gameName = gameNameTextField.getText();
+            String gamePlatform = null;
 
-        if (pcCheckBox.isSelected()) {
-            gamePlatform = "PC";
-        } else if (consoleCheckBox.isSelected()) {
-            gamePlatform = "Console";
-        }
+            if (pcCheckBox.isSelected()) {
+                gamePlatform = "PC";
+            } else if (consoleCheckBox.isSelected()) {
+                gamePlatform = "Console";
+            }
 
-        int gamePlatformType = 0;
-        if (xboxCheckBox.isSelected()) {
-            gamePlatformType = 1;
-        } else if (ps5CheckBox.isSelected()) {
-            gamePlatformType = 2;
-        }
+            int gamePlatformType = 0;
+            if (xboxCheckBox.isSelected()) {
+                gamePlatformType = 1;
+            } else if (ps5CheckBox.isSelected()) {
+                gamePlatformType = 2;
+            }
 
-        double gameVersion = Double.parseDouble(gameVersionTextField.getText());
-        String playerName = playerNameTextField.getText();
-        boolean playerRecord = playerRecordRadioButton.isSelected();
-        String playerID = playerIDTextField.getText();
-        int playerRank = Integer.parseInt(playerRankTextField.getText());
+            double gameVersion = Double.parseDouble(gameVersionTextField.getText());
+            String playerName = playerNameTextField.getText();
+            boolean playerRecord = playerRecordRadioButton.isSelected();
+            String playerID = playerIDTextField.getText();
+            int playerRank = Integer.parseInt(playerRankTextField.getText());
 
-        doIT = data.StoreNewGame(gameName, gamePlatform, gamePlatformType, gameVersion, playerName, playerRecord, playerID, playerRank);
+            doIT = data.StoreNewGame(gameName, gamePlatform, gamePlatformType, gameVersion, playerName, playerRecord, playerID, playerRank);
 
-        if (doIT == true) {
-            outputLabel.setText("Stored a new game.");
-            gameNameTextField.clear();
-            pcCheckBox.setSelected(false);
-            consoleCheckBox.setSelected(false);
-            xboxCheckBox.setSelected(false);
-            ps5CheckBox.setSelected(false);
-            gameVersionTextField.clear();
-            playerNameTextField.clear();
-            playerRecordRadioButton.setSelected(false);
-            playerIDTextField.clear();
-            playerRankTextField.clear();
+            if (doIT == true) {
+                outputLabel.setText("Stored a new game.");
+                gameNameTextField.clear();
+                pcCheckBox.setSelected(false);
+                consoleCheckBox.setSelected(false);
+                xboxCheckBox.setSelected(false);
+                ps5CheckBox.setSelected(false);
+                gameVersionTextField.clear();
+                playerNameTextField.clear();
+                playerRecordRadioButton.setSelected(false);
+                playerIDTextField.clear();
+                playerRankTextField.clear();
 
-        } else if (doIT == false) {
-            outputLabel.setText("Could not add the game to the record due to duplication.");
-            gameNameTextField.clear();
-            pcCheckBox.setSelected(false);
-            consoleCheckBox.setSelected(false);
-            xboxCheckBox.setSelected(false);
-            ps5CheckBox.setSelected(false);
-            gameVersionTextField.clear();
-            playerNameTextField.clear();
-            playerRecordRadioButton.setSelected(false);
-            playerIDTextField.clear();
-            playerRankTextField.clear();
+            } else if (doIT == false) {
+                outputLabel.setText("Could not add the game to the record due to duplication.");
+                gameNameTextField.clear();
+                pcCheckBox.setSelected(false);
+                consoleCheckBox.setSelected(false);
+                xboxCheckBox.setSelected(false);
+                ps5CheckBox.setSelected(false);
+                gameVersionTextField.clear();
+                playerNameTextField.clear();
+                playerRecordRadioButton.setSelected(false);
+                playerIDTextField.clear();
+                playerRankTextField.clear();
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("One or more invalid inputs");
         }
     }
     @FXML
