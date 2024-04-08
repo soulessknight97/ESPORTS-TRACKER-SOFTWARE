@@ -151,7 +151,7 @@ public class MainController {
         // Initialize default button type as CANCEL
         ButtonType button = ButtonType.CANCEL;
     }
-
+    //todo check for invalid input for all textfields and toggle group for the checkboxes
     @FXML
     public void addRecord() {
         boolean doIT;
@@ -594,10 +594,41 @@ public class MainController {
     }
 
 
-    @FXML
-    void searchPlayerInfo(ActionEvent event) {
+        @FXML
+        void searchPlayerInfo(ActionEvent event) {
+            try {
+                // TODO: You need a separate filter textbox in SceneBuilder for this
+                String playerName = playerNameTextField.getText().trim();
 
-    }
+                // Use flag to check if player is found
+                boolean isPlayerFound = false;
+
+                //loop through to see if any player name matches
+                for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+                    // if player name is found
+                    if (gameAndPlayer.getPlayer().getPlayerName().equals(playerName)) {
+                        //put the details of the player in a string builder
+                        StringBuilder sb = new StringBuilder();
+                        sb.append(GAME_HEADER);
+                        sb.append("\n");
+                        sb.append(GAME_SEP);
+                        sb.append("\n");
+                        sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
+                        sb.append("\n");
+                        displayRecords.setText(sb.toString());
+                        isPlayerFound = true;
+                        break;
+                    }
+                }
+
+                // If no player is found, print a message
+                if (!isPlayerFound) {
+                    outputLabel.setText("No player found with name " + playerName);
+                }
+            } catch (Exception e) {
+                outputLabel.setText("An error occurred while searching for Player Info.");
+            }
+        }
 
 
 
