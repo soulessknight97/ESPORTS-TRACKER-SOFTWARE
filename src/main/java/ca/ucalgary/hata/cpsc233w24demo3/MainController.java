@@ -457,7 +457,16 @@ public class MainController {
         try {
             //todo need its separate filter textbox in scenebuilder
             //todo optional make it so that it shows all ID when clicked(have a button beside that shows the ids when clicked)
-            String playerID = playerIDTextField.getText().trim();
+
+            TextInputDialog playerIDDialog = new TextInputDialog();
+            playerIDDialog.setTitle("Filter by Player ID");
+            playerIDDialog.setHeaderText("Enter the player ID to filter by:");
+            Optional<String> playerIDResult = playerIDDialog.showAndWait();
+            if (!playerIDResult.isPresent()) {
+                return;
+            }
+            String playerID = playerIDResult.get();
+
             // Check if the input is a 5-digit number
             if (playerID.length() != 5 || !playerID.matches("[0-9]+")) {
                 outputLabel.setTextFill(Color.RED);
