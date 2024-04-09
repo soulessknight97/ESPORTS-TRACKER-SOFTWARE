@@ -734,30 +734,38 @@ public class MainController {
     }
 
 
-
+    /**
+     * loads a file
+     * displays records after loaded
+     */
 
     @FXML
     void load(ActionEvent event) {
+        // Create a file chooser
         loadFile = null;
         FileChooser fileChooser = new FileChooser();
+        //set the title of the file chooser
         fileChooser.setTitle("Load a File");
+        //set the initial directory of the file chooser
         fileChooser.setInitialDirectory(new File("."));
         fileChooser.setInitialFileName("data.csv");
         File file = fileChooser.showOpenDialog(new Stage());
+        //call the load method
         load(file);
         loadFile = file;
         viewRecords();
     }
-
     ///Helper method: LOAD
-
     private void load(File file) {
         outputLabel.setTextFill(Color.BLACK);
         outputLabel.setText("");
+        //load the file using the FileLoader class
         this.data = FileLoader.load(file);
+        //if the data is null, print an error message
         if (data == null) {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Failed to load data from file: " + file.getName());
+        //if the data is not null, print a success message
         } else {
             outputLabel.setTextFill(Color.GREEN);
             outputLabel.setText("Data loaded successfully: " + file.getName());
@@ -765,6 +773,8 @@ public class MainController {
         }
 
     }
+
+
 
 
         @FXML
