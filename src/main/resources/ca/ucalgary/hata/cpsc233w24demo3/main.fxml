@@ -275,7 +275,7 @@
                                                 <Insets left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
                                           </Button>
-                                          <Button fx:id="viewPlayerRankingsButton" mnemonicParsing="false" prefWidth="1900.0" text="View Player Rankings">
+                                          <Button fx:id="viewPlayerRankingsButton" mnemonicParsing="false" onAction="#topPlayersToACertainGame" prefWidth="1900.0" text="View Player Rankings">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
