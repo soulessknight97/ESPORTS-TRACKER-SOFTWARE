@@ -289,7 +289,7 @@ public class Data {
         if (del == false)
         {
             //if boolean is false means nothing was deleted
-            System.out.println("The player ID and player rank you mentioned does not exist in the record");
+            System.out.println("The player ID and player name you mentioned does not exist in the record");
         }
         else if (del == true) {
             //if boolean is true means a player record was deleted

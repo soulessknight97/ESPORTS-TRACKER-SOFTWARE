@@ -133,6 +133,14 @@ public class MainController {
     @FXML
     public void initialize () {
         data = new Data();
+
+        // Add a listener to the pcCheckBox
+        pcCheckBox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+            greyOutCheckBoxes();
+        });
+
+        // Call the method once to set the initial state
+        greyOutCheckBoxes();
     }
 
     @FXML
@@ -198,20 +206,22 @@ public class MainController {
             }
 
             int gamePlatformType = 0;
-            if (xboxCheckBox.isSelected() == false && ps5CheckBox.isSelected() == false){
-                outputLabel.setTextFill(Color.RED);
-                outputLabel.setText("Please select at least one of the following game platforms (Xbox or PS5).");
-                return;
-            }else if (xboxCheckBox.isSelected() == true && ps5CheckBox.isSelected() == true){
-                outputLabel.setTextFill(Color.RED);
-                outputLabel.setText("Please select only one of the following either Xbox or PS5.");
-                return;
-            }
-            else {
-                if (xboxCheckBox.isSelected()) {
-                    gamePlatformType = 1;
-                } else if (ps5CheckBox.isSelected()) {
-                    gamePlatformType = 2;
+
+          if(gamePlatform.equals("Console")) {
+                if (xboxCheckBox.isSelected() == false && ps5CheckBox.isSelected() == false) {
+                    outputLabel.setTextFill(Color.RED);
+                    outputLabel.setText("Please select at least one of the following game platforms (Xbox or PS5).");
+                    return;
+                } else if (xboxCheckBox.isSelected() == true && ps5CheckBox.isSelected() == true) {
+                    outputLabel.setTextFill(Color.RED);
+                    outputLabel.setText("Please select only one of the following either Xbox or PS5.");
+                    return;
+                } else {
+                    if (xboxCheckBox.isSelected()) {
+                        gamePlatformType = 1;
+                    } else if (ps5CheckBox.isSelected()) {
+                        gamePlatformType = 2;
+                    }
                 }
             }
 
@@ -301,6 +311,17 @@ public class MainController {
             outputLabel.setText("One or more invalid entries");
         }
     }
+
+    private void greyOutCheckBoxes() {
+        if (pcCheckBox.isSelected()) {
+            xboxCheckBox.setDisable(true);
+            ps5CheckBox.setDisable(true);
+        } else {
+            xboxCheckBox.setDisable(false);
+            ps5CheckBox.setDisable(false);
+        }
+    }
+
     @FXML
     void clearAllData(ActionEvent event) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
