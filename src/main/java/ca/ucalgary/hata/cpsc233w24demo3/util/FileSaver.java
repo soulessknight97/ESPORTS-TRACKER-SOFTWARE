@@ -29,16 +29,7 @@ public class FileSaver {
 
             }
             fileWriter.flush();
-//            fileWriter.write("Games only: \n");
-//            for(Game game: data.getGameOnlyList()){
-//                fileWriter.write(String.format("%s,%s,%s,%s%n", game.getGameName(), game.getGamePlatform(), game.getGamePlatformType(), game.getGameVersion()));
-//            }
-//            fileWriter.flush();
-//            fileWriter.write("Players only: \n");
-//            for(Player player: data.getPlayerOnlyList()){
-//                fileWriter.write(String.format("%s,%s,%s,%s%n",player.getPlayerName(), player.isPlayerRecord(), player.getPlayerID(), player.getPlayerRank()));
-//            }
-//            fileWriter.flush();
+
 
         } catch (IOException e) {
             return false;

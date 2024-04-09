@@ -57,36 +57,6 @@ public class FileLoader {
 
     }
 
-//            while (scanner.hasNextLine()) {
-//                line = scanner.nextLine();
-//                if (line.equals("Games only: ")){
-//                    String[] splitPart = line.split(",");
-//                    String gameName = splitPart[0];
-//                    String gamePlatform = splitPart[1];
-//                    int gamePlatformType = Integer.parseInt(splitPart[2]);
-//                    double gameVersion = Double.parseDouble(splitPart[3]);
-//                    String playerName = splitPart[4];
-//                    boolean playerRecord = Boolean.parseBoolean(splitPart[5]);
-//                    String playerID = splitPart[6];
-//                    int playerRank = Integer.parseInt(splitPart[7]);
-//                    data.StoreNewGame(gameName, gamePlatform, gamePlatformType,gameVersion,playerName,playerRecord,playerID,playerRank);
-//                } else if (line.equals("Players only: ")) {
-//                    String[] splitPart = line.split(",");
-//                    String gameName = splitPart[0];
-//                    String gamePlatform = splitPart[1];
-//                    int gamePlatformType = Integer.parseInt(splitPart[2]);
-//                    double gameVersion = Double.parseDouble(splitPart[3]);
-//                    String playerName = splitPart[4];
-//                    boolean playerRecord = Boolean.parseBoolean(splitPart[5]);
-//                    String playerID = splitPart[6];
-//                    int playerRank = Integer.parseInt(splitPart[7]);
-//                    data.StoreNewGame(gameName, gamePlatform, gamePlatformType,gameVersion,playerName,playerRecord,playerID,playerRank);
-//
-//                }
-//
-//
-//
-//            }
 
 
 
