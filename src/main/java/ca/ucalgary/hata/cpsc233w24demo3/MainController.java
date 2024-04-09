@@ -181,7 +181,7 @@ public class MainController {
 
             if(pcCheckBox.isSelected() == false && consoleCheckBox.isSelected() == false){
                 outputLabel.setTextFill(Color.RED);
-                outputLabel.setText("Please select a game platform (PC or Console).");
+                outputLabel.setText("Please select at least one of the following game platform (PC or Console).");
                 return;
             }
             else if (pcCheckBox.isSelected() == true && consoleCheckBox.isSelected() == true){
@@ -199,11 +199,11 @@ public class MainController {
             int gamePlatformType = 0;
             if (xboxCheckBox.isSelected() == false && ps5CheckBox.isSelected() == false){
                 outputLabel.setTextFill(Color.RED);
-                outputLabel.setText("Please select a game platform (Xbox or PS5).");
+                outputLabel.setText("Please select at least one of the following game platforms (Xbox or PS5).");
                 return;
             }else if (xboxCheckBox.isSelected() == true && ps5CheckBox.isSelected() == true){
                 outputLabel.setTextFill(Color.RED);
-                outputLabel.setText("Please select a game platform (Xbox or PS5).");
+                outputLabel.setText("Please select only one of the following either Xbox or PS5.");
                 return;
             }
             else {
@@ -238,6 +238,10 @@ public class MainController {
             if(playerIDTextField.getText().isEmpty()){
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please enter a player ID.");
+                return;
+            }else if(playerIDTextField.getText().length() != 5){
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Player ID can only be 5 digits long.");
                 return;
             }else {
                 try {
