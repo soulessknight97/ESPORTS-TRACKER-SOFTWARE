@@ -722,8 +722,23 @@ public class MainController {
         @FXML
         void searchPlayerInfo(ActionEvent event) {
             try {
-                // TODO: You need a separate filter textbox in SceneBuilder for this
-                String playerName = playerNameTextField.getText().trim();
+                TextInputDialog playerNameDialog = new TextInputDialog();
+                playerNameDialog.setTitle("Search for Player");
+                playerNameDialog.setHeaderText("Enter the player name you want to search:");
+                Optional<String> playerNameResult = playerNameDialog.showAndWait();
+                if (!playerNameResult.isPresent()) {
+                    return;
+                }
+                String playerName = playerNameResult.get();
+
+                TextInputDialog playerIDDialog = new TextInputDialog();
+                playerIDDialog.setTitle("Search for Player");
+                playerIDDialog.setHeaderText("Enter the player ID associated with player " + playerName + ":");
+                Optional<String> playerIDResult = playerIDDialog.showAndWait();
+                if (!playerIDResult.isPresent()) {
+                    return;
+                }
+                String playerID = playerIDResult.get();
 
                 // Use flag to check if player is found
                 boolean isPlayerFound = false;
@@ -731,7 +746,7 @@ public class MainController {
                 //loop through to see if any player name matches
                 for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
                     // if player name is found
-                    if (gameAndPlayer.getPlayer().getPlayerName().equals(playerName)) {
+                    if (gameAndPlayer.getPlayer().getPlayerName().equals(playerName) && gameAndPlayer.getPlayer().getPlayerID().equals(playerID)) {
                         //put the details of the player in a string builder
                         StringBuilder sb = new StringBuilder();
                         sb.append(GAME_HEADER);
