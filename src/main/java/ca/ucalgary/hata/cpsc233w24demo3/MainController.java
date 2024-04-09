@@ -882,5 +882,62 @@ public class MainController {
         }
         displayRecords.setText(output.toString());
     }
+    @FXML
+    void updatePlayerRecord() {
+        //have a sperate textfield for playerID
+        String playerID = playerIDTextField.getText();
+
+        //stores the player to update
+        Player playerToUpdate = null;
+        for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+            if (gameAndPlayer.getPlayer().getPlayerID().equals(playerID)) {
+                playerToUpdate = gameAndPlayer.getPlayer();
+                break;
+            }
+        }
+
+        if (playerToUpdate == null) {
+            outputLabel.setText("No player found with ID " + playerID);
+            return;
+        }
+        //possibly change this to a popup that displays three button options
+        String choice = updateChoiceComboBox.getValue();
+
+        switch (choice) {
+            //maybe change to button
+            case "Player name":
+                //need a box to enter the new name
+                String newName = newNameTextField.getText();
+                playerToUpdate.setPlayerName(newName);
+                break;
+
+            case "Player record":
+                //need a radio button to select new record
+                boolean newRecord = newRecordRadioButton.isSelected();
+                playerToUpdate.setPlayerRecord(newRecord);
+                break;
+
+            case "Player rank":
+                //need a box to enter the new rank
+                int newRank = Integer.parseInt(newRankTextField.getText());
+
+                try {
+                    // Check if rank already exists
+                    for (Player player : playersList) {
+                        if (player.getPlayerRank() == newRank) {
+                            throw new IllegalArgumentException("Rank already exists.");
+                        }
+                    }
+
+                    playerToUpdate.setPlayerRank(newRank);
+                } catch (IllegalArgumentException e) {
+                    // Display the error message in the output label and return to the menu
+                    outputLabel.setText(e.getMessage());
+                    return;
+                }
+                break;
+        }
+        outputLabel.setText("Player record updated successfully.");
+    }
 
 }
