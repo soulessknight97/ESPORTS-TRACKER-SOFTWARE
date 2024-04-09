@@ -912,25 +912,43 @@ public class MainController {
             outputLabel.setText("Failed to save data to file: " + file.getName());
         }
     }
+
+
+
+    /**
+     * search for player info
+     * gets player name and player ID using dialog boxes
+     * creates a confirmation dialog
+     * if matches are found, displays the player info
+     * checks for exceptions and displays error messages
+     */
     @FXML
     void searchPlayerInfo(ActionEvent event) {
             try {
+                // Create a dialog for player name
                 TextInputDialog playerNameDialog = new TextInputDialog();
+                // Set the title and header of the dialog
                 playerNameDialog.setTitle("Search for Player");
                 playerNameDialog.setHeaderText("Enter the player name you want to search:");
+                // Show the dialog and wait for the user's response
                 Optional<String> playerNameResult = playerNameDialog.showAndWait();
                 if (!playerNameResult.isPresent()) {
                     return;
                 }
+                // Get the player name
                 String playerName = playerNameResult.get();
-
+                // Create a dialog for player ID
                 TextInputDialog playerIDDialog = new TextInputDialog();
+                // Set the title and header of the dialog
                 playerIDDialog.setTitle("Search for Player");
                 playerIDDialog.setHeaderText("Enter the player ID associated with player " + playerName + ":");
+                // Show the dialog and wait for the user's response
                 Optional<String> playerIDResult = playerIDDialog.showAndWait();
+                // If the user did not enter anything, return
                 if (!playerIDResult.isPresent()) {
                     return;
                 }
+                // Get the player ID
                 String playerID = playerIDResult.get();
 
                 // Use flag to check if player is found
@@ -942,10 +960,12 @@ public class MainController {
                     if (gameAndPlayer.getPlayer().getPlayerName().equals(playerName) && gameAndPlayer.getPlayer().getPlayerID().equals(playerID)) {
                         //put the details of the player in a string builder
                         StringBuilder sb = new StringBuilder();
+                        // Print the header and separator
                         sb.append(GAME_HEADER);
                         sb.append("\n");
                         sb.append(GAME_SEP);
                         sb.append("\n");
+                        // Print the details attached to the player name
                         sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
                         sb.append("\n");
                         displayRecords.setText(sb.toString());
@@ -958,6 +978,7 @@ public class MainController {
                 if (!isPlayerFound) {
                     outputLabel.setText("No player found with name " + playerName);
                 }
+                // Catch exceptions and display error message
             } catch (Exception e) {
                 outputLabel.setText("An error occurred while searching for Player Info.");
             }
