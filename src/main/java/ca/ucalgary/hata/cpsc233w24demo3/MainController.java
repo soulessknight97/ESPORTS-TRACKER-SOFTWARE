@@ -19,11 +19,15 @@ import ca.ucalgary.hata.cpsc233w24demo3.util.FileSaver;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.scene.layout.GridPane;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.ToggleGroup;
 
 import java.io.File;
 import java.util.*;
@@ -1053,8 +1057,111 @@ public class MainController {
 
     @FXML
     void updatePlayerRecord() {
+        TextInputDialog playerIDDialog = new TextInputDialog();
+        playerIDDialog.setTitle("Update Player Information");
+        playerIDDialog.setHeaderText("Enter the player ID for which you would like to update information:");
+        Optional<String> playerIDResult = playerIDDialog.showAndWait();
+        if (!playerIDResult.isPresent()) {
+            return;
+        }
+        String playerID = playerIDResult.get();
+
+        Player playerToUpdate = data.getGameAndPlayerList().stream().filter(gameAndPlayer -> gameAndPlayer.getPlayer().getPlayerID().equals(playerID)).findFirst().map(GameAndPlayer::getPlayer).orElse(null);
+        // Assuming data.getGameAndPlayerList() returns a list of some objects that contain players
+
+        if (playerToUpdate == null) {
+            outputLabel.setText("No player found with ID " + playerID);
+            return;
+        }
+
+        // Create the custom dialog for updating player info
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.setTitle("Update Player Information");
+        dialog.setHeaderText("Update details for Player ID: " + playerID);
+
+        // Set the button types
+        ButtonType applyButtonType = new ButtonType("Apply Changes", ButtonType.OK.getButtonData());
+        dialog.getDialogPane().getButtonTypes().addAll(applyButtonType, ButtonType.CANCEL);
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(20, 150, 10, 10));
+
+        TextField playerNameTextField = new TextField(playerToUpdate.getPlayerName());
+        playerNameTextField.setPromptText("New Player Name");
+        TextField playerIDTextField = new TextField(playerToUpdate.getPlayerID());
+        playerIDTextField.setPromptText("New Player ID");
+        TextField playerRankTextField = new TextField(String.valueOf(playerToUpdate.getPlayerRank()));
+        playerRankTextField.setPromptText("New Player Rank");
+
+        ToggleGroup recordToggleGroup = new ToggleGroup();
+        RadioButton recordYes = new RadioButton("Yes");
+        recordYes.setToggleGroup(recordToggleGroup);
+        RadioButton recordNo = new RadioButton("No");
+        recordNo.setToggleGroup(recordToggleGroup);
+        // Assume the player does not hold a record by default
+        recordNo.setSelected(true);
+
+        grid.add(new Label("Player Name:"), 0, 0);
+        grid.add(playerNameTextField, 1, 0);
+        grid.add(new Label("Player ID:"), 0, 1);
+        grid.add(playerIDTextField, 1, 1);
+        grid.add(new Label("Player Rank:"), 0, 2);
+        grid.add(playerRankTextField, 1, 2);
+        grid.add(new Label("Holds Record:"), 0, 3);
+        grid.add(recordYes, 1, 3);
+        grid.add(recordNo, 2, 3);
+
+        dialog.getDialogPane().setContent(grid);
+
+        // Set action on Apply button
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == applyButtonType) {
+                String newName = playerNameTextField.getText().trim();
+                if (!newName.isEmpty()) {
+                    playerToUpdate.setPlayerName(newName);
+                }
+
+                String newID = playerIDTextField.getText().trim();
+                if (!newID.isEmpty()) {
+                    playerToUpdate.setPlayerID(newID);
+                }
+
+                String newRank = playerRankTextField.getText().trim();
+                if (!newRank.isEmpty()) {
+                    try {
+                        int rank = Integer.parseInt(newRank); // Assuming player rank is an integer
+                        playerToUpdate.setPlayerRank(rank);
+                    } catch (NumberFormatException e) {
+                        outputLabel.setText("Invalid rank format.");
+                        return null;
+                    }
+                }
+
+                boolean newRecord = recordYes.isSelected();
+                playerToUpdate.setPlayerRecord(newRecord);
+
+                outputLabel.setText("Player record updated successfully.");
+            }
+            return null;
+        });
+
+        dialog.showAndWait();
+    }
+    }
+
+        /*
         //have a sperate textfield for playerID
-        String playerID = playerIDTextField.getText();
+
+        TextInputDialog playerIDDialog = new TextInputDialog();
+        playerIDDialog.setTitle("Update Player Information");
+        playerIDDialog.setHeaderText("Enter the player ID for which you would like to update information on:");
+        Optional<String> playerIDResult = playerIDDialog.showAndWait();
+        if (!playerIDResult.isPresent()) {
+            return;
+        }
+        String playerID = playerIDResult.get();
 
         //stores the player to update
         Player playerToUpdate = null;
@@ -1070,43 +1177,74 @@ public class MainController {
             return;
         }
         //possibly change this to a popup that displays three button options
-        String choice = updateChoiceComboBox.getValue();
 
-        switch (choice) {
-            //maybe change to button
-            case "Player name":
-                //need a box to enter the new name
-                String newName = newNameTextField.getText();
-                playerToUpdate.setPlayerName(newName);
-                break;
+        // Create the custom dialog.
+        Dialog<Player> dialog = new Dialog<>();
+        dialog.setTitle("Player Information");
+        dialog.setHeaderText("Enter player details:");
 
-            case "Player record":
-                //need a radio button to select new record
-                boolean newRecord = newRecordRadioButton.isSelected();
-                playerToUpdate.setPlayerRecord(newRecord);
-                break;
+        // Set the button types.
+        ButtonType applyButtonType = new ButtonType("Apply Changes", ButtonType.OK.getButtonData());
+        dialog.getDialogPane().getButtonTypes().addAll(applyButtonType, ButtonType.CANCEL);
 
-            case "Player rank":
-                //need a box to enter the new rank
-                int newRank = Integer.parseInt(newRankTextField.getText());
+        // Create the player name, id, and rank labels and fields.
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(20, 150, 10, 10));
 
-                try {
-                    // Check if rank already exists
-                    for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
-                        if (gameAndPlayer.getPlayer().getPlayerRank() == newRank) {
-                            throw new IllegalArgumentException("Rank already exists.");
-                        }
-                    }
+        TextField playerNameTextField = new TextField();
+        playerNameTextField.setPromptText("Player Name");
+        TextField playerIDTextField = new TextField();
+        playerIDTextField.setPromptText("Player ID");
+        TextField playerRankTextField = new TextField();
+        playerRankTextField.setPromptText("Player Rank");
 
-                    playerToUpdate.setPlayerRank(newRank);
-                } catch (IllegalArgumentException e) {
-                    // Display the error message in the output label and return to the menu
-                    outputLabel.setText(e.getMessage());
-                    return;
+        grid.add(new Label("Player Name:"), 0, 0);
+        grid.add(playerNameTextField, 1, 0);
+        grid.add(new Label("Player ID:"), 0, 1);
+        grid.add(playerIDTextField, 1, 1);
+        grid.add(new Label("Player Rank:"), 0, 2);
+        grid.add(playerRankTextField, 1, 2);
+
+        dialog.getDialogPane().setContent(grid);
+
+        // Request focus on the player name field by default.
+        dialog.getDialogPane().setOnZoom(event -> playerNameTextField.requestFocus());
+
+        String newName = playerNameTextField.getText();
+        playerToUpdate.setPlayerName(newName);
+
+//        boolean newRecord = newRecordRadioButton.isSelected();
+//        playerToUpdate.setPlayerRecord(newRecord);
+
+        String newID = playerIDTextField.getText();
+        playerToUpdate.setPlayerID(newID);
+
+        String newRank = playerRankTextField.getText();
+
+
+        try {
+            // Check if rank already exists
+            for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+                if (gameAndPlayer.getPlayer().getPlayerRank() == newRank) {
+                    throw new IllegalArgumentException("Rank already exists.");
                 }
-                break;
+            }
+
+            playerToUpdate.setPlayerRank(newRank);
+        } catch (IllegalArgumentException e) {
+            // Display the error message in the output label and return to the menu
+            outputLabel.setText(e.getMessage());
+            return;
         }
         outputLabel.setText("Player record updated successfully.");
-    }
 
-}
+
+
+        }
+
+         */
+
+
+
