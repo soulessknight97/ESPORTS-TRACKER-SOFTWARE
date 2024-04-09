@@ -356,6 +356,10 @@ public class MainController {
         playerRecordRadioButton.setDisable(true);
         playerIDTextField.setDisable(true);
         playerRankTextField.setDisable(true);
+        pcCheckBox.setDisable(true);
+        consoleCheckBox.setDisable(true);
+        xboxCheckBox.setDisable(true);
+        ps5CheckBox.setDisable(true);
         // Enable the gameVersionTextField
         gameVersionTextField.setDisable(false);
     }
