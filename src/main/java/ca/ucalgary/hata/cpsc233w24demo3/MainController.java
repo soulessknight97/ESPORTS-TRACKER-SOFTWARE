@@ -923,8 +923,8 @@ public class MainController {
 
                 try {
                     // Check if rank already exists
-                    for (Player player : playersList) {
-                        if (player.getPlayerRank() == newRank) {
+                    for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+                        if (gameAndPlayer.getPlayer().getPlayerRank() == newRank) {
                             throw new IllegalArgumentException("Rank already exists.");
                         }
                     }
