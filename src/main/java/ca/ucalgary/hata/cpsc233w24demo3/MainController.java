@@ -1,4 +1,11 @@
 package ca.ucalgary.hata.cpsc233w24demo3;
+/**
+ * Demo 3 GUI of the E-SPORTS TRACKER
+ * Tutorial 14(All three of us)
+ * John Vu 30204314
+ * Hamza Ata 30227411
+ * Martin Van 10130563
+ */
 
 import ca.ucalgary.hata.cpsc233w24demo3.comparators.GameAndPlayerComparator;
 import ca.ucalgary.hata.cpsc233w24demo3.comparators.GameComparator;
@@ -301,9 +308,21 @@ public class MainController {
             outputLabel.setText("One or more invalid entries");
         }
     }
+
+
+    /**
+     * Action event for the clearAllDataButton
+     * pop up a confirmation dialog to confirm if the user wants to clear all data
+     * if the user clicks OK, clear all data
+     * if the user clicks CANCEL, do nothing
+     * calls on the private method clearAllData() to clear all data
+     */
+
     @FXML
     void clearAllData(ActionEvent event) {
+        // Create a confirmation dialog alert
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        // Set the title, header text, and content text of the dialog
         alert.setTitle("Confirmation Dialog");
         alert.setHeaderText("Clear All Data");
         alert.setContentText("Would you like to clear all data?");
@@ -324,12 +343,16 @@ public class MainController {
     }
 
         private void clearAllData() {
-            data.clearData(); //Goes to the clearData() in data.class which clears all data stored in ArrayLists/HM/HS
+            //Goes to the clearData() in data.class which clears all data stored in ArrayLists/HM/HS
+            data.clearData();
             System.out.println("Your data has now been cleared");
         }
 
     /**
      * Close the application
+     * creates a confirmation dialog alert to confirm if the user wants to quit the application
+     * if the user clicks OK, close the application
+     * @param event
      */
     @FXML
     void close(ActionEvent event) {
@@ -347,6 +370,10 @@ public class MainController {
         }
 
     }
+
+
+
+
     @FXML
     // This method is called when the "Enable Filter" button is clicked
     public void enableVersionFilter() {
@@ -364,6 +391,15 @@ public class MainController {
         gameVersionTextField.setDisable(false);
     }
 
+
+
+
+    /**
+     * is an action event for the filterGameVersionButton
+     * used to filter info by game version
+     * uses string builder to display the records
+     * catches exceptions and displays error messages
+     */
     @FXML
     void filterGameVersion(ActionEvent event) {
         try {
@@ -379,12 +415,14 @@ public class MainController {
             for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
                 // If game version is found, print the details
                 if (gameAndPlayer.getGame().getGameVersion() == gameVersion) {
-                        // Print the details attached to the game version
+                        // Print the details attached to the game version using a StringBuilder
+                        //prints header and seperator
                         StringBuilder sb = new StringBuilder();
                         sb.append(GAME_HEADER);
                         sb.append("\n");
                         sb.append(GAME_SEP);
                         sb.append("\n");
+                        //prints the game name, platform, platform type, version, player name, player record, player ID, and player rank
                         sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
                         sb.append("\n");
                         displayRecords.setText(sb.toString());
@@ -398,12 +436,15 @@ public class MainController {
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("No game found with version " + gameVersion);
             }
+            // Catch exceptions and display error message
         } catch (NumberFormatException e) {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Invalid input. Please enter a valid number.");
+            // Catch if the game version is not found
         } catch (NullPointerException e) {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("An error occurred while processing the request. Please make sure all fields are properly set.");
+            // disble other fields so that we can filter only the version
         }finally {
             gameNameTextField.setDisable(false);
             playerNameTextField.setDisable(false);
@@ -417,6 +458,14 @@ public class MainController {
         }
     }
 
+
+
+        /**
+         * is an action event for the filterPlatformButton
+         * used to filter info by platform
+         * uses string builder to display the records
+         * catches exceptions and displays error messages
+         */
         @FXML
         void filterPlatform(ActionEvent event) {
             try {
@@ -448,17 +497,26 @@ public class MainController {
                 if (!isGameFound) {
                     outputLabel.setText("No game found with platform " + platform);
                 }
+                // Catch exceptions and display error message
             } catch (Exception e) {
                 outputLabel.setText("An error occurred while filtering by platform.");
             }
         }
 
+
+    /**
+        * is an action event for the filterPlayerIDButton
+     * used to filter info by player ID
+     * uses string builder to display the records
+     * catches exceptions and displays error messages
+     */
     @FXML
     void filterPlayerID(ActionEvent event) {
         try {
             //todo need its separate filter textbox in scenebuilder
             //todo optional make it so that it shows all ID when clicked(have a button beside that shows the ids when clicked)
 
+            // Create a dialog for entering player ID
             TextInputDialog playerIDDialog = new TextInputDialog();
             playerIDDialog.setTitle("Filter by Player ID");
             playerIDDialog.setHeaderText("Enter the player ID to filter by:");
@@ -470,6 +528,7 @@ public class MainController {
 
             // Check if the input is a 5-digit number
             if (playerID.length() != 5 || !playerID.matches("[0-9]+")) {
+                // If not, print an error message
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("That is not a number or the number is not 5 digits. Please enter a 5 digit number.");
                 return;
@@ -480,7 +539,7 @@ public class MainController {
             for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
                 // If id is found, print the details
                 if (gameAndPlayer.getPlayer().getPlayerID().equals(playerID)) {
-                    // Print the details attached to the playerid
+                    // Print the details attached to the playerid with header and seperator
                     StringBuilder sb = new StringBuilder();
                     sb.append(GAME_HEADER);
                     sb.append("\n");
@@ -498,6 +557,7 @@ public class MainController {
             if (!isPlayerFound) {
                 outputLabel.setText("No player found with ID " + playerID);
             }
+            // Catch exceptions and display error message
         } catch (Exception e) {
             outputLabel.setText("An error occurred while filtering by Player ID.");
         }
@@ -505,26 +565,37 @@ public class MainController {
 
 
 
+
+
+        /**
+         * for printing both game and player data
+         * checks for exceptions and displays error messages
+         */
         @FXML
         void gameAndPlayer(ActionEvent event) {
+            // Try to view the records
             try {
                 viewRecords();
+                // If successful, print a success message
                 outputLabel.setTextFill(Color.GREEN);
                 outputLabel.setText("Successfully loaded game and player data.");
+                // Catch exceptions and display error message
             } catch (Exception e) {
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Failed to load game and player data. Error: " + e.getMessage());
             }
         }
-
     ///Helper methods: VIEW RECORDS
     private void viewRecords() {
+            // Get the list of game and player records from the Data class
         ArrayList<GameAndPlayer> gameAndPlayerList = data.getGameAndPlayerList();
+        // Sort the list of game records in alphabetical order
         gameAndPlayerList.sort(new GameAndPlayerComparator());
         viewRecords(gameAndPlayerList);
     }
-
+    ///Helper methods: VIEW RECORDS
     private void viewRecords(ArrayList<GameAndPlayer> gameAndPlayerList) {
+        // Initialize a StringBuilder
         StringBuilder sb = new StringBuilder();
         // Print the header for the game records
         sb.append(GAME_HEADER);
@@ -543,26 +614,37 @@ public class MainController {
     }
 
 
-        @FXML
+
+
+
+    /**
+     * for printing only game data
+     * checks for exceptions and displays error messages
+     */
+    @FXML
         void gameOnly(ActionEvent event) {
             try {
+                // Try to view the games
                 viewGames();
+                // If successful, print a success message
                 outputLabel.setTextFill(Color.GREEN);
                 outputLabel.setText("Successfully loaded game data.");
+                // Catch exceptions and display error message
             } catch (Exception e) {
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Failed to load game data. Error: " + e.getMessage());
             }
         }
+
     //Helper methods: VIEW GAME ONLY
-
-
     private void viewGames() {
+        // Get the list of game records from the Data class
         ArrayList<Game> gameOnlyList = data.getGameOnlyList();
+        // Sort the list of game records in alphabetical order
         gameOnlyList.sort(new GameComparator());
         viewGames(gameOnlyList);
     }
-
+    ///Helper methods: VIEW GAME ONLY
     private void viewGames(ArrayList<Game> gameOnlyList) {
         StringBuilder sb = new StringBuilder();
         // Print the header for the games
@@ -583,54 +665,35 @@ public class MainController {
     }
 
 
+
+
+
+    /**
+     * for printing only player data
+     * checks for exceptions and displays error messages
+     */
     @FXML
-    void load(ActionEvent event) {
-        loadFile = null;
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Load a File");
-        fileChooser.setInitialDirectory(new File("."));
-        fileChooser.setInitialFileName("data.csv");
-        File file = fileChooser.showOpenDialog(new Stage());
-        load(file);
-        loadFile = file;
-        viewRecords();
-    }
-
-
-    ///Helper method: LOAD
-    private void load(File file) {
-        outputLabel.setTextFill(Color.BLACK);
-        outputLabel.setText("");
-        this.data = FileLoader.load(file);
-        if (data == null) {
-            outputLabel.setTextFill(Color.RED);
-            outputLabel.setText("Failed to load data from file: " + file.getName());
-        } else {
+    void playerOnly(ActionEvent event) {
+        try {
+            // Try to view the players
+            viewPlayers();
             outputLabel.setTextFill(Color.GREEN);
-            outputLabel.setText("Data loaded successfully: " + file.getName());
-
+            outputLabel.setText("Successfully loaded player data.");
+        } catch (Exception e) {
+            // Catch exceptions and display error message
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Failed to load player data. Error: " + e.getMessage());
         }
-
     }
-
-        @FXML
-        void playerOnly(ActionEvent event) {
-            try {
-                viewPlayers();
-                outputLabel.setTextFill(Color.GREEN);
-                outputLabel.setText("Successfully loaded player data.");
-            } catch (Exception e) {
-                outputLabel.setTextFill(Color.RED);
-                outputLabel.setText("Failed to load player data. Error: " + e.getMessage());
-            }
-        }
     ///Helper methods: VIEW PLAYER ONLY
     private void viewPlayers() {
+        // Get the list of player records from the Data class
         ArrayList<Player> playerOnlyList = data.getPlayerOnlyList();
+        // Sort the list of player records in alphabetical order
         playerOnlyList.sort(new PlayerComparator());
         viewPlayers(playerOnlyList);
     }
-
+    ///Helper methods: VIEW PLAYER ONLY
     private void viewPlayers(ArrayList<Player> playerOnlyList) {
         StringBuilder sb = new StringBuilder();
         // Print the header for the players
@@ -646,6 +709,39 @@ public class MainController {
             sb.append(String.format(PLAYER_ONLY_NAME_FORMAT + "%n", player.getPlayerName(), player.isPlayerRecord(), player.getPlayerID(), player.getPlayerRank()));
         }
         displayRecords.setText(sb.toString());
+    }
+
+
+
+
+    @FXML
+    void load(ActionEvent event) {
+        loadFile = null;
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Load a File");
+        fileChooser.setInitialDirectory(new File("."));
+        fileChooser.setInitialFileName("data.csv");
+        File file = fileChooser.showOpenDialog(new Stage());
+        load(file);
+        loadFile = file;
+        viewRecords();
+    }
+
+    ///Helper method: LOAD
+
+    private void load(File file) {
+        outputLabel.setTextFill(Color.BLACK);
+        outputLabel.setText("");
+        this.data = FileLoader.load(file);
+        if (data == null) {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Failed to load data from file: " + file.getName());
+        } else {
+            outputLabel.setTextFill(Color.GREEN);
+            outputLabel.setText("Data loaded successfully: " + file.getName());
+
+        }
+
     }
 
 
@@ -882,6 +978,9 @@ public class MainController {
         }
         displayRecords.setText(output.toString());
     }
+
+
+
     @FXML
     void updatePlayerRecord() {
         //have a sperate textfield for playerID
