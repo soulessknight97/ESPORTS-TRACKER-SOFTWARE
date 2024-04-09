@@ -745,9 +745,19 @@ public class MainController {
     void saveAs(ActionEvent event){
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Save As");
-        fileChooser.setInitialDirectory(new File("."));
+        File initialDir = new File(".");
+        if (!initialDir.exists() || !initialDir.isDirectory()) {
+            initialDir = new File(System.getProperty("user.home"));
+        }
+        fileChooser.setInitialDirectory(initialDir);
         fileChooser.setInitialFileName("data.csv");
-        File file = fileChooser.showSaveDialog(new Stage());
+        File file = null;
+        try {
+            file = fileChooser.showSaveDialog(new Stage());
+        } catch (Exception e) {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Failed to open file chooser due to invalid folder. Please try again.");
+        }
 
         if(file == null){
             outputLabel.setTextFill(Color.RED);
