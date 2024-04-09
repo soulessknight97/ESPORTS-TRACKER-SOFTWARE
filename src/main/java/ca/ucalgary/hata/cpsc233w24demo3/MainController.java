@@ -32,7 +32,9 @@ import java.util.Optional;
      */
 public class MainController {
 
-    private Data data;
+        public Button viewPlayerRankingsButton;
+        public Button updatePlayerInformationButton;
+        private Data data;
     public Button gameAndPlayerButton;
     public Button gameOnlyButton;
     public Button playerOnlyButton;
@@ -760,7 +762,7 @@ public class MainController {
 
 
     @FXML
-    void topPlayersCertainGame(ActionEvent event) {
+    void viewTopGames (ActionEvent event) {
         try {
             // Get the player counts for each game from the Data class
             HashMap<String, Integer> gamePlayerCounts = data.getGamesWithPlayerCounts();
