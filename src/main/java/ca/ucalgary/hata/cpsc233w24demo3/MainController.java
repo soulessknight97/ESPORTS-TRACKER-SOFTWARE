@@ -591,8 +591,8 @@ public class MainController {
         File file = fileChooser.showOpenDialog(new Stage());
         load(file);
         viewRecords();
-        viewGames();
-        viewPlayers();
+//        viewGames();
+//        viewPlayers();
     }
 
 
