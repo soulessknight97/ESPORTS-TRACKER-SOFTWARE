@@ -991,7 +991,6 @@ public class MainController {
 
 
 
-
     @FXML
     void viewTopGames (ActionEvent event) {
         try {
@@ -1167,7 +1166,7 @@ public class MainController {
 
                 boolean newRecord = recordYes.isSelected();
                 playerToUpdate.setPlayerRecord(newRecord);
-
+                outputLabel.setTextFill(Color.GREEN);
                 outputLabel.setText("Player record updated successfully.");
             }
             return null;
