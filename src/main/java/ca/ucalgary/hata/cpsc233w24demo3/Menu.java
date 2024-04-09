@@ -642,47 +642,48 @@ public class Menu {
      * if the user confirms, it calls the deleteSpecificPlayer method from the Data class to remove the player from the data.
      * if the user does not confirm, it prints a message saying the data was not cleared and returns to the main menu.
      */
-    private static void menuRemovePlayer () {
-
-        //initializing 2 string variables
+    private static void menuRemovePlayer() {
+        // Initializing 2 string variables
         String name;
         String selection;
 
-        // do while loop for player name
+        // Do-while loop for player name
         do {
             System.out.println("Please enter the player name you want to remove: ");
             name = scanner.nextLine();
-        }while (name.length() == 0);
+        } while (name.length() == 0);
+
         String ID;
-        //do while  loop for player ID
+        // Do-while loop for player ID
         do {
-            System.out.println("Please enter the player ID associated with player " + name + ".");
+            System.out.println("Please enter the player ID associated with player " + name + ":");
             ID = scanner.nextLine();
-        }while (ID.length() != 5);
-        //do while loop for confirmation
+        } while (ID.length() != 5);
+
+        // Do-while loop for confirmation
         do {
             System.out.println("Would you like to clear all data associated with " + name + ", player ID: " + ID + " (Yes/No)?");
             selection = scanner.nextLine();
+        } while (!selection.equals("Yes") && !selection.equals("No"));
 
-        }while (!selection.equals("Yes") && !selection.equals("No"));
-        //if confirmed
-        if (selection.equals("Yes"))
-        {
-            //accessing data.deletespecificplayer function
-            data.deleteSpecificPlayer(name, ID);
+        // If confirmed
+        if (selection.equals("Yes")) {
+            // Accessing data.deleteSpecificPlayer function
+            boolean isDeleted = data.deleteSpecificPlayer(name, ID);
+            if (isDeleted) {
+                System.out.println("Player information has been deleted.");
+            } else {
+                System.out.println("The player ID and player name you mentioned does not exist in the record.");
+            }
             System.out.println("Please press enter to continue");
             scanner.nextLine();
-
-        }
-        else{
-            //if not confirmed
-            System.out.println("Data was not cleared now Returning back to main menu, please press enter");
+        } else {
+            // If not confirmed
+            System.out.println("Data was not cleared. Returning back to main menu. Please press enter.");
             scanner.nextLine();
-
         }
-
-
     }
+
 
     /**
      * This method is filters details by a game version.

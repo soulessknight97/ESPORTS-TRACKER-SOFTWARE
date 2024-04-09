@@ -270,31 +270,20 @@ public class Data {
      * if the name and ID exists it will use that index and delete it in the original gamePlayerList
      * if not then it will make the boolean flag false and say the player and ID does not exist
      */
-    public  void deleteSpecificPlayer(String name, String id) {
-
-        //creating a copy of gamePlayerList as another ArrayList
+    public boolean deleteSpecificPlayer(String name, String id) {
+        // Creating a copy of gamePlayerList as another ArrayList
         ArrayList<GameAndPlayer> copyOfList = new ArrayList<>(gameAndPlayerList);
-        //initializing a boolean
+        // Initializing a boolean
         boolean del = false;
-        //looping through the copy of the list but deleting the object array in the orignal gamePlayerList using copy arralist's index
-        for (GameAndPlayer a: copyOfList)
-        {
-            if (name.equals(a.getPlayer().getPlayerName()) && id.equals(a.getPlayer().getPlayerID()))
-            {
+        // Looping through the copy of the list but deleting the object array in the original gamePlayerList using copy ArrayList's index
+        for (GameAndPlayer a : copyOfList) {
+            if (name.equals(a.getPlayer().getPlayerName()) && id.equals(a.getPlayer().getPlayerID())) {
                 gameAndPlayerList.remove(a);
                 del = true;
             }
-
         }
-        if (del == false)
-        {
-            //if boolean is false means nothing was deleted
-            System.out.println("The player ID and player name you mentioned does not exist in the record");
-        }
-        else if (del == true) {
-            //if boolean is true means a player record was deleted
-            System.out.println("The player information has been deleted");
-        }
-
+        // Return true if a player record was deleted, false otherwise
+        return del;
     }
+
 }

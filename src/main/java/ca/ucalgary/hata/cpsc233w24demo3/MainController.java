@@ -799,9 +799,14 @@ public class MainController {
             // If the user confirmed
             if (confirmResult.isPresent() && confirmResult.get() == ButtonType.OK) {
                 // Accessing data.deleteSpecificPlayer function
-                data.deleteSpecificPlayer(name, ID);
-                outputLabel.setTextFill(Color.GREEN);
-                outputLabel.setText("Player information has been deleted");
+                boolean isDeleted = data.deleteSpecificPlayer(name, ID);
+                if (isDeleted) {
+                    outputLabel.setTextFill(Color.GREEN);
+                    outputLabel.setText("Player information has been deleted");
+                } else {
+                    outputLabel.setTextFill(Color.RED);
+                    outputLabel.setText("The player ID and player name you mentioned does not exist in the record.");
+                }
             } else {
                 // If not confirmed
                 outputLabel.setTextFill(Color.RED);
