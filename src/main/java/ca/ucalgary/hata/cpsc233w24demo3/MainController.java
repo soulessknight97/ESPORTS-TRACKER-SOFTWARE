@@ -438,7 +438,7 @@ public class MainController {
             //todo optional make it so that it shows all versions when clicked(have a button beside that shows the versions when clicked)
 
             TextInputDialog gameVersionDialog = new TextInputDialog();
-            gameVersionDialog.setTitle("Filter by Game Version");
+            gameVersionDialog.setTitle("Filter Game by Version");
             gameVersionDialog.setHeaderText("Enter the game version you would like to filter by:");
             Optional<String> gameVersionResult = gameVersionDialog.showAndWait();
             if (!gameVersionResult.isPresent()) {
