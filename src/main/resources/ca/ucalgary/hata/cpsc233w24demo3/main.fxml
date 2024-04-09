@@ -246,7 +246,7 @@
                                                 <Insets left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
                                           </Button>
-                                          <Button fx:id="topPlayersButton" mnemonicParsing="false" onAction="#topPlayersCertainGame" prefWidth="1900.0" text="View Top Players for Games">
+                                          <Button fx:id="viewTopGamesButton" mnemonicParsing="false" onAction="#viewTopGames" prefWidth="1900.0" text="View Top Games">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
@@ -275,18 +275,28 @@
                                                 <Insets left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
                                           </Button>
+                                          <Button fx:id="viewPlayerRankingsButton" mnemonicParsing="false" prefWidth="1900.0" text="View Player Rankings">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </Button>
                                        </children>
                                     </VBox>
                                     <VBox>
                                        <children>
-                                          <Button fx:id="removePlayerButton" mnemonicParsing="false" onAction="#removePlayerInfo" prefWidth="1900.0" text="Remove Player Information">
+                                          <Button fx:id="updatePlayerInformationButton" mnemonicParsing="false" prefWidth="1900.0" text="Update Player Information">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
                                           </Button>
+                                          <Button fx:id="removePlayerButton" mnemonicParsing="false" onAction="#removePlayerInfo" prefWidth="1900.0" text="Remove Player Information">
+                                             <VBox.margin>
+                                                <Insets left="10.0" right="10.0" top="5.0" />
+                                             </VBox.margin>
+                                          </Button>
                                           <Button fx:id="clearAllDataButton" mnemonicParsing="false" onAction="#clearAllData" prefWidth="1900.0" text="Clear All Data" textFill="RED">
                                              <VBox.margin>
-                                                <Insets left="10.0" right="10.0" top="98.0" />
+                                                <Insets left="10.0" right="10.0" top="67.0" />
                                              </VBox.margin>
                                           </Button>
                                        </children>
