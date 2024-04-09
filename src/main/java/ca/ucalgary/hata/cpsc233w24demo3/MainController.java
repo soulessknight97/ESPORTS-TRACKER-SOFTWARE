@@ -326,6 +326,7 @@ public class MainController {
         } else {
             xboxCheckBox.setDisable(false);
             ps5CheckBox.setDisable(false);
+
         }
     }
 
