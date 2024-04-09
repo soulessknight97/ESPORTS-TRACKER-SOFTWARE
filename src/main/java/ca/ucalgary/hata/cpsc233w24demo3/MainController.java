@@ -29,9 +29,10 @@ import java.util.*;
      */
 public class MainController {
 
-        public Button viewPlayerRankingsButton;
-        public Button updatePlayerInformationButton;
-        private Data data;
+    public Button viewPlayerRankingsButton;
+    public Button updatePlayerInformationButton;
+    private Data data;
+    private File loadFile;
     public Button gameAndPlayerButton;
     public Button gameOnlyButton;
     public Button playerOnlyButton;
@@ -584,15 +585,15 @@ public class MainController {
 
     @FXML
     void load(ActionEvent event) {
+        loadFile = null;
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load a File");
         fileChooser.setInitialDirectory(new File("."));
         fileChooser.setInitialFileName("data.csv");
         File file = fileChooser.showOpenDialog(new Stage());
         load(file);
+        loadFile = file;
         viewRecords();
-//        viewGames();
-//        viewPlayers();
     }
 
 
@@ -607,9 +608,8 @@ public class MainController {
         } else {
             outputLabel.setTextFill(Color.GREEN);
             outputLabel.setText("Data loaded successfully: " + file.getName());
-            //MainController.data = data;
-        }
 
+        }
 
     }
 
@@ -694,42 +694,77 @@ public class MainController {
         //todo:needs to be saved in the same format its read from
     @FXML
     void save(ActionEvent event) {
+//        FileChooser fileChooser = new FileChooser();
+//        fileChooser.setTitle("Load a File");
+//        fileChooser.setInitialDirectory(new File("."));
+//        fileChooser.setInitialFileName("data.csv");
+//        File file = fileChooser.showOpenDialog(new Stage());
+//
+//        // Check if the file is null or can't be written to
+//        if (file == null) {
+//            outputLabel.setTextFill(Color.RED);
+//            outputLabel.setText("No file selected.");
+//            return;
+//        } else if (!file.canWrite()) {
+//            outputLabel.setTextFill(Color.RED);
+//            outputLabel.setText("Cannot write to the selected file: " + file.getName());
+//            return;
+//        }
+//
+//        // Check if data is null
+//        if (data == null) {
+//            outputLabel.setTextFill(Color.RED);
+//            outputLabel.setText("No data to save.");
+//            return;
+//        }
+//
+//        if (FileSaver.save(file, data)) {
+//            outputLabel.setTextFill(Color.GREEN);
+//            outputLabel.setText("Data saved successfully to file: " + file.getName());
+//        } else {
+//            outputLabel.setTextFill(Color.RED);
+//            outputLabel.setText("Failed to save data to file: " + file.getName());
+//        }
+
+        File saveFile = loadFile;
+        if(saveFile == null){
+            saveAs(event);
+            return;
+        }
+
+        if(FileSaver.save(saveFile, this.data)){
+            outputLabel.setTextFill(Color.GREEN);
+            outputLabel.setText("Data saved successfully to file: " + saveFile.getName());
+        }else {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Failed to save data to file: " + saveFile.getName());
+        }
+
+    }
+    @FXML
+    void saveAs(ActionEvent event){
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Load a File");
+        fileChooser.setTitle("Save As");
         fileChooser.setInitialDirectory(new File("."));
         fileChooser.setInitialFileName("data.csv");
-        File file = fileChooser.showOpenDialog(new Stage());
+        File file = fileChooser.showSaveDialog(new Stage());
 
-        // Check if the file is null or can't be written to
-        if (file == null) {
+        if(file == null){
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("No file selected.");
             return;
-        } else if (!file.canWrite()) {
-            outputLabel.setTextFill(Color.RED);
-            outputLabel.setText("Cannot write to the selected file: " + file.getName());
-            return;
         }
-
-        // Check if data is null
-        if (data == null) {
-            outputLabel.setTextFill(Color.RED);
-            outputLabel.setText("No data to save.");
-            return;
-        }
-
-        if (FileSaver.save(file, data)) {
+        if(FileSaver.save(file,this.data)){
+            loadFile = file;
             outputLabel.setTextFill(Color.GREEN);
             outputLabel.setText("Data saved successfully to file: " + file.getName());
-        } else {
+        }else {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Failed to save data to file: " + file.getName());
         }
     }
-
-
-        @FXML
-        void searchPlayerInfo(ActionEvent event) {
+    @FXML
+    void searchPlayerInfo(ActionEvent event) {
             try {
                 TextInputDialog playerNameDialog = new TextInputDialog();
                 playerNameDialog.setTitle("Search for Player");
@@ -777,7 +812,7 @@ public class MainController {
             } catch (Exception e) {
                 outputLabel.setText("An error occurred while searching for Player Info.");
             }
-        }
+    }
 
 
 
