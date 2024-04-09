@@ -162,7 +162,7 @@ public class MainController {
             String playerName;
             boolean playerRecord;
             String playerID = null;
-            int playerRank;
+            int playerRank = 0;
 
             if(gameNameTextField.getText().isEmpty()){
                 outputLabel.setTextFill(Color.RED);
