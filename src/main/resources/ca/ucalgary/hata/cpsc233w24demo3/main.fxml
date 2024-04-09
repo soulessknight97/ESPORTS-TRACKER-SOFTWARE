@@ -31,7 +31,10 @@
           </Menu>
           <Menu mnemonicParsing="false" text="Edit">
             <items>
-              <MenuItem mnemonicParsing="false" text="Add a Record" />
+              <MenuItem mnemonicParsing="false" onAction="#enableVersionFilter" text="Filter using game version" />
+                  <MenuItem mnemonicParsing="false" text="Filter using platform" />
+                  <MenuItem mnemonicParsing="false" text="Filter using player ID" />
+                  <MenuItem mnemonicParsing="false" text="Update player record" />
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Help">

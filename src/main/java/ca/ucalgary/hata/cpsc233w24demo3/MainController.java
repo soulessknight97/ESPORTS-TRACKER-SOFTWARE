@@ -152,7 +152,8 @@ public class MainController {
         // Initialize default button type as CANCEL
         ButtonType button = ButtonType.CANCEL;
     }
-    //todo check for invalid input for all textfields and toggle group for the checkboxes
+
+
     @FXML
     public void addRecord() {
         try {
@@ -346,22 +347,39 @@ public class MainController {
         }
 
     }
+    @FXML
+    // This method is called when the "Enable Filter" button is clicked
+    public void enableVersionFilter() {
+        // Disable all other fields
+        gameNameTextField.setDisable(true);
+        playerNameTextField.setDisable(true);
+        playerRecordRadioButton.setDisable(true);
+        playerIDTextField.setDisable(true);
+        playerRankTextField.setDisable(true);
+        // Enable the gameVersionTextField
+        gameVersionTextField.setDisable(false);
+    }
 
-        @FXML
-        void filterGameVersion(ActionEvent event) {
-            try {
-                //todo need its separate filter textbox in scenebuilder
-                //todo optional make it so that it shows all versions when clicked(have a button beside that shows the versions when clicked)
-                String gameVersionStr = gameVersionTextField.getText().trim();
-                double gameVersion = Double.parseDouble(gameVersionStr);
-                // Use flag to check if game is found
-                boolean isGameFound = false;
+    @FXML
+    void filterGameVersion(ActionEvent event) {
+        try {
+            //todo need its separate filter textbox in scenebuilder
+            //todo optional make it so that it shows all versions when clicked(have a button beside that shows the versions when clicked)
+            gameNameTextField.setDisable(true);
+            playerNameTextField.setDisable(true);
+            playerRecordRadioButton.setDisable(true);
+            playerIDTextField.setDisable(true);
+            playerRankTextField.setDisable(true);
 
-                // Loop through to see if any game version matches
-                for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
-                    // If game version is found, print the details
+            String gameVersionStr = gameVersionTextField.getText().trim();
+            double gameVersion = Double.parseDouble(gameVersionStr);
+            // Use flag to check if game is found
+            boolean isGameFound = false;
 
-                    if (gameAndPlayer.getGame().getGameVersion() == gameVersion) {
+            // Loop through to see if any game version matches
+            for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+                // If game version is found, print the details
+                if (gameAndPlayer.getGame().getGameVersion() == gameVersion) {
                         // Print the details attached to the game version
                         StringBuilder sb = new StringBuilder();
                         sb.append(GAME_HEADER);
@@ -375,17 +393,23 @@ public class MainController {
                         break;
                     }
                 }
+            // If no game found print error message
 
-                // If no game found print error message
-                if (!isGameFound) {
-                    outputLabel.setText("No game found with version " + gameVersion);
-                }
-            } catch (NumberFormatException e) {
-                outputLabel.setText("Invalid input. Please enter a valid number.");
-            } catch (NullPointerException e) {
-                outputLabel.setText("An error occurred while processing the request. Please make sure all fields are properly set.");
+            if (!isGameFound) {
+                  outputLabel.setText("No game found with version " + gameVersion);
             }
+        } catch (NumberFormatException e) {
+                outputLabel.setText("Invalid input. Please enter a valid number.");
+        } catch (NullPointerException e) {
+                outputLabel.setText("An error occurred while processing the request. Please make sure all fields are properly set.");
+        }finally {
+                gameNameTextField.setDisable(false);
+                playerNameTextField.setDisable(false);
+                playerRecordRadioButton.setDisable(false);
+                playerIDTextField.setDisable(false);
+                playerRankTextField.setDisable(false);
         }
+    }
 
         @FXML
         void filterPlatform(ActionEvent event) {
@@ -422,6 +446,7 @@ public class MainController {
                 outputLabel.setText("An error occurred while filtering by platform.");
             }
         }
+
     @FXML
     void filterPlayerID(ActionEvent event) {
         try {
@@ -430,6 +455,7 @@ public class MainController {
             String playerID = playerIDTextField.getText().trim();
             // Check if the input is a 5-digit number
             if (playerID.length() != 5 || !playerID.matches("[0-9]+")) {
+                outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("That is not a number or the number is not 5 digits. Please enter a 5 digit number.");
                 return;
             }
