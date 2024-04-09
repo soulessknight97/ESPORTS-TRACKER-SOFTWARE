@@ -1,13 +1,13 @@
 package ca.ucalgary.hata.cpsc233w24demo3; /**
  /**
- * Demo 2 of the E-SPORTS TRACKER
+ * Demo 3 GUI of the E-SPORTS TRACKER
  * Tutorial 14(All three of us)
  * John Vu 30204314
  * Hamza Ata 30227411
  * Martin Van 10130563
- * 03/20/2024
- *
  */
+
+
 
 import ca.ucalgary.hata.cpsc233w24demo3.comparators.GameAndPlayerComparator;
 import ca.ucalgary.hata.cpsc233w24demo3.comparators.GameComparator;
