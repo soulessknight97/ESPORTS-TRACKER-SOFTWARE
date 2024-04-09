@@ -369,11 +369,6 @@ public class MainController {
         try {
             //todo need its separate filter textbox in scenebuilder
             //todo optional make it so that it shows all versions when clicked(have a button beside that shows the versions when clicked)
-            gameNameTextField.setDisable(true);
-            playerNameTextField.setDisable(true);
-            playerRecordRadioButton.setDisable(true);
-            playerIDTextField.setDisable(true);
-            playerRankTextField.setDisable(true);
 
             String gameVersionStr = gameVersionTextField.getText().trim();
             double gameVersion = Double.parseDouble(gameVersionStr);
@@ -400,18 +395,25 @@ public class MainController {
             // If no game found print error message
 
             if (!isGameFound) {
-                  outputLabel.setText("No game found with version " + gameVersion);
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("No game found with version " + gameVersion);
             }
         } catch (NumberFormatException e) {
-                outputLabel.setText("Invalid input. Please enter a valid number.");
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Invalid input. Please enter a valid number.");
         } catch (NullPointerException e) {
-                outputLabel.setText("An error occurred while processing the request. Please make sure all fields are properly set.");
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("An error occurred while processing the request. Please make sure all fields are properly set.");
         }finally {
-                gameNameTextField.setDisable(false);
-                playerNameTextField.setDisable(false);
-                playerRecordRadioButton.setDisable(false);
-                playerIDTextField.setDisable(false);
-                playerRankTextField.setDisable(false);
+            gameNameTextField.setDisable(false);
+            playerNameTextField.setDisable(false);
+            playerRecordRadioButton.setDisable(false);
+            playerIDTextField.setDisable(false);
+            playerRankTextField.setDisable(false);
+            pcCheckBox.setDisable(false);
+            consoleCheckBox.setDisable(false);
+            xboxCheckBox.setDisable(false);
+            ps5CheckBox.setDisable(false);
         }
     }
 
