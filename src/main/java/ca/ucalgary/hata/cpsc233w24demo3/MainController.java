@@ -19,13 +19,10 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Optional;
+import java.util.*;
 
 
-    /**
+/**
      * Load a file
      *
      * Johnathan Hudson
@@ -785,6 +782,67 @@ public class MainController {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Failed to load top players for certain game data. Error: " + e.getMessage());
         }
+    }
+    //todo: working just needs to implement changes where it has its own textbox/field in to enter data
+    @FXML
+    void topPlayersToACertainGame(ActionEvent event) {
+
+        HashSet<String> gameNames = new HashSet<>();
+        //get entries from the Data class
+        for (Game game : data.getGameOnlyList()) {
+            gameNames.add(game.getGameName());
+        }
+
+        //ask user to pick a game
+        String gameName = gameNameTextField.getText();
+
+        //use flag to check if input is valid
+        boolean validInput = false;
+
+        // loop until the user enters a valid input
+        while (!validInput) {
+            for (Game game : data.getGameOnlyList()) {
+                if (game.getGameName().equals(gameName)) {
+                    validInput = true;
+                    break;
+                }
+            }
+            //return error message if input is invalid
+            if (!validInput) {
+                outputLabel.setText("Invalid game. Please enter a valid game.");
+                return;
+            }
+        }
+
+        //create an array of players to store the top 5 players
+        Player[] topPlayers = new Player[5];
+
+        //loop through the game and player records
+        for (GameAndPlayer record : data.getGameAndPlayerList()) {
+            //if the game name matches the user's input
+            if (record.getGame().getGameName().equals(gameName)) {
+                //then loop through the topPlayers array
+                for (int i = 0; i < topPlayers.length; i++) {
+                    //if the current player is null or the player's rank is less than the current player's rank
+                    if (topPlayers[i] == null || record.getPlayer().getPlayerRank() < topPlayers[i].getPlayerRank()) {
+                        //shift the players down in the array
+                        for (int j = topPlayers.length - 1; j > i; j--) {
+                            topPlayers[j] = topPlayers[j - 1];
+                        }
+                        //then add the current player to the array and break the loop
+                        topPlayers[i] = record.getPlayer();
+                        break;
+                    }
+                }
+            }
+        }
+
+        //print the top 5 players of that game
+        StringBuilder output = new StringBuilder("Top five players of " + gameName + ":\n");
+        for (int i = 0; i < topPlayers.length && topPlayers[i] != null; i++) {
+            output.append("#").append(i + 1).append(": ").append(topPlayers[i].getPlayerName()).append("\n");
+        }
+        displayRecords.setText(output.toString());
     }
 
 }
