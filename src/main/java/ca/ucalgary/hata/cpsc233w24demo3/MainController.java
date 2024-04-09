@@ -694,37 +694,6 @@ public class MainController {
         //todo:needs to be saved in the same format its read from
     @FXML
     void save(ActionEvent event) {
-//        FileChooser fileChooser = new FileChooser();
-//        fileChooser.setTitle("Load a File");
-//        fileChooser.setInitialDirectory(new File("."));
-//        fileChooser.setInitialFileName("data.csv");
-//        File file = fileChooser.showOpenDialog(new Stage());
-//
-//        // Check if the file is null or can't be written to
-//        if (file == null) {
-//            outputLabel.setTextFill(Color.RED);
-//            outputLabel.setText("No file selected.");
-//            return;
-//        } else if (!file.canWrite()) {
-//            outputLabel.setTextFill(Color.RED);
-//            outputLabel.setText("Cannot write to the selected file: " + file.getName());
-//            return;
-//        }
-//
-//        // Check if data is null
-//        if (data == null) {
-//            outputLabel.setTextFill(Color.RED);
-//            outputLabel.setText("No data to save.");
-//            return;
-//        }
-//
-//        if (FileSaver.save(file, data)) {
-//            outputLabel.setTextFill(Color.GREEN);
-//            outputLabel.setText("Data saved successfully to file: " + file.getName());
-//        } else {
-//            outputLabel.setTextFill(Color.RED);
-//            outputLabel.setText("Failed to save data to file: " + file.getName());
-//        }
 
         File saveFile = loadFile;
         if(saveFile == null){
