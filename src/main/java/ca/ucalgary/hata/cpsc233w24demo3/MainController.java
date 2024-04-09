@@ -173,9 +173,13 @@ public class MainController {
     }
 
 
+    /**
+     * This function is takes multiple inputs from textFields, radio buttons and check boxes and stores a new record
+     * */
     @FXML
     public void addRecord() {
         try {
+            //initializing a couple variables
             boolean doIT;
             String gameName = null;
             double gameVersion = 0;
@@ -184,6 +188,7 @@ public class MainController {
             String playerID = null;
             int playerRank = 0;
 
+            // adding error checking for empty fields.
             if(gameNameTextField.getText().isEmpty()){
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Game name field is empty");
