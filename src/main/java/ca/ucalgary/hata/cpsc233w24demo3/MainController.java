@@ -572,7 +572,7 @@ public class MainController {
         displayRecords.setText(sb.toString());
     }
 
-    //todo: need to fix formatting fo txt or file load/reader so that files can be loaded
+
     @FXML
     void load(ActionEvent event) {
         FileChooser fileChooser = new FileChooser();
@@ -591,7 +591,7 @@ public class MainController {
     private void load(File file) {
         outputLabel.setTextFill(Color.BLACK);
         outputLabel.setText("");
-        Data data = FileLoader.load(file);
+        this.data = FileLoader.load(file);
         if (data == null) {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Failed to load data from file: " + file.getName());
