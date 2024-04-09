@@ -775,50 +775,68 @@ public class MainController {
     }
 
 
-
+    /**
+     * for removing player info
+     * gets player name and player ID using dialog boxes
+     * creates a confirmation dialog
+     * if mathces are found, deletes the player info
+     * checks for exceptions and displays error messages
+     */
 
         @FXML
         void removePlayerInfo(ActionEvent event) {
             //create a dialog for player name
             TextInputDialog nameDialog = new TextInputDialog();
+            //set the title and Header of the dialog
             nameDialog.setTitle("Remove Player");
             nameDialog.setHeaderText("Enter the player name you want to remove:");
+            //show the dialog and wait for the user's response
             Optional<String> nameResult = nameDialog.showAndWait();
+            //if the user did not enter anything, return
             if (!nameResult.isPresent()) {
                 return;
             }
+            //  get the player name
             String name = nameResult.get();
 
             // Create a dialog for player ID
             TextInputDialog idDialog = new TextInputDialog();
+            // Set the title and header of the dialog
             idDialog.setTitle("Remove Player");
             idDialog.setHeaderText("Enter the player ID associated with player " + name + ":");
+            // Show the dialog and wait for the user's response
             Optional<String> idResult = idDialog.showAndWait();
+            // If the user did not enter anything, return
             if (!idResult.isPresent()) {
                 return;
             }
+            // Get the player ID
             String ID = idResult.get();
 
             // Create a confirmation dialog
             Alert confirmDialog = new Alert(Alert.AlertType.CONFIRMATION);
+            // Set the title, header text, and content text of the dialog
             confirmDialog.setTitle("Confirmation Dialog");
             confirmDialog.setHeaderText("Clear All Data");
             confirmDialog.setContentText("Would you like to clear all data associated with " + name + ", player ID: " + ID + " ?");
+            // Show the dialog and wait for the user's response
             Optional<ButtonType> confirmResult = confirmDialog.showAndWait();
 
             // If the user confirmed
             if (confirmResult.isPresent() && confirmResult.get() == ButtonType.OK) {
                 // Accessing data.deleteSpecificPlayer function
                 boolean isDeleted = data.deleteSpecificPlayer(name, ID);
+                // If the player is deleted successfully print a success message
                 if (isDeleted) {
                     outputLabel.setTextFill(Color.GREEN);
                     outputLabel.setText("Player information has been deleted");
                 } else {
+                    // If the player is not deleted print an error message
                     outputLabel.setTextFill(Color.RED);
                     outputLabel.setText("The player ID and player name you mentioned does not exist in the record.");
                 }
             } else {
-                // If not confirmed
+                // If not confirmed a message will be printed
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Data was not cleared. Returning back to main menu.");
             }
