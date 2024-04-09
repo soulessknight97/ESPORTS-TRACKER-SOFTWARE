@@ -842,28 +842,40 @@ public class MainController {
             }
         }
 
-        //todo:needs to be saved in the same format its read from
+
+    /**
+     * saves the data to a file
+     */
+
+    //todo:needs to be saved in the same format its read from
     @FXML
     void save(ActionEvent event) {
-
         File saveFile = loadFile;
+
         if(saveFile == null){
             saveAs(event);
             return;
         }
-
+        //print a success message if the data is saved successfully
         if(FileSaver.save(saveFile, this.data)){
             outputLabel.setTextFill(Color.GREEN);
             outputLabel.setText("Data saved successfully to file: " + saveFile.getName());
+            //print an error message if the data is not saved
         }else {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Failed to save data to file: " + saveFile.getName());
         }
 
     }
+
+    /**
+     * saves the data to a file
+     */
     @FXML
     void saveAs(ActionEvent event){
+        // Create a file chooser
         FileChooser fileChooser = new FileChooser();
+        // Set the title of the file chooser
         fileChooser.setTitle("Save As");
         File initialDir = new File(".");
         if (!initialDir.exists() || !initialDir.isDirectory()) {
@@ -874,20 +886,23 @@ public class MainController {
         File file = null;
         try {
             file = fileChooser.showSaveDialog(new Stage());
+            //if the file is null, print an error message
         } catch (Exception e) {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Failed to open file chooser due to invalid folder. Please try again.");
         }
-
+        //if the file is null, print an error message
         if(file == null){
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("No file selected.");
             return;
         }
+        //print a success message if the data is saved successfully
         if(FileSaver.save(file,this.data)){
             loadFile = file;
             outputLabel.setTextFill(Color.GREEN);
             outputLabel.setText("Data saved successfully to file: " + file.getName());
+            //print an error message if the data is not saved
         }else {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Failed to save data to file: " + file.getName());
