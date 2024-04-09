@@ -432,7 +432,15 @@ public class MainController {
             //todo need its separate filter textbox in scenebuilder
             //todo optional make it so that it shows all versions when clicked(have a button beside that shows the versions when clicked)
 
-            String gameVersionStr = gameVersionTextField.getText().trim();
+            TextInputDialog gameVersionDialog = new TextInputDialog();
+            gameVersionDialog.setTitle("Filter by Game Version");
+            gameVersionDialog.setHeaderText("Enter the game version you would like to filter by:");
+            Optional<String> gameVersionResult = gameVersionDialog.showAndWait();
+            if (!gameVersionResult.isPresent()) {
+                return;
+            }
+
+            String gameVersionStr = gameVersionResult.get();
             double gameVersion = Double.parseDouble(gameVersionStr);
             // Use flag to check if game is found
             boolean isGameFound = false;
@@ -1110,11 +1118,11 @@ public class MainController {
         grid.setPadding(new Insets(20, 150, 10, 10));
 
         TextField playerNameTextField = new TextField(playerToUpdate.getPlayerName());
-        playerNameTextField.setPromptText("New Player Name");
+        playerNameTextField.setPromptText("Enter new player name...");
         TextField playerIDTextField = new TextField(playerToUpdate.getPlayerID());
-        playerIDTextField.setPromptText("New Player ID");
+        playerIDTextField.setPromptText("Enter new player ID (5 characters max.)");
         TextField playerRankTextField = new TextField(String.valueOf(playerToUpdate.getPlayerRank()));
-        playerRankTextField.setPromptText("New Player Rank");
+        playerRankTextField.setPromptText("Enter new player rank...");
 
         ToggleGroup recordToggleGroup = new ToggleGroup();
         RadioButton recordYes = new RadioButton("Yes");

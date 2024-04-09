@@ -217,7 +217,7 @@
                               </HBox>
                            </children>
                         </VBox>
-                        <Button fx:id="addRecordButton" layoutX="787.0" layoutY="38.0" mnemonicParsing="false" onAction="#addRecord" prefHeight="96.0" prefWidth="79.0" text="Add Data" />
+                        <Button fx:id="addRecordButton" layoutX="787.0" layoutY="91.0" mnemonicParsing="false" onAction="#addRecord" prefHeight="43.0" prefWidth="88.0" text="Add Data" />
                      </children>
                   </AnchorPane>
             </content>
