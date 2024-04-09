@@ -158,6 +158,12 @@ public class MainController {
         try {
             boolean doIT;
             String gameName = null;
+            double gameVersion = 0;
+            String playerName;
+            boolean playerRecord;
+            String playerID = null;
+            int playerRank;
+
             if(gameNameTextField.getText().isEmpty()){
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Game name field is empty");
@@ -191,17 +197,72 @@ public class MainController {
             }
 
             int gamePlatformType = 0;
-            if (xboxCheckBox.isSelected()) {
-                gamePlatformType = 1;
-            } else if (ps5CheckBox.isSelected()) {
-                gamePlatformType = 2;
+            if (xboxCheckBox.isSelected() == false && ps5CheckBox.isSelected() == false){
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Please select a game platform (Xbox or PS5).");
+                return;
+            }else if (xboxCheckBox.isSelected() == true && ps5CheckBox.isSelected() == true){
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Please select a game platform (Xbox or PS5).");
+                return;
+            }
+            else {
+                if (xboxCheckBox.isSelected()) {
+                    gamePlatformType = 1;
+                } else if (ps5CheckBox.isSelected()) {
+                    gamePlatformType = 2;
+                }
             }
 
-            double gameVersion = Double.parseDouble(gameVersionTextField.getText());
-            String playerName = playerNameTextField.getText();
-            boolean playerRecord = playerRecordRadioButton.isSelected();
-            String playerID = playerIDTextField.getText();
-            int playerRank = Integer.parseInt(playerRankTextField.getText());
+            if(gameVersionTextField.getText().isEmpty()){
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Please enter a game version. ");
+                return;
+            }else {
+                try {
+                    gameVersion = Double.parseDouble(gameVersionTextField.getText());
+                } catch (NumberFormatException e) {
+                    outputLabel.setTextFill(Color.RED);
+                    outputLabel.setText("Please enter a valid input for game version. ");
+                }
+            }
+            if(playerNameTextField.getText().isEmpty()){
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Please enter a player name.");
+                return;
+            }else {
+                playerName = playerNameTextField.getText();
+            }
+            playerRecord = playerRecordRadioButton.isSelected();
+
+            if(playerIDTextField.getText().isEmpty()){
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Please enter a player ID.");
+                return;
+            }else {
+                try {
+                    playerID = playerIDTextField.getText().trim();
+                } catch (Exception e) {
+                    outputLabel.setTextFill(Color.RED);
+                    outputLabel.setText("Please enter a valid player ID.");
+                }
+            }
+            if (playerRankTextField.getText().isEmpty()){
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Please enter the player's rank.");
+                return;
+            }else if (Integer.parseInt(playerRankTextField.getText()) <= 0){
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("Player's rank cannot be 0 or less.");
+                return;
+            }else {
+                try {
+                    playerRank = Integer.parseInt(playerRankTextField.getText());
+                } catch (NumberFormatException e) {
+                    outputLabel.setTextFill(Color.RED);
+                    outputLabel.setText("Please enter a valid player's rank");
+                }
+            }
 
             doIT = data.StoreNewGame(gameName, gamePlatform, gamePlatformType, gameVersion, playerName, playerRecord, playerID, playerRank);
 
