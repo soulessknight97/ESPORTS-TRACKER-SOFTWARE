@@ -515,7 +515,7 @@ public class MainController {
                 // if pc radio button is selected
                 if (pcRadioButton.isSelected()) {
                     // display results for PC by calling filter and display results (helper function)
-                    filterAndDisplayResults("PC");
+                    filterAndDisplayResultsPlatform("PC");
                 } else if (consoleRadioButton.isSelected()) {
                     // Create a dialog with check boxes for Xbox and PS5
                     Dialog<ButtonType> consoleDialog = new Dialog<>();
@@ -536,11 +536,11 @@ public class MainController {
 
                     if (consoleResult.isPresent() && consoleResult.get() == ButtonType.OK) {
                         if (xboxCheckBox.isSelected()) {
-                            // Filter and display results for Xbox
+                            //here we used a different helper function because the platformtype is actually an int
                             filterAndDisplayResultsPlatformType(1);
                         }
                         if (ps5CheckBox.isSelected()) {
-                            // Filter and display results for PS5
+                            //here we used a different helper function because the platformtype is actually an int
                             filterAndDisplayResultsPlatformType(2);
                         }
                     }
@@ -552,7 +552,7 @@ public class MainController {
         }
     }
 
-    private void filterAndDisplayResults(String platform) {
+    private void filterAndDisplayResultsPlatform(String platform) {
         boolean isGameFound = false;
         StringBuilder sb = new StringBuilder();
         sb.append(GAME_HEADER).append("\n").append(GAME_SEP).append("\n");
@@ -588,7 +588,7 @@ public class MainController {
             displayRecords.setText(sb.toString());
         } else {
             outputLabel.setTextFill(Color.RED);
-            outputLabel.setText("No game found with platform type xbox " + platformType);
+            outputLabel.setText("No game found with platform type " + platformType);
         }
     }
 
