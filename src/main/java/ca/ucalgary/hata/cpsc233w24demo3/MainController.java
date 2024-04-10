@@ -868,17 +868,19 @@ public class MainController {
         // Create a file chooser
         loadFile = null;
         FileChooser fileChooser = new FileChooser();
-        //set the title of the file chooser
         fileChooser.setTitle("Load a File");
-        //set the initial directory of the file chooser
         fileChooser.setInitialDirectory(new File("."));
         fileChooser.setInitialFileName("data.csv");
         File file = fileChooser.showOpenDialog(new Stage());
-        //call the load method
-        load(file);
-        loadFile = file;
-        viewRecords();
+
+        // Check if a file was selected
+        if (file != null) {
+            load(file);
+            loadFile = file;
+            viewRecords();
+        }
     }
+
     ///Helper method: LOAD
     private void load(File file) {
         outputLabel.setTextFill(Color.BLACK);

@@ -182,7 +182,7 @@
                                        </font>
                                     </Label>
                                     <TextField fx:id="playerRankTextField" promptText="Enter the rank of the player..." GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                    <Label alignment="CENTER" text="Does the player hold a record?" GridPane.rowIndex="3">
+                                    <Label alignment="CENTER" text="Does player hold a record?" GridPane.rowIndex="3">
                                        <font>
                                           <Font size="14.0" />
                                        </font>
