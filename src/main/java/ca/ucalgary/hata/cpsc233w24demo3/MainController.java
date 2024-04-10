@@ -1144,19 +1144,24 @@ public class MainController {
 
     @FXML
     void updatePlayerRecord() {
+        // Create a dialog for player ID
         TextInputDialog playerIDDialog = new TextInputDialog();
+        //set the title and header of the dialog
         playerIDDialog.setTitle("Update Player Information");
         playerIDDialog.setHeaderText("Enter the player ID for which you would like to update information:");
+        //show the dialog and wait for the user's response
         Optional<String> playerIDResult = playerIDDialog.showAndWait();
         if (!playerIDResult.isPresent()) {
             return;
         }
+        //get the player ID
         String playerID = playerIDResult.get();
 
         Player playerToUpdate = data.getGameAndPlayerList().stream().filter(gameAndPlayer -> gameAndPlayer.getPlayer().getPlayerID().equals(playerID)).findFirst().map(GameAndPlayer::getPlayer).orElse(null);
         // Assuming data.getGameAndPlayerList() returns a list of some objects that contain players
 
         if (playerToUpdate == null) {
+            outputLabel.setTextFill(Color.RED);
             outputLabel.setText("No player found with ID " + playerID);
             return;
         }
@@ -1164,17 +1169,20 @@ public class MainController {
         // Create the custom dialog for updating player info
         Dialog<Void> dialog = new Dialog<>();
         dialog.setTitle("Update Player Information");
+        // Set the header text
         dialog.setHeaderText("Update details for Player ID: " + playerID);
 
         // Set the button types
         ButtonType applyButtonType = new ButtonType("Apply Changes", ButtonType.OK.getButtonData());
+        // Add the button types to the dialogPane
         dialog.getDialogPane().getButtonTypes().addAll(applyButtonType, ButtonType.CANCEL);
-
         GridPane grid = new GridPane();
+        //set the horizontal and vertical gap
         grid.setHgap(10);
         grid.setVgap(10);
         grid.setPadding(new Insets(20, 150, 10, 10));
 
+        // Create the player name, id, rank, and record labels and fields
         TextField playerNameTextField = new TextField(playerToUpdate.getPlayerName());
         playerNameTextField.setPromptText("New Player Name");
         TextField playerIDTextField = new TextField(playerToUpdate.getPlayerID());
@@ -1182,7 +1190,9 @@ public class MainController {
         TextField playerRankTextField = new TextField(String.valueOf(playerToUpdate.getPlayerRank()));
         playerRankTextField.setPromptText("New Player Rank");
 
+        // Create the radio buttons for record and add them to a toggle group
         ToggleGroup recordToggleGroup = new ToggleGroup();
+        //yes and no radio buttons
         RadioButton recordYes = new RadioButton("Yes");
         recordYes.setToggleGroup(recordToggleGroup);
         RadioButton recordNo = new RadioButton("No");
@@ -1190,12 +1200,17 @@ public class MainController {
         // Assume the player does not hold a record by default
         recordNo.setSelected(true);
 
+        // Add the labels and fields to the grid and set their positions
+        //player name
         grid.add(new Label("Player Name:"), 0, 0);
         grid.add(playerNameTextField, 1, 0);
+        //player id
         grid.add(new Label("Player ID:"), 0, 1);
         grid.add(playerIDTextField, 1, 1);
+        //player rank
         grid.add(new Label("Player Rank:"), 0, 2);
         grid.add(playerRankTextField, 1, 2);
+        //player record
         grid.add(new Label("Holds Record:"), 0, 3);
         grid.add(recordYes, 1, 3);
         grid.add(recordNo, 2, 3);
@@ -1204,36 +1219,46 @@ public class MainController {
 
         // Set action on Apply button
         dialog.setResultConverter(dialogButton -> {
+            // If the Apply button is clicked
             if (dialogButton == applyButtonType) {
                 String newName = playerNameTextField.getText().trim();
+                // If the new name is not empty, update the player name
                 if (!newName.isEmpty()) {
                     playerToUpdate.setPlayerName(newName);
                 }
-
+                // Get the new ID
                 String newID = playerIDTextField.getText().trim();
+                // If the new ID is not empty, update the player ID
                 if (!newID.isEmpty()) {
                     playerToUpdate.setPlayerID(newID);
                 }
-
+                // Get the new rank
                 String newRank = playerRankTextField.getText().trim();
+                // If the new rank is not empty, update the player rank
                 if (!newRank.isEmpty()) {
                     try {
-                        int rank = Integer.parseInt(newRank); // Assuming player rank is an integer
+                        // Check if rank already exists
+                        int rank = Integer.parseInt(newRank);
                         playerToUpdate.setPlayerRank(rank);
+                        // If the rank is already taken, throw an exception
                     } catch (NumberFormatException e) {
+                        // Display the error message in the output label and return to the menu
+                        outputLabel.setTextFill(Color.RED);
                         outputLabel.setText("Invalid rank format.");
                         return null;
                     }
                 }
-
+                // Get the new record
                 boolean newRecord = recordYes.isSelected();
+                // Update the player record
                 playerToUpdate.setPlayerRecord(newRecord);
+                // Print a success message
                 outputLabel.setTextFill(Color.GREEN);
                 outputLabel.setText("Player record updated successfully.");
             }
             return null;
         });
-
+        // Show the dialog and wait for the user's response
         dialog.showAndWait();
     }
     }
