@@ -33,7 +33,7 @@ public class FileLoader {
             // Read the first line
             String line = scanner.nextLine();
             //if the line is not equal to Games and Players then print an error message
-            if (!line.equals("Games and Players: ")) {
+            if (!line.equals("Games and Players:")) {
                 System.err.println("could not find Games and Players header!");
                 return null;
             }

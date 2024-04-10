@@ -885,20 +885,21 @@ public class MainController {
     private void load(File file) {
         outputLabel.setTextFill(Color.BLACK);
         outputLabel.setText("");
-        //load the file using the FileLoader class
-        this.data = FileLoader.load(file);
-        //if the data is null, print an error message
-        if (data == null) {
+        // Load the file using the FileLoader class
+        Data loadedData = FileLoader.load(file);
+        // If the loaded data is null, print an error message
+        if (loadedData == null) {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Failed to load data from file: " + file.getName());
-        //if the data is not null, print a success message
+            // If the loaded data is not null, set the data and print a success message
         } else {
+            this.data = loadedData;
             outputLabel.setTextFill(Color.GREEN);
             outputLabel.setText("Data loaded successfully: " + file.getName());
-
+            viewRecords();
         }
-
     }
+
 
 
     /**
