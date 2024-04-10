@@ -543,12 +543,36 @@ public class MainController {
                             //here we used a different helper function because the platformtype is actually an int
                             filterAndDisplayResultsPlatformType(2);
                         }
+                        if (ps5CheckBox.isSelected() && xboxCheckBox.isSelected()) {
+                            //here we used a different helper function because the platformtype is actually an int
+                            filterAndDisplayResultsPlatformTypeBoth(1,2);
+                        }
                     }
                 }
             }
         } catch (Exception e) {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("An error occurred while filtering by platform.");
+        }
+    }
+
+    private void filterAndDisplayResultsPlatformTypeBoth(int xbox, int ps5) {
+        boolean isGameFound = false;
+        StringBuilder sb = new StringBuilder();
+        sb.append(GAME_HEADER).append("\n").append(GAME_SEP).append("\n");
+
+        for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+            if (gameAndPlayer.getGame().getGamePlatformType() == xbox || gameAndPlayer.getGame().getGamePlatformType() == ps5) {
+                sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank())).append("\n");
+                isGameFound = true;
+            }
+        }
+
+        if (isGameFound) {
+            displayRecords.setText(sb.toString());
+        } else {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("No game found with platform console. " );
         }
     }
 
