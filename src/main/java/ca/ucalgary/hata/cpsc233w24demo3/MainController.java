@@ -178,8 +178,8 @@ public class MainController {
     @FXML
     public void addRecord() {
         try {
-            //initializing a couple variables
             boolean doIT;
+            //initializing the variables to be used in the method
             String gameName = null;
             double gameVersion = 0;
             String playerName;
@@ -189,48 +189,60 @@ public class MainController {
 
             // adding error checking for empty fields.
             if(gameNameTextField.getText().isEmpty()){
+                //if the game name field is empty, display an error message
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Game name field is empty");
                 return;
             }
+            //if the game name field is not empty, store the game name
             else {
                 try {
                     gameName = gameNameTextField.getText();
+                    //if the game name is not a string, display an error message
                 } catch (Exception e) {
                     outputLabel.setTextFill(Color.RED);
                     outputLabel.setText("Enter a valid game name");
                 }
             }
+            //if the pc checkbox is not selected and the console checkbox is not selected, display an error message
             String gamePlatform = null;
-
+            //if the pc checkbox is selected, store the game platform as PC
             if(pcCheckBox.isSelected() == false && consoleCheckBox.isSelected() == false){
+                //if the pc checkbox is not selected and the console checkbox is not selected, display an error message
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please select at least one of the following game platform (PC or Console).");
                 return;
             }
+            //if the pc checkbox is selected and the console checkbox is selected, display an error message
             else if (pcCheckBox.isSelected() == true && consoleCheckBox.isSelected() == true){
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please select only one of the following either PC or Console");
                 return;
             }else{
+                //if the pc checkbox is selected, store the game platform as PC
                 if (pcCheckBox.isSelected()) {
                     gamePlatform = "PC";
+                    //if the console checkbox is selected, store the game platform as Console
                 } else if (consoleCheckBox.isSelected()) {
                     gamePlatform = "Console";
                 }
             }
-
+            //initialize the game platform type as 0
             int gamePlatformType = 0;
 
+            //if the game platform is console, check if the xbox checkbox is selected and the ps5 checkbox is selected
           if(gamePlatform.equals("Console")) {
                 if (xboxCheckBox.isSelected() == false && ps5CheckBox.isSelected() == false) {
+                    //if the xbox checkbox is not selected and the ps5 checkbox is not selected, display an error message
                     outputLabel.setTextFill(Color.RED);
                     outputLabel.setText("Please select at least one of the following game platforms (Xbox or PS5).");
                     return;
+                    //if the xbox checkbox is selected and the ps5 checkbox is selected, display an error message
                 } else if (xboxCheckBox.isSelected() == true && ps5CheckBox.isSelected() == true) {
                     outputLabel.setTextFill(Color.RED);
                     outputLabel.setText("Please select only one of the following either Xbox or PS5.");
                     return;
+                    //if the xbox checkbox is selected, store the game platform type as 1
                 } else {
                     if (xboxCheckBox.isSelected()) {
                         gamePlatformType = 1;
@@ -239,7 +251,7 @@ public class MainController {
                     }
                 }
             }
-
+            //if the game version text field is empty, display an error message
             if(gameVersionTextField.getText().isEmpty()){
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please enter a game version. ");
@@ -248,90 +260,111 @@ public class MainController {
                 try {
                     gameVersion = Double.parseDouble(gameVersionTextField.getText());
                 } catch (NumberFormatException e) {
+                    //if the game version is not a number, display an error message
                     outputLabel.setTextFill(Color.RED);
                     outputLabel.setText("Please enter a valid input for game version. ");
                 }
             }
             if(playerNameTextField.getText().isEmpty()){
+                //if the player name field is empty, display an error message
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please enter a player name.");
                 return;
             }else {
+                //if the player name field is not empty, store the player name
                 playerName = playerNameTextField.getText();
             }
+            //if the player record radio button is not selected
             playerRecord = playerRecordRadioButton.isSelected();
-
+            //if the player record radio button is not selected, display an error message
             if(playerIDTextField.getText().isEmpty()){
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please enter a player ID.");
                 return;
+                //if the player ID field is not empty, store the player ID
             }else if(playerIDTextField.getText().length() != 5){
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Player ID can only be 5 digits long.");
                 return;
+
             }else {
                 try {
+                    //trim the player ID
                     playerID = playerIDTextField.getText().trim();
+                    //if the player ID is not a number, display an error message
                 } catch (Exception e) {
                     outputLabel.setTextFill(Color.RED);
                     outputLabel.setText("Please enter a valid player ID.");
                 }
             }
+            //if the player rank field is empty, display an error message
             if (playerRankTextField.getText().isEmpty()){
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please enter the player's rank.");
                 return;
+                //if the player rank field is not empty, store the player rank
             }else if (Integer.parseInt(playerRankTextField.getText()) <= 0){
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Player's rank cannot be 0 or less.");
                 return;
             }else {
                 try {
+                    //parse the player rank so that it is an integer
                     playerRank = Integer.parseInt(playerRankTextField.getText());
+                    //if the player rank is not a number, display an error message
                 } catch (NumberFormatException e) {
                     outputLabel.setTextFill(Color.RED);
                     outputLabel.setText("Please enter a valid player's rank");
                 }
             }
-
+            //store the new game
             doIT = data.StoreNewGame(gameName, gamePlatform, gamePlatformType, gameVersion, playerName, playerRecord, playerID, playerRank);
-
+            //if the game is stored, display a message
             if (doIT == true) {
                 outputLabel.setText("Stored a new game.");
+                //clear the text fields
                 gameNameTextField.clear();
+                //turn off the checkboxes
                 pcCheckBox.setSelected(false);
                 consoleCheckBox.setSelected(false);
                 xboxCheckBox.setSelected(false);
                 ps5CheckBox.setSelected(false);
+                //clear the text fields
                 gameVersionTextField.clear();
                 playerNameTextField.clear();
                 playerRecordRadioButton.setSelected(false);
                 playerIDTextField.clear();
                 playerRankTextField.clear();
-
+            //if the game is not stored, display an error message
             } else if (doIT == false) {
                 outputLabel.setText("Could not add the game to the record due to duplication.");
                 gameNameTextField.clear();
+                //turn off the checkboxes
                 pcCheckBox.setSelected(false);
                 consoleCheckBox.setSelected(false);
                 xboxCheckBox.setSelected(false);
                 ps5CheckBox.setSelected(false);
+                //clear the text fields
                 gameVersionTextField.clear();
                 playerNameTextField.clear();
                 playerRecordRadioButton.setSelected(false);
                 playerIDTextField.clear();
                 playerRankTextField.clear();
             }
+            //if there is an exception, display an error message
         } catch (Exception e) {
             outputLabel.setText("One or more invalid entries");
         }
     }
-
+    //this method is used disable the checkboxes when the pc checkbox is selected
     private void greyOutCheckBoxes() {
+        //if the pc checkbox is selected
         if (pcCheckBox.isSelected()) {
+            //disable the console checkbox
             xboxCheckBox.setDisable(true);
             ps5CheckBox.setDisable(true);
         } else {
+            //if not enable xbox and ps5 checkboxes
             xboxCheckBox.setDisable(false);
             ps5CheckBox.setDisable(false);
 
