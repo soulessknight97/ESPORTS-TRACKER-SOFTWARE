@@ -537,11 +537,11 @@ public class MainController {
                     if (consoleResult.isPresent() && consoleResult.get() == ButtonType.OK) {
                         if (xboxCheckBox.isSelected()) {
                             // Filter and display results for Xbox
-                            filterAndDisplayResults("Xbox");
+                            filterAndDisplayResultsPlatformType(1);
                         }
                         if (ps5CheckBox.isSelected()) {
                             // Filter and display results for PS5
-                            filterAndDisplayResults("PS5");
+                            filterAndDisplayResultsPlatformType(2);
                         }
                     }
                 }
@@ -569,6 +569,26 @@ public class MainController {
         } else {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("No game found with platform " + platform);
+        }
+    }
+
+    private void filterAndDisplayResultsPlatformType(int platformType) {
+        boolean isGameFound = false;
+        StringBuilder sb = new StringBuilder();
+        sb.append(GAME_HEADER).append("\n").append(GAME_SEP).append("\n");
+
+        for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+            if (gameAndPlayer.getGame().getGamePlatformType() == platformType) {
+                sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank())).append("\n");
+                isGameFound = true;
+            }
+        }
+
+        if (isGameFound) {
+            displayRecords.setText(sb.toString());
+        } else {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("No game found with platform type xbox " + platformType);
         }
     }
 
