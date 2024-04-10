@@ -1228,7 +1228,7 @@ public class MainController {
 
                 boolean newRecord = recordYes.isSelected();
                 playerToUpdate.setPlayerRecord(newRecord);
-
+                outputLabel.setTextFill(Color.GREEN);
                 outputLabel.setText("Player record updated successfully.");
             }
             return null;
