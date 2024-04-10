@@ -1218,8 +1218,22 @@ public class MainController {
         //get the player ID
         String playerID = playerIDResult.get();
 
-        Player playerToUpdate = data.getGameAndPlayerList().stream().filter(gameAndPlayer -> gameAndPlayer.getPlayer().getPlayerID().equals(playerID)).findFirst().map(GameAndPlayer::getPlayer).orElse(null);
-        // Assuming data.getGameAndPlayerList() returns a list of some objects that contain players
+        // Initialize the variable to hold the player to update as null initially
+        Player playerToUpdate;
+
+        // Attempt to find the first GameAndPlayer object that matches the player ID
+        Optional<GameAndPlayer> matchingGameAndPlayer = data.getGameAndPlayerList().stream()
+                .filter(gameAndPlayer -> gameAndPlayer.getPlayer().getPlayerID().equals(playerID))
+                .findFirst();
+
+        // Check if a matching GameAndPlayer object was found
+        if (matchingGameAndPlayer.isPresent()) {
+            // If found, extract the Player object from the GameAndPlayer object
+            playerToUpdate = matchingGameAndPlayer.get().getPlayer();
+        } else {
+            playerToUpdate = null;
+            // If no matching GameAndPlayer object was found, playerToUpdate remains null
+        }
 
         if (playerToUpdate == null) {
             outputLabel.setTextFill(Color.RED);
