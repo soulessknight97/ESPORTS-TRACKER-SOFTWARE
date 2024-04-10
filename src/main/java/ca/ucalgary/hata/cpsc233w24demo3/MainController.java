@@ -477,26 +477,26 @@ public class MainController {
                 // Parse the input to double
                 double gameVersion = Double.parseDouble(gameVersionResult.get());
                 boolean isGameFound = false;
+                StringBuilder sb = new StringBuilder();
+                sb.append(GAME_HEADER);
+                sb.append("\n");
+                sb.append(GAME_SEP);
+                sb.append("\n");
 
                 // Loop through to see if any game version matches
                 for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
                     if (gameAndPlayer.getGame().getGameVersion() == gameVersion) {
-                        // Print the details attached to the game version
-                        StringBuilder sb = new StringBuilder();
-                        sb.append(GAME_HEADER);
-                        sb.append("\n");
-                        sb.append(GAME_SEP);
-                        sb.append("\n");
+                        // Append the details of the matching game version
                         sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
                         sb.append("\n");
-                        displayRecords.setText(sb.toString());
                         isGameFound = true;
-                        break;
                     }
                 }
 
-                // If no game found, print error message
-                if (!isGameFound) {
+                // Set the text of displayRecords to the StringBuilder's content
+                if (isGameFound) {
+                    displayRecords.setText(sb.toString());
+                } else {
                     outputLabel.setTextFill(Color.RED);
                     outputLabel.setText("No game found with version " + gameVersionResult.get());
                 }
@@ -509,6 +509,7 @@ public class MainController {
             outputLabel.setText("An error occurred while processing the request.");
         }
     }
+
 
 
 
