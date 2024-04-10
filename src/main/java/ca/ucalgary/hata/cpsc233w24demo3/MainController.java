@@ -437,14 +437,27 @@ public class MainController {
             //todo need its separate filter textbox in scenebuilder
             //todo optional make it so that it shows all versions when clicked(have a button beside that shows the versions when clicked)
 
+            // Create a new TextInputDialog instance without any default text
             TextInputDialog gameVersionDialog = new TextInputDialog();
+
+            // Set the title of the dialog window to "Filter Game by Version"
             gameVersionDialog.setTitle("Filter Game by Version");
+
+            // Set a header text for the dialog, providing instructions to the user
             gameVersionDialog.setHeaderText("Enter the game version you would like to filter by:");
+
+            // Show the dialog to the user and wait for them to input a value or cancel the dialog.
+            // The result is wrapped in an Optional object.
             Optional<String> gameVersionResult = gameVersionDialog.showAndWait();
+
+            // Check if the user provided an input (if the Optional contains a value).
+            // If not (meaning the user canceled the dialog), exit the method early.
             if (!gameVersionResult.isPresent()) {
-                return;
+                return; // User didn't input a value, exit the method.
             }
 
+            // If the Optional contains a value (user input), retrieve it.
+            // This is the value entered by the user in the dialog's text field.
             String gameVersionStr = gameVersionResult.get();
             double gameVersion = Double.parseDouble(gameVersionStr);
             // Use flag to check if game is found
@@ -1100,7 +1113,7 @@ public class MainController {
         String playerID = playerIDResult.get();
 
         Player playerToUpdate = data.getGameAndPlayerList().stream().filter(gameAndPlayer -> gameAndPlayer.getPlayer().getPlayerID().equals(playerID)).findFirst().map(GameAndPlayer::getPlayer).orElse(null);
-        // Assuming data.getGameAndPlayerList() returns a list of some objects that contain players
+
 
         if (playerToUpdate == null) {
             outputLabel.setText("No player found with ID " + playerID);
@@ -1133,7 +1146,7 @@ public class MainController {
         recordYes.setToggleGroup(recordToggleGroup);
         RadioButton recordNo = new RadioButton("No");
         recordNo.setToggleGroup(recordToggleGroup);
-        // Assume the player does not hold a record by default
+
         recordNo.setSelected(true);
 
         grid.add(new Label("Player Name:"), 0, 0);
@@ -1164,7 +1177,7 @@ public class MainController {
                 String newRank = playerRankTextField.getText().trim();
                 if (!newRank.isEmpty()) {
                     try {
-                        int rank = Integer.parseInt(newRank); // Assuming player rank is an integer
+                        int rank = Integer.parseInt(newRank);
                         playerToUpdate.setPlayerRank(rank);
                     } catch (NumberFormatException e) {
                         outputLabel.setText("Invalid rank format.");
