@@ -22,12 +22,11 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import javafx.scene.layout.GridPane;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.ToggleGroup;
 
 import java.io.File;
 import java.util.*;
@@ -434,26 +433,27 @@ public class MainController {
     @FXML
     void filterGameVersion(ActionEvent event) {
         try {
-            //todo need its separate filter textbox in scenebuilder
-            //todo optional make it so that it shows all versions when clicked(have a button beside that shows the versions when clicked)
+            // Create a dialog for game version
+            TextInputDialog gameVersionDialog = new TextInputDialog();
+            gameVersionDialog.setTitle("Search for Game Version");
+            gameVersionDialog.setHeaderText("Please enter the game version you want to search:");
+            // Show the dialog and wait for the user's response
+            Optional<String> gameVersionResult = gameVersionDialog.showAndWait();
 
-            String gameVersionStr = gameVersionTextField.getText().trim();
-            double gameVersion = Double.parseDouble(gameVersionStr);
-            // Use flag to check if game is found
-            boolean isGameFound = false;
+            if (gameVersionResult.isPresent()) {
+                // Parse the input to double
+                double gameVersion = Double.parseDouble(gameVersionResult.get());
+                boolean isGameFound = false;
 
-            // Loop through to see if any game version matches
-            for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
-                // If game version is found, print the details
-                if (gameAndPlayer.getGame().getGameVersion() == gameVersion) {
-                        // Print the details attached to the game version using a StringBuilder
-                        //prints header and seperator
+                // Loop through to see if any game version matches
+                for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+                    if (gameAndPlayer.getGame().getGameVersion() == gameVersion) {
+                        // Print the details attached to the game version
                         StringBuilder sb = new StringBuilder();
                         sb.append(GAME_HEADER);
                         sb.append("\n");
                         sb.append(GAME_SEP);
                         sb.append("\n");
-                        //prints the game name, platform, platform type, version, player name, player record, player ID, and player rank
                         sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
                         sb.append("\n");
                         displayRecords.setText(sb.toString());
@@ -461,78 +461,116 @@ public class MainController {
                         break;
                     }
                 }
-            // If no game found print error message
 
-            if (!isGameFound) {
-                outputLabel.setTextFill(Color.RED);
-                outputLabel.setText("No game found with version " + gameVersion);
+                // If no game found, print error message
+                if (!isGameFound) {
+                    outputLabel.setTextFill(Color.RED);
+                    outputLabel.setText("No game found with version " + gameVersionResult.get());
+                }
             }
-            // Catch exceptions and display error message
         } catch (NumberFormatException e) {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Invalid input. Please enter a valid number.");
-            // Catch if the game version is not found
-        } catch (NullPointerException e) {
+        } catch (Exception e) {
             outputLabel.setTextFill(Color.RED);
-            outputLabel.setText("An error occurred while processing the request. Please make sure all fields are properly set.");
-            // disble other fields so that we can filter only the version
-        }finally {
-            gameNameTextField.setDisable(false);
-            playerNameTextField.setDisable(false);
-            playerRecordRadioButton.setDisable(false);
-            playerIDTextField.setDisable(false);
-            playerRankTextField.setDisable(false);
-            pcCheckBox.setDisable(false);
-            consoleCheckBox.setDisable(false);
-            xboxCheckBox.setDisable(false);
-            ps5CheckBox.setDisable(false);
+            outputLabel.setText("An error occurred while processing the request.");
         }
     }
 
 
 
-        /**
+
+    /**
          * is an action event for the filterPlatformButton
          * used to filter info by platform
          * uses string builder to display the records
          * catches exceptions and displays error messages
          */
-        @FXML
-        void filterPlatform(ActionEvent event) {
-            try {
-                //todo need its separate filter textbox in scenebuilder wont work without its own textfield
-                //todo optional make it so that it shows all platforms when clicked(have a button beside that shows the platforms when clicked)
-                String platform = filterPlatformButton.getText().trim();
+    @FXML
+    void filterPlatform(ActionEvent event) {
+        try {
+            // creating a dialogue with radio buttons for PC and console
+            Dialog<ButtonType> platformDialog = new Dialog<>();
+            platformDialog.setTitle("Select Game Platform");
+            platformDialog.setHeaderText("Please select the game platform:");
 
-                // Use flag to check if game is found
-                boolean isGameFound = false;
+            // initializing radio buttons
+            RadioButton pcRadioButton = new RadioButton("PC");
+            RadioButton consoleRadioButton = new RadioButton("Console");
 
-                // Loop through to see if any platform matches
-                for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
-                    // If platform is found, print the details
-                    if (gameAndPlayer.getGame().getGamePlatform().equals(platform)) {
-                        // Print the details attached to the platform
-                        StringBuilder sb = new StringBuilder();
-                        sb.append(GAME_HEADER);
-                        sb.append("\n");
-                        sb.append(GAME_SEP);
-                        sb.append("\n");
-                        sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
-                        sb.append("\n");
-                        displayRecords.setText(sb.toString());
-                        isGameFound = true;
-                        break;
+            // adding it to a toggle group so one can be selected at a time
+            ToggleGroup platformGroup = new ToggleGroup();
+            pcRadioButton.setToggleGroup(platformGroup);
+            consoleRadioButton.setToggleGroup(platformGroup);
+
+            // adding the initialized radio buttons to the dialougue
+            VBox radioButtonsBox = new VBox(10, pcRadioButton, consoleRadioButton);
+            platformDialog.getDialogPane().setContent(radioButtonsBox);
+            platformDialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+            // show dialogue and wait until user selects one of the following options
+            Optional<ButtonType> platformResult = platformDialog.showAndWait();
+
+            if (platformResult.isPresent() && platformResult.get() == ButtonType.OK) {
+                // if pc radio button is selected
+                if (pcRadioButton.isSelected()) {
+                    // display results for PC by calling filter and display results (helper function)
+                    filterAndDisplayResults("PC");
+                } else if (consoleRadioButton.isSelected()) {
+                    // Create a dialog with check boxes for Xbox and PS5
+                    Dialog<ButtonType> consoleDialog = new Dialog<>();
+                    consoleDialog.setTitle("Select Console Type");
+                    consoleDialog.setHeaderText("Please select the console type(s):");
+
+                    //initializing checkboxes
+                    CheckBox xboxCheckBox = new CheckBox("Xbox");
+                    CheckBox ps5CheckBox = new CheckBox("PS5");
+
+                    // Added check boxes to the dialog
+                    VBox checkBoxesBox = new VBox(10, xboxCheckBox, ps5CheckBox);
+                    consoleDialog.getDialogPane().setContent(checkBoxesBox);
+                    consoleDialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+                    // show dialogue and let user select one of the following
+                    Optional<ButtonType> consoleResult = consoleDialog.showAndWait();
+
+                    if (consoleResult.isPresent() && consoleResult.get() == ButtonType.OK) {
+                        if (xboxCheckBox.isSelected()) {
+                            // Filter and display results for Xbox
+                            filterAndDisplayResults("Xbox");
+                        }
+                        if (ps5CheckBox.isSelected()) {
+                            // Filter and display results for PS5
+                            filterAndDisplayResults("PS5");
+                        }
                     }
                 }
-                // If no game found print error message
-                if (!isGameFound) {
-                    outputLabel.setText("No game found with platform " + platform);
-                }
-                // Catch exceptions and display error message
-            } catch (Exception e) {
-                outputLabel.setText("An error occurred while filtering by platform.");
+            }
+        } catch (Exception e) {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("An error occurred while filtering by platform.");
+        }
+    }
+
+    private void filterAndDisplayResults(String platform) {
+        boolean isGameFound = false;
+        StringBuilder sb = new StringBuilder();
+        sb.append(GAME_HEADER).append("\n").append(GAME_SEP).append("\n");
+
+        for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+            if (gameAndPlayer.getGame().getGamePlatform().equalsIgnoreCase(platform)) {
+                sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank())).append("\n");
+                isGameFound = true;
             }
         }
+
+        if (isGameFound) {
+            displayRecords.setText(sb.toString());
+        } else {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("No game found with platform " + platform);
+        }
+    }
 
 
     /**
