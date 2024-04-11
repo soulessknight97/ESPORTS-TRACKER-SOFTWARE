@@ -13,6 +13,7 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 
 public class MainGUI extends Application {
@@ -20,6 +21,8 @@ public class MainGUI extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MainGUI.class.getResource("main.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+        MainController cont =  fxmlLoader.getController();
+        cont.load(file);
         stage.setTitle("ESPORTS TRACKER V1.0");
         Image icon = new Image("esports.png");
         stage.getIcons().add(icon);
@@ -29,8 +32,25 @@ public class MainGUI extends Application {
 
 
     }
+    private static File file   = null;
 
     public static void main(String[] args) {
+
+        //if args is greater than one
+        if(args.length > 2){
+            //throw error
+            System.err.println("Expected one command line argument for filename to load from");
+        }
+        if(args.length == 1){
+            //if args ==1 initializing File object and passed args in the constructor
+            String fileName = args[0];
+            file = new File(args[0]);
+            //error checking
+            if(!file.exists() || !file.canRead()){
+                System.err.println("Cannot load from the file " + fileName);
+                System.exit(1);
+            }
+        }
 
         launch();
     }

@@ -883,7 +883,7 @@ public class MainController {
     }
 
     ///Helper method: LOAD
-    private void load(File file) {
+    public void load(File file) {
         outputLabel.setTextFill(Color.BLACK);
         outputLabel.setText("");
         // Load the file using the FileLoader class

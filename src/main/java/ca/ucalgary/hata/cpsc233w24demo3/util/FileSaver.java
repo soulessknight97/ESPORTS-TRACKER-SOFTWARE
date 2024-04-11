@@ -32,7 +32,7 @@ public class FileSaver {
 
         try(FileWriter fileWriter = new FileWriter(file)){
             //write the games and players to the file
-            fileWriter.write("Games and Players: \n");
+            fileWriter.write("Games and Players:\n");
             //loop through the game and player list
             for(GameAndPlayer gamePlayer: data.getGameAndPlayerList()){
                 //add the game name, platform, platform type, version, player name, player record, player ID, and player rank in the order
