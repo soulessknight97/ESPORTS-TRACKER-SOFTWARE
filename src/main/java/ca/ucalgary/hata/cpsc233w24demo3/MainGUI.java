@@ -22,7 +22,19 @@ public class MainGUI extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(MainGUI.class.getResource("main.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 900, 600);
         MainController cont =  fxmlLoader.getController();
-        cont.load(file);
+        if (file != null) {
+            try {
+                cont.load(file);
+            } catch (Exception e) {
+                System.err.println("Failed to load the file in MainController: " + e.getMessage());
+
+            }
+        } else {
+            System.out.println("Starting application without loading data from a file.");
+            // Initialize or reset controller to default values if necessary
+            cont.initialize();
+        }
+
         stage.setTitle("ESPORTS TRACKER V1.0");
         Image icon = new Image("esports.png");
         stage.getIcons().add(icon);
@@ -37,7 +49,7 @@ public class MainGUI extends Application {
     public static void main(String[] args) {
 
         //if args is greater than one
-        if(args.length > 2){
+        if(args.length > 1){
             //throw error
             System.err.println("Expected one command line argument for filename to load from");
         }
@@ -46,10 +58,12 @@ public class MainGUI extends Application {
             String fileName = args[0];
             file = new File(args[0]);
             //error checking
-            if(!file.exists() || !file.canRead()){
-                System.err.println("Cannot load from the file " + fileName);
-                System.exit(1);
+            if (!file.exists() || !file.canRead()) {
+                System.err.println("Cannot load from the file: " + args[0] + ". The application will start without loading this file.");
+                file = null; // Set file to null to indicate loading was unsuccessful
             }
+
+
         }
 
         launch();
