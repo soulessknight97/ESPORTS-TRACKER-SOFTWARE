@@ -6,8 +6,8 @@ package ca.ucalgary.hata.cpsc233w24demo3.comparators;
  * Hamza Ata 30227411
  * Martin Van 10130563
  * 03/20/2024
- *
  */
+
 import ca.ucalgary.hata.cpsc233w24demo3.objects.Player;
 
 import java.util.Comparator;

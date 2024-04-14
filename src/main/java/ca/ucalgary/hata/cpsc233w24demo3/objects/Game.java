@@ -6,11 +6,11 @@ package ca.ucalgary.hata.cpsc233w24demo3.objects;
  * Hamza Ata 30227411
  * Martin Van 10130563
  * 03/20/2024
- *
  */
+
 import java.util.Objects;
 
-public class Game implements Comparable<Game>{
+public class Game implements Comparable<Game> {
     //attributes
     private String gameName;
     private String gamePlatform;
@@ -48,7 +48,6 @@ public class Game implements Comparable<Game>{
     }
 
 
-
     public void setGamePlatformType(int gamePlatformType) {
         this.gamePlatformType = gamePlatformType;
     }
@@ -60,7 +59,6 @@ public class Game implements Comparable<Game>{
     public void setGameVersion(double gameVersion) {
         this.gameVersion = gameVersion;
     }
-
 
 
     //string representation of the object
@@ -81,24 +79,25 @@ public class Game implements Comparable<Game>{
      * uses multiple fields of Game object
      * */
     @Override
-    public int hashCode(){
-        return Objects.hash(this.gameName, this.gamePlatform, this.gamePlatformType,this.gameVersion);
+    public int hashCode() {
+        return Objects.hash(this.gameName, this.gamePlatform, this.gamePlatformType, this.gameVersion);
     }
+
     /**
      * extend equal function
      * which compares all the attributes of the game function and if they are equal
      * it deems if one Game object is equal to another
      * */
     @Override
-    public boolean equals(Object anotherObject){
-        if(this == anotherObject){
+    public boolean equals(Object anotherObject) {
+        if (this == anotherObject) {
             return true;
         }
-        if(anotherObject == null || getClass() != anotherObject.getClass()){
+        if (anotherObject == null || getClass() != anotherObject.getClass()) {
             return false;
         }
 
-        Game otherObject  = (Game) anotherObject;
+        Game otherObject = (Game) anotherObject;
         if (this.getGameName().equals(otherObject.getGameName())
                 && this.getGamePlatform().equals(otherObject.getGamePlatform())
                 && this.getGamePlatformType() == otherObject.getGamePlatformType()

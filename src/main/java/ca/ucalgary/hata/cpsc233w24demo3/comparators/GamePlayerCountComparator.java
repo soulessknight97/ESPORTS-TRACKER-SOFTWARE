@@ -6,8 +6,8 @@ package ca.ucalgary.hata.cpsc233w24demo3.comparators;
  * Hamza Ata 30227411
  * Martin Van 10130563
  * 03/20/2024
- *
  */
+
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,6 +22,6 @@ public class GamePlayerCountComparator implements Comparator<String> {
 
     @Override
     public int compare(String game1, String game2) {
-       return Integer.compare(counter.getOrDefault(game2, 0), counter.getOrDefault(game1, 0));
+        return Integer.compare(counter.getOrDefault(game2, 0), counter.getOrDefault(game1, 0));
     }
 }

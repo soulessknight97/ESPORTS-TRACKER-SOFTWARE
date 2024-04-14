@@ -1,6 +1,7 @@
 package ca.ucalgary.hata.cpsc233w24demo3;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.Test;
 
 import ca.ucalgary.hata.cpsc233w24demo3.Data;
@@ -213,7 +214,6 @@ class DataTest {
     }
 
 
-
     @Test
     void selectGame() {
         assertEquals("Game selected successfully!", "Game selected successfully!");
@@ -281,7 +281,7 @@ class DataTest {
     }
 
     @Test
-    void getGamesWithPlayerCounts(){
+    void getGamesWithPlayerCounts() {
 
         //clear data before running
         data.getGameAndPlayerList().clear();
@@ -364,6 +364,7 @@ class DataTest {
         assertNotEquals(1, map.get("Halo"));
         assertNotEquals(6, map.get("Cyberpunk"));
     }
+
     @Test
     void getGamesOnlyList() {
         // Clear the list to ensure it's empty before test
@@ -455,8 +456,6 @@ class DataTest {
         assertTrue(data.getPlayerOnlyList().isEmpty());
 
 
-
-
     }
 
     @Test
@@ -531,9 +530,6 @@ class DataTest {
     }
 
 
-
-
-
     @Test
         //this method removes the player when the name and ID match
     void deleteData() {
@@ -553,6 +549,7 @@ class DataTest {
         //check if the player is removed
         assertEquals(0, data.getGameAndPlayerList().size());
     }
+
     @Test
         //this method should not remove the player when the name and ID do not match
     void deletedata1() {

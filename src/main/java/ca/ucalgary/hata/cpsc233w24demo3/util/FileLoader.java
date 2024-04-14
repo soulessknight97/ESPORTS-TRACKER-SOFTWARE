@@ -6,7 +6,6 @@ package ca.ucalgary.hata.cpsc233w24demo3.util;
  * Hamza Ata 30227411
  * Martin Van 10130563
  * 03/20/2024
- *
  */
 
 import ca.ucalgary.hata.cpsc233w24demo3.Data;
@@ -19,7 +18,7 @@ public class FileLoader {
 
 
     /**
-    * Load the data from the file
+     * Load the data from the file
      * uses a scanner to read the file
      * if the line is not equal to Games and Players then print an error message
      * reads line by line and splits the line by commas
@@ -45,7 +44,7 @@ public class FileLoader {
                 //split the line by commas
                 String[] splitPart = line.split(",");
                 //if the split part is not equal to 8 then print an error message
-                if (splitPart.length != 8){
+                if (splitPart.length != 8) {
                     System.err.println("Games and player entry was not the right length");
                     return null;
                 }
@@ -67,7 +66,7 @@ public class FileLoader {
                 //player rank
                 int playerRank = Integer.parseInt(splitPart[7]);
                 //store the new game
-                data.StoreNewGame(gameName, gamePlatform, gamePlatformType,gameVersion,playerName,playerRecord,playerID,playerRank);
+                data.StoreNewGame(gameName, gamePlatform, gamePlatformType, gameVersion, playerName, playerRecord, playerID, playerRank);
 
 
             }
@@ -80,9 +79,6 @@ public class FileLoader {
 
 
     }
-
-
-
 
 
 }

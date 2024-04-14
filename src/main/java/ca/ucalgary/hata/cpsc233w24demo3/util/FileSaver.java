@@ -6,7 +6,6 @@ package ca.ucalgary.hata.cpsc233w24demo3.util;
  * Hamza Ata 30227411
  * Martin Van 10130563
  * 03/20/2024
- *
  */
 
 import ca.ucalgary.hata.cpsc233w24demo3.Data;
@@ -28,13 +27,13 @@ public class FileSaver {
      * @param data
      * @return
      */
-    public static boolean save(File file, Data data){
+    public static boolean save(File file, Data data) {
 
-        try(FileWriter fileWriter = new FileWriter(file)){
+        try (FileWriter fileWriter = new FileWriter(file)) {
             //write the games and players to the file
             fileWriter.write("Games and Players:\n");
             //loop through the game and player list
-            for(GameAndPlayer gamePlayer: data.getGameAndPlayerList()){
+            for (GameAndPlayer gamePlayer : data.getGameAndPlayerList()) {
                 //add the game name, platform, platform type, version, player name, player record, player ID, and player rank in the order
                 fileWriter.write(String.format("%s,%s,%s,%s,%s,%s,%s,%s%n", gamePlayer.getGame().getGameName(), gamePlayer.getGame().getGamePlatform(),
                         gamePlayer.getGame().getGamePlatformType(), gamePlayer.getGame().getGameVersion(),
@@ -45,7 +44,7 @@ public class FileSaver {
             //flush the file writer
             fileWriter.flush();
 
-        //catch an IO exception
+            //catch an IO exception
         } catch (IOException e) {
             return false;
         }

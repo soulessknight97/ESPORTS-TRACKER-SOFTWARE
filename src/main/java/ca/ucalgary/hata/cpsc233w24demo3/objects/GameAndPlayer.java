@@ -1,4 +1,5 @@
 package ca.ucalgary.hata.cpsc233w24demo3.objects;
+
 /**
  * Demo 2 of the E-SPORTS TRACKER
  * Tutorial 14(All three of us)
@@ -6,7 +7,6 @@ package ca.ucalgary.hata.cpsc233w24demo3.objects;
  * Hamza Ata 30227411
  * Martin Van 10130563
  * 03/20/2024
- *
  */
 public class GameAndPlayer {
 

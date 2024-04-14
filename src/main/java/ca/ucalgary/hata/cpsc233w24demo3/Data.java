@@ -1,12 +1,11 @@
 package ca.ucalgary.hata.cpsc233w24demo3; /**
- /**
+ * /**
  * Demo 3 GUI of the E-SPORTS TRACKER
  * Tutorial 14(All three of us)
  * John Vu 30204314
  * Hamza Ata 30227411
  * Martin Van 10130563
  */
-
 
 
 import ca.ucalgary.hata.cpsc233w24demo3.comparators.GameAndPlayerComparator;
@@ -24,17 +23,17 @@ import java.util.Map;
 
 public class Data {
 
-    //initializing 3 Arraylists (1. game and player data 2. game only 3. player only)
-    private    ArrayList<GameAndPlayer> gameAndPlayerList;
-    private    ArrayList<Game> gameOnlyList;
-    private    ArrayList<Player> playerOnlyList;
     // initializing 2 hashmaps (1. game and version 2. Player name and player ID)
-    protected HashMap<Double,String> game_versionList_HM;
-    private    HashMap<String, String> PlayerID_HM;
+    protected HashMap<Double, String> game_versionList_HM;
     //initializing a Hashset for a unique player ID
     protected HashSet<String> PlayerID_HS;
+    //initializing 3 Arraylists (1. game and player data 2. game only 3. player only)
+    private ArrayList<GameAndPlayer> gameAndPlayerList;
+    private ArrayList<Game> gameOnlyList;
+    private ArrayList<Player> playerOnlyList;
+    private HashMap<String, String> PlayerID_HM;
 
-    public Data(){
+    public Data() {
 
         gameAndPlayerList = new ArrayList<>();
         gameOnlyList = new ArrayList<>();
@@ -47,20 +46,16 @@ public class Data {
     }
 
 
-
-
     /**
      * This function uses all arraylists, Hashmaps and Hashlists to store player and game data
      * it stores player and game data
      * game only data
      * and player only data
      */
-    public  boolean StoreNewGame(String gameName, String gamePlatform, int gamePlatformType, double gameVersion, String playerName, boolean playerRecord, String playerID, int playerRank) {
+    public boolean StoreNewGame(String gameName, String gamePlatform, int gamePlatformType, double gameVersion, String playerName, boolean playerRecord, String playerID, int playerRank) {
 
 
-
-        if(!checkExistGame(gameName,gameVersion, playerName, playerID , gameAndPlayerList))
-        {
+        if (!checkExistGame(gameName, gameVersion, playerName, playerID, gameAndPlayerList)) {
             Game game = new Game(gameName, gamePlatform, gamePlatformType, gameVersion);
             Player player = new Player(playerName, playerRecord, playerID, playerRank);
             GameAndPlayer gameAndPlayer = new GameAndPlayer(game, player);
@@ -114,20 +109,18 @@ public class Data {
 
             // Print Player and ID_HashMap
             System.out.println("Player and its ID hashmap: ");
-            for (Map.Entry<String,String> entry : PlayerID_HM.entrySet()) {
+            for (Map.Entry<String, String> entry : PlayerID_HM.entrySet()) {
                 System.out.println(entry.getKey().toString() + " -> " + entry.getValue().toString());
             }
 
             // Print PlayerID_HashSet
             System.out.println("The unique 5 digit player ID in the Hashset: ");
-            for (String playerID_HS : PlayerID_HS)
-            {
+            for (String playerID_HS : PlayerID_HS) {
                 System.out.println(playerID_HS.toString());
             }
 
             return true;
-        }
-        else {
+        } else {
 
             return false;
         }
@@ -136,32 +129,26 @@ public class Data {
     /**
      * this function checks if a game and game version exits in record
      * */
-    public  boolean checkExistGame(String name, double version, String playerName, String playerID, ArrayList<GameAndPlayer> gameAndPlayerList) {
+    public boolean checkExistGame(String name, double version, String playerName, String playerID, ArrayList<GameAndPlayer> gameAndPlayerList) {
 
-        for (GameAndPlayer a:  gameAndPlayerList)
-        {
+        for (GameAndPlayer a : gameAndPlayerList) {
             boolean gameCount = false;
             boolean versionCount = false;
             boolean playerNameCount = false;
             boolean playerIDCount = false;
-            if (name.equals(a.getGame().getGameName()))
-            {
+            if (name.equals(a.getGame().getGameName())) {
                 gameCount = true;
             }
-            if (version == (a.getGame().getGameVersion()))
-            {
+            if (version == (a.getGame().getGameVersion())) {
                 versionCount = true;
             }
-            if (playerName.equals(a.getPlayer().getPlayerName()))
-            {
+            if (playerName.equals(a.getPlayer().getPlayerName())) {
                 playerNameCount = true;
             }
-            if (playerID.equals(a.getPlayer().getPlayerID()))
-            {
+            if (playerID.equals(a.getPlayer().getPlayerID())) {
                 playerIDCount = true;
             }
-            if (gameCount && versionCount && playerNameCount && playerIDCount)
-            {
+            if (gameCount && versionCount && playerNameCount && playerIDCount) {
                 return true;
             }
 
@@ -171,13 +158,13 @@ public class Data {
     }
 
 
-    public  boolean SelectGame(String gameID) {
+    public boolean SelectGame(String gameID) {
         System.out.println("Game selected successfully!");
         return true;
     }
 
 
-    public  ArrayList<GameAndPlayer> getGameAndPlayerList() {
+    public ArrayList<GameAndPlayer> getGameAndPlayerList() {
         return gameAndPlayerList;
     }
 
@@ -191,13 +178,13 @@ public class Data {
      * @return gameCount which is a hashmap of games and their player counts
      * https://www.geeksforgeeks.org/hashmap-getordefaultkey-defaultvalue-method-in-java-with-examples/ for getordefault
      */
-    public  HashMap<String, Integer> getGamesWithPlayerCounts() {
+    public HashMap<String, Integer> getGamesWithPlayerCounts() {
         //initializing a hashmap called gameCount
         HashMap<String, Integer> gameCount = new HashMap<>();
         //loop through list of players
         for (GameAndPlayer game : gameAndPlayerList) {
             //store the game name in the key and the player count in the value
-            String gameName =  (String) game.getGame().getGameName();
+            String gameName = (String) game.getGame().getGameName();
             //get the value of the key if it exists or return 0 if it does not
             //if the key exists then add 1 to the value and defualt it to 0 if it does not exist
             gameCount.put(gameName, gameCount.getOrDefault(gameName, 0) + 1);
@@ -209,7 +196,7 @@ public class Data {
      * this method returns a list of games
      * @return gameOnlyList
      */
-    public  ArrayList<Game> getGameOnlyList() {
+    public ArrayList<Game> getGameOnlyList() {
         return gameOnlyList;
     }
 
@@ -217,7 +204,7 @@ public class Data {
      * this method returns a list of players
      * @return playerOnlyList
      */
-    public  ArrayList<Player> getPlayerOnlyList() {
+    public ArrayList<Player> getPlayerOnlyList() {
 
         return playerOnlyList;
     }
@@ -229,7 +216,7 @@ public class Data {
      * storing the player name in the key and their rank in the value
      * @return playerRanks which is a hashmap of player names and their ranks
      */
-    public  HashMap<Integer, String> getTopPLayers() {
+    public HashMap<Integer, String> getTopPLayers() {
         //created a hashmap to store the player name and their rank
         HashMap<Integer, String> playerRanks = new HashMap<>();
         //loop through the playerOnlyList and store the player name and their rank in the hashmap
@@ -237,7 +224,7 @@ public class Data {
             //then store the player name and their rank in the hashmaps key and value
             String playerName = player.getPlayerName();
             int playerRank = player.getPlayerRank();
-            playerRanks.put(playerRank,playerName );
+            playerRanks.put(playerRank, playerName);
         }
         //return the hashmap
         return playerRanks;
@@ -247,7 +234,7 @@ public class Data {
      * This function clears all the data from the arraylists and hashmaps
      * clears the gamePLayerList, gameOnlyList, playerOnlyList, game_versionList_HM, PlayerID_HM, PlayerID_HS
      */
-    public  void clearData() {
+    public void clearData() {
         gameAndPlayerList.clear();
         gameOnlyList.clear();
         playerOnlyList.clear();
@@ -257,7 +244,7 @@ public class Data {
 
     }
 
-    public  ArrayList<Player> getNamefromlist() {
+    public ArrayList<Player> getNamefromlist() {
         return playerOnlyList;
 
     }

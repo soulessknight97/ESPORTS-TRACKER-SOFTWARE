@@ -21,263 +21,318 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.hata.cpsc233w24demo3.MainController">
-   <children>
-      <MenuBar prefHeight="28.0" prefWidth="945.0">
-        <menus>
-          <Menu mnemonicParsing="false" text="File">
-            <items>
-                  <MenuItem mnemonicParsing="false" onAction="#load" text="Load" />
-                  <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" onAction="#saveAs" text="Save As" />
-                  <MenuItem mnemonicParsing="false" onAction="#save" text="Save" />
-                  <SeparatorMenuItem mnemonicParsing="false" />
-              <MenuItem mnemonicParsing="false" onAction="#close" text="Close" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Edit">
-            <items>
-              <MenuItem mnemonicParsing="false" onAction="#filterGameVersion" text="Filter using game version" />
-                  <MenuItem mnemonicParsing="false" onAction="#filterPlatform" text="Filter using platform" />
-                  <MenuItem mnemonicParsing="false" onAction="#filterPlayerID" text="Filter using player ID" />
-                  <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" onAction="#updatePlayerRecord" text="Update player information..." />
-                  <MenuItem mnemonicParsing="false" onAction="#removePlayerInfo" text="Remove player information..." />
-                  <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" onAction="#searchPlayerInfo" text="Search player information..." />
-                  <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" onAction="#clearAllData" text="Clear all data..." />
-            </items>
-          </Menu>
-            <Menu mnemonicParsing="false" text="View">
-               <items>
-                  <MenuItem mnemonicParsing="false" onAction="#gameAndPlayer" text="Games and players" />
-                  <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" onAction="#gameOnly" text="Games only" />
-                  <MenuItem mnemonicParsing="false" onAction="#playerOnly" text="Players only" />
-                  <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" onAction="#viewTopGames" text="Top games" />
-                  <MenuItem mnemonicParsing="false" onAction="#topPlayersToACertainGame" text="Player rankings" />
-               </items>
-            </Menu>
-          <Menu mnemonicParsing="false" text="Help">
-            <items>
-              <MenuItem mnemonicParsing="false" onAction="#about" text="About" />
-            </items>
-          </Menu>
-        </menus>
-      </MenuBar>
-      <TabPane prefHeight="211.0" prefWidth="714.0" tabClosingPolicy="UNAVAILABLE">
-        <tabs>
-          <Tab text="Add Information">
-            <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="197.0" prefWidth="714.0">
-                     <children>
-                        <HBox prefHeight="130.0" prefWidth="900.0">
-                           <children>
-                              <GridPane prefWidth="400.0">
-                                <columnConstraints>
-                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="189.44190979003906" minWidth="10.0" prefWidth="156.6237335205078" />
-                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="241.315673828125" minWidth="10.0" prefWidth="230.3762664794922" />
-                                </columnConstraints>
-                                <rowConstraints>
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                </rowConstraints>
-                                 <children>
-                                    <Label alignment="CENTER" text="Game Name">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                       <GridPane.margin>
-                                          <Insets left="10.0" />
-                                       </GridPane.margin>
-                                    </Label>
-                                    <TextField fx:id="gameNameTextField" prefHeight="26.0" prefWidth="258.0" promptText="Enter a game name..." GridPane.columnIndex="1" />
-                                    <Label alignment="CENTER" text="Game Version" GridPane.rowIndex="1">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                       <GridPane.margin>
-                                          <Insets left="10.0" />
-                                       </GridPane.margin>
-                                    </Label>
-                                    <TextField fx:id="gameVersionTextField" promptText="Enter the game version..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                    <Label alignment="CENTER" text="Game Platform" GridPane.rowIndex="2">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                       <GridPane.margin>
-                                          <Insets left="10.0" />
-                                       </GridPane.margin>
-                                    </Label>
-                                    <HBox GridPane.columnIndex="1" GridPane.rowIndex="2">
-                                       <children>
-                                          <CheckBox fx:id="pcCheckBox" mnemonicParsing="false" text="PC" />
-                                          <CheckBox fx:id="consoleCheckBox" mnemonicParsing="false" text="Console">
-                                             <HBox.margin>
-                                                <Insets left="25.0" />
-                                             </HBox.margin>
-                                          </CheckBox>
-                                       </children>
-                                       <GridPane.margin>
-                                          <Insets bottom="10.0" top="10.0" />
-                                       </GridPane.margin>
-                                    </HBox>
-                                    <Label alignment="CENTER" text="Game Platform  Type" GridPane.rowIndex="3">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                       <GridPane.margin>
-                                          <Insets left="10.0" />
-                                       </GridPane.margin>
-                                    </Label>
-                                    <HBox GridPane.columnIndex="1" GridPane.rowIndex="3">
-                                       <children>
-                                          <CheckBox fx:id="ps5CheckBox" mnemonicParsing="false" text="PS5" />
-                                          <CheckBox mnemonicParsing="false" text="XBOX" fx:id="xboxCheckBox">
-                                             <HBox.margin>
-                                                <Insets left="20.0" />
-                                             </HBox.margin>
-                                          </CheckBox>
-                                       </children>
-                                       <GridPane.margin>
-                                          <Insets bottom="10.0" top="10.0" />
-                                       </GridPane.margin>
-                                    </HBox>
-                                 </children>
-                                 <HBox.margin>
-                                    <Insets top="10.0" />
-                                 </HBox.margin>
-                              </GridPane>
-                              <GridPane prefWidth="400.0">
-                                <columnConstraints>
-                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="190.353515625" minWidth="10.0" prefWidth="185.79547119140625" />
-                                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="202.11614990234375" minWidth="10.0" prefWidth="201.20452880859375" />
-                                </columnConstraints>
-                                <rowConstraints>
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                </rowConstraints>
-                                 <children>
-                                    <Label alignment="CENTER" text="Player Name">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                    </Label>
-                                    <TextField fx:id="playerNameTextField" prefHeight="26.0" prefWidth="219.0" promptText="Enter a player name..." GridPane.columnIndex="1" />
-                                    <Label alignment="CENTER" text="Player ID" GridPane.rowIndex="1">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                    </Label>
-                                    <TextField fx:id="playerIDTextField" promptText="Player ID (Max. 5 Characters)..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                    <Label alignment="CENTER" text="Player Rank" GridPane.rowIndex="2">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                    </Label>
-                                    <TextField fx:id="playerRankTextField" promptText="Enter the rank of the player..." GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                    <Label alignment="CENTER" text="Does player hold a record?" GridPane.rowIndex="3">
-                                       <font>
-                                          <Font size="14.0" />
-                                       </font>
-                                    </Label>
-                                    <RadioButton fx:id="playerRecordRadioButton" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="17.0" prefWidth="0.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                 </children>
-                                 <HBox.margin>
-                                    <Insets left="20.0" top="10.0" />
-                                 </HBox.margin>
-                              </GridPane>
-                              <Button fx:id="addRecordButton" mnemonicParsing="false" onAction="#addRecord" prefHeight="43.0" prefWidth="85.0" text="Add Data">
-                                 <HBox.margin>
-                                    <Insets left="20.0" right="10.0" top="85.0" />
-                                 </HBox.margin>
-                              </Button>
-                           </children>
-                        </HBox>
-                     </children>
-                  </AnchorPane>
-            </content>
-          </Tab>
-          <Tab text="Tools">
-            <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
-                     <children>
-                        <AnchorPane prefHeight="173.0" prefWidth="889.0">
-                           <children>
-                              <GridPane prefWidth="900.0">
-                                <columnConstraints>
-                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                                </columnConstraints>
-                                <rowConstraints>
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                                </rowConstraints>
-                                 <children>
-                                    <Button fx:id="gameAndPlayerButton" mnemonicParsing="false" onAction="#gameAndPlayer" prefWidth="1900.0" text="View Games and Players" />
-                                    <Button fx:id="gameOnlyButton" mnemonicParsing="false" onAction="#gameOnly" prefWidth="1900.0" text="View Games" GridPane.rowIndex="1" />
-                                    <Button fx:id="playerOnlyButton" mnemonicParsing="false" onAction="#playerOnly" prefWidth="1900.0" text="View Players" GridPane.rowIndex="2" />
-                                    <Button fx:id="viewTopGamesButton" mnemonicParsing="false" onAction="#viewTopGames" prefWidth="1900.0" text="View Top Games" GridPane.rowIndex="3" />
-                                    <Button fx:id="searchPlayerInfoButton" mnemonicParsing="false" onAction="#searchPlayerInfo" prefWidth="1900.0" text="Search for Player Information" GridPane.rowIndex="4" />
-                                    <Button fx:id="filterGameVersionButton" mnemonicParsing="false" onAction="#filterGameVersion" prefWidth="1900.0" text="Filter Games by Version" GridPane.columnIndex="1" />
-                                    <Button fx:id="filterPlatformButton" mnemonicParsing="false" onAction="#filterPlatform" prefWidth="1900.0" text="Filter by Platform" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                    <Button fx:id="filterPlayerIDButton" mnemonicParsing="false" onAction="#filterPlayerID" prefWidth="1900.0" text="Filter by Player ID" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                    <Button fx:id="viewPlayerRankingsButton" mnemonicParsing="false" onAction="#topPlayersToACertainGame" prefWidth="1900.0" text="View Player Rankings" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                                    <Button fx:id="updatePlayerInformationButton" mnemonicParsing="false" onAction="#updatePlayerRecord" prefWidth="1900.0" text="Update Player Information" GridPane.columnIndex="2" />
-                                    <Button fx:id="removePlayerButton" mnemonicParsing="false" onAction="#removePlayerInfo" prefWidth="1900.0" text="Remove Player Information" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                                    <Button fx:id="clearAllDataButton" mnemonicParsing="false" onAction="#clearAllData" prefWidth="1900.0" text="Clear All Data" textFill="RED" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-                                 </children>
-                                 <padding>
-                                    <Insets left="5.0" right="5.0" top="5.0" />
-                                 </padding>
-                              </GridPane>
-                           </children>
+<VBox xmlns:fx="http://javafx.com/fxml/1" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21"
+      fx:controller="ca.ucalgary.hata.cpsc233w24demo3.MainController">
+    <children>
+        <MenuBar prefHeight="28.0" prefWidth="945.0">
+            <menus>
+                <Menu mnemonicParsing="false" text="File">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#load" text="Load"/>
+                        <SeparatorMenuItem mnemonicParsing="false"/>
+                        <MenuItem mnemonicParsing="false" onAction="#saveAs" text="Save As"/>
+                        <MenuItem mnemonicParsing="false" onAction="#save" text="Save"/>
+                        <SeparatorMenuItem mnemonicParsing="false"/>
+                        <MenuItem mnemonicParsing="false" onAction="#close" text="Close"/>
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Edit">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#filterGameVersion"
+                                  text="Filter using game version"/>
+                        <MenuItem mnemonicParsing="false" onAction="#filterPlatform" text="Filter using platform"/>
+                        <MenuItem mnemonicParsing="false" onAction="#filterPlayerID" text="Filter using player ID"/>
+                        <SeparatorMenuItem mnemonicParsing="false"/>
+                        <MenuItem mnemonicParsing="false" onAction="#updatePlayerRecord"
+                                  text="Update player information..."/>
+                        <MenuItem mnemonicParsing="false" onAction="#removePlayerInfo"
+                                  text="Remove player information..."/>
+                        <SeparatorMenuItem mnemonicParsing="false"/>
+                        <MenuItem mnemonicParsing="false" onAction="#searchPlayerInfo"
+                                  text="Search player information..."/>
+                        <SeparatorMenuItem mnemonicParsing="false"/>
+                        <MenuItem mnemonicParsing="false" onAction="#clearAllData" text="Clear all data..."/>
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="View">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#gameAndPlayer" text="Games and players"/>
+                        <SeparatorMenuItem mnemonicParsing="false"/>
+                        <MenuItem mnemonicParsing="false" onAction="#gameOnly" text="Games only"/>
+                        <MenuItem mnemonicParsing="false" onAction="#playerOnly" text="Players only"/>
+                        <SeparatorMenuItem mnemonicParsing="false"/>
+                        <MenuItem mnemonicParsing="false" onAction="#viewTopGames" text="Top games"/>
+                        <MenuItem mnemonicParsing="false" onAction="#topPlayersToACertainGame" text="Player rankings"/>
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Help">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#about" text="About"/>
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+        <TabPane prefHeight="211.0" prefWidth="714.0" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Add Information">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="197.0" prefWidth="714.0">
+                            <children>
+                                <HBox prefHeight="130.0" prefWidth="900.0">
+                                    <children>
+                                        <GridPane prefWidth="400.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints hgrow="SOMETIMES" maxWidth="189.44190979003906"
+                                                                   minWidth="10.0" prefWidth="156.6237335205078"/>
+                                                <ColumnConstraints hgrow="SOMETIMES" maxWidth="241.315673828125"
+                                                                   minWidth="10.0" prefWidth="230.3762664794922"/>
+                                            </columnConstraints>
+                                            <rowConstraints>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                            </rowConstraints>
+                                            <children>
+                                                <Label alignment="CENTER" text="Game Name">
+                                                    <font>
+                                                        <Font size="14.0"/>
+                                                    </font>
+                                                    <GridPane.margin>
+                                                        <Insets left="10.0"/>
+                                                    </GridPane.margin>
+                                                </Label>
+                                                <TextField fx:id="gameNameTextField" prefHeight="26.0" prefWidth="258.0"
+                                                           promptText="Enter a game name..." GridPane.columnIndex="1"/>
+                                                <Label alignment="CENTER" text="Game Version" GridPane.rowIndex="1">
+                                                    <font>
+                                                        <Font size="14.0"/>
+                                                    </font>
+                                                    <GridPane.margin>
+                                                        <Insets left="10.0"/>
+                                                    </GridPane.margin>
+                                                </Label>
+                                                <TextField fx:id="gameVersionTextField"
+                                                           promptText="Enter the game version..."
+                                                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                                <Label alignment="CENTER" text="Game Platform" GridPane.rowIndex="2">
+                                                    <font>
+                                                        <Font size="14.0"/>
+                                                    </font>
+                                                    <GridPane.margin>
+                                                        <Insets left="10.0"/>
+                                                    </GridPane.margin>
+                                                </Label>
+                                                <HBox GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                                    <children>
+                                                        <CheckBox fx:id="pcCheckBox" mnemonicParsing="false" text="PC"/>
+                                                        <CheckBox fx:id="consoleCheckBox" mnemonicParsing="false"
+                                                                  text="Console">
+                                                            <HBox.margin>
+                                                                <Insets left="25.0"/>
+                                                            </HBox.margin>
+                                                        </CheckBox>
+                                                    </children>
+                                                    <GridPane.margin>
+                                                        <Insets bottom="10.0" top="10.0"/>
+                                                    </GridPane.margin>
+                                                </HBox>
+                                                <Label alignment="CENTER" text="Game Platform  Type"
+                                                       GridPane.rowIndex="3">
+                                                    <font>
+                                                        <Font size="14.0"/>
+                                                    </font>
+                                                    <GridPane.margin>
+                                                        <Insets left="10.0"/>
+                                                    </GridPane.margin>
+                                                </Label>
+                                                <HBox GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                                    <children>
+                                                        <CheckBox fx:id="ps5CheckBox" mnemonicParsing="false"
+                                                                  text="PS5"/>
+                                                        <CheckBox mnemonicParsing="false" text="XBOX"
+                                                                  fx:id="xboxCheckBox">
+                                                            <HBox.margin>
+                                                                <Insets left="20.0"/>
+                                                            </HBox.margin>
+                                                        </CheckBox>
+                                                    </children>
+                                                    <GridPane.margin>
+                                                        <Insets bottom="10.0" top="10.0"/>
+                                                    </GridPane.margin>
+                                                </HBox>
+                                            </children>
+                                            <HBox.margin>
+                                                <Insets top="10.0"/>
+                                            </HBox.margin>
+                                        </GridPane>
+                                        <GridPane prefWidth="400.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints hgrow="SOMETIMES" maxWidth="190.353515625"
+                                                                   minWidth="10.0" prefWidth="185.79547119140625"/>
+                                                <ColumnConstraints hgrow="SOMETIMES" maxWidth="202.11614990234375"
+                                                                   minWidth="10.0" prefWidth="201.20452880859375"/>
+                                            </columnConstraints>
+                                            <rowConstraints>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                            </rowConstraints>
+                                            <children>
+                                                <Label alignment="CENTER" text="Player Name">
+                                                    <font>
+                                                        <Font size="14.0"/>
+                                                    </font>
+                                                </Label>
+                                                <TextField fx:id="playerNameTextField" prefHeight="26.0"
+                                                           prefWidth="219.0" promptText="Enter a player name..."
+                                                           GridPane.columnIndex="1"/>
+                                                <Label alignment="CENTER" text="Player ID" GridPane.rowIndex="1">
+                                                    <font>
+                                                        <Font size="14.0"/>
+                                                    </font>
+                                                </Label>
+                                                <TextField fx:id="playerIDTextField"
+                                                           promptText="Player ID (Max. 5 Characters)..."
+                                                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                                <Label alignment="CENTER" text="Player Rank" GridPane.rowIndex="2">
+                                                    <font>
+                                                        <Font size="14.0"/>
+                                                    </font>
+                                                </Label>
+                                                <TextField fx:id="playerRankTextField"
+                                                           promptText="Enter the rank of the player..."
+                                                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                                <Label alignment="CENTER" text="Does player hold a record?"
+                                                       GridPane.rowIndex="3">
+                                                    <font>
+                                                        <Font size="14.0"/>
+                                                    </font>
+                                                </Label>
+                                                <RadioButton fx:id="playerRecordRadioButton" contentDisplay="CENTER"
+                                                             mnemonicParsing="false" prefHeight="17.0" prefWidth="0.0"
+                                                             GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                            </children>
+                                            <HBox.margin>
+                                                <Insets left="20.0" top="10.0"/>
+                                            </HBox.margin>
+                                        </GridPane>
+                                        <Button fx:id="addRecordButton" mnemonicParsing="false" onAction="#addRecord"
+                                                prefHeight="43.0" prefWidth="85.0" text="Add Data">
+                                            <HBox.margin>
+                                                <Insets left="20.0" right="10.0" top="85.0"/>
+                                            </HBox.margin>
+                                        </Button>
+                                    </children>
+                                </HBox>
+                            </children>
                         </AnchorPane>
-                     </children>
-                  </AnchorPane>
+                    </content>
+                </Tab>
+                <Tab text="Tools">
+                    <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                            <children>
+                                <AnchorPane prefHeight="173.0" prefWidth="889.0">
+                                    <children>
+                                        <GridPane prefWidth="900.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+                                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+                                            </columnConstraints>
+                                            <rowConstraints>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                                            </rowConstraints>
+                                            <children>
+                                                <Button fx:id="gameAndPlayerButton" mnemonicParsing="false"
+                                                        onAction="#gameAndPlayer" prefWidth="1900.0"
+                                                        text="View Games and Players"/>
+                                                <Button fx:id="gameOnlyButton" mnemonicParsing="false"
+                                                        onAction="#gameOnly" prefWidth="1900.0" text="View Games"
+                                                        GridPane.rowIndex="1"/>
+                                                <Button fx:id="playerOnlyButton" mnemonicParsing="false"
+                                                        onAction="#playerOnly" prefWidth="1900.0" text="View Players"
+                                                        GridPane.rowIndex="2"/>
+                                                <Button fx:id="viewTopGamesButton" mnemonicParsing="false"
+                                                        onAction="#viewTopGames" prefWidth="1900.0"
+                                                        text="View Top Games" GridPane.rowIndex="3"/>
+                                                <Button fx:id="searchPlayerInfoButton" mnemonicParsing="false"
+                                                        onAction="#searchPlayerInfo" prefWidth="1900.0"
+                                                        text="Search for Player Information" GridPane.rowIndex="4"/>
+                                                <Button fx:id="filterGameVersionButton" mnemonicParsing="false"
+                                                        onAction="#filterGameVersion" prefWidth="1900.0"
+                                                        text="Filter Games by Version" GridPane.columnIndex="1"/>
+                                                <Button fx:id="filterPlatformButton" mnemonicParsing="false"
+                                                        onAction="#filterPlatform" prefWidth="1900.0"
+                                                        text="Filter by Platform" GridPane.columnIndex="1"
+                                                        GridPane.rowIndex="1"/>
+                                                <Button fx:id="filterPlayerIDButton" mnemonicParsing="false"
+                                                        onAction="#filterPlayerID" prefWidth="1900.0"
+                                                        text="Filter by Player ID" GridPane.columnIndex="1"
+                                                        GridPane.rowIndex="2"/>
+                                                <Button fx:id="viewPlayerRankingsButton" mnemonicParsing="false"
+                                                        onAction="#topPlayersToACertainGame" prefWidth="1900.0"
+                                                        text="View Player Rankings" GridPane.columnIndex="1"
+                                                        GridPane.rowIndex="3"/>
+                                                <Button fx:id="updatePlayerInformationButton" mnemonicParsing="false"
+                                                        onAction="#updatePlayerRecord" prefWidth="1900.0"
+                                                        text="Update Player Information" GridPane.columnIndex="2"/>
+                                                <Button fx:id="removePlayerButton" mnemonicParsing="false"
+                                                        onAction="#removePlayerInfo" prefWidth="1900.0"
+                                                        text="Remove Player Information" GridPane.columnIndex="2"
+                                                        GridPane.rowIndex="1"/>
+                                                <Button fx:id="clearAllDataButton" mnemonicParsing="false"
+                                                        onAction="#clearAllData" prefWidth="1900.0"
+                                                        text="Clear All Data" textFill="RED" GridPane.columnIndex="2"
+                                                        GridPane.rowIndex="4"/>
+                                            </children>
+                                            <padding>
+                                                <Insets left="5.0" right="5.0" top="5.0"/>
+                                            </padding>
+                                        </GridPane>
+                                    </children>
+                                </AnchorPane>
+                            </children>
+                        </AnchorPane>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+        <AnchorPane>
+            <children>
+                <Label text="Records">
+                    <padding>
+                        <Insets left="5.0"/>
+                    </padding>
+                </Label>
+            </children>
+            <VBox.margin>
+                <Insets/>
+            </VBox.margin>
+        </AnchorPane>
+        <ScrollPane>
+            <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="365.0">
+                    <children>
+                        <Label fx:id="displayRecords" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0">
+                            <font>
+                                <Font name="Courier New Bold" size="13.0"/>
+                            </font>
+                        </Label>
+                    </children>
+                </AnchorPane>
             </content>
-          </Tab>
-        </tabs>
-      </TabPane>
-      <AnchorPane>
-         <children>
-            <Label text="Records">
-               <padding>
-                  <Insets left="5.0" />
-               </padding>
-            </Label>
-         </children>
-         <VBox.margin>
-            <Insets />
-         </VBox.margin>
-      </AnchorPane>
-      <ScrollPane>
-        <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="365.0">
-               <children>
-                  <Label fx:id="displayRecords" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0">
-                     <font>
-                        <Font name="Courier New Bold" size="13.0" />
-                     </font>
-                  </Label>
-               </children>
-            </AnchorPane>
-        </content>
-      </ScrollPane>
-      <AnchorPane>
-         <children>
-            <Label fx:id="outputLabel" text="Boot up operational." textFill="#a1a1a1" />
-         </children>
-      </AnchorPane>
-   </children>
+        </ScrollPane>
+        <AnchorPane>
+            <children>
+                <Label fx:id="outputLabel" text="Boot up operational." textFill="#a1a1a1"/>
+            </children>
+        </AnchorPane>
+    </children>
 </VBox>

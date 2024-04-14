@@ -5,8 +5,8 @@ package ca.ucalgary.hata.cpsc233w24demo3; /**
  * Hamza Ata 30227411
  * Martin Van 10130563
  * 03/20/2024
- *
  */
+
 import ca.ucalgary.hata.cpsc233w24demo3.objects.Game;
 import ca.ucalgary.hata.cpsc233w24demo3.objects.GameAndPlayer;
 import ca.ucalgary.hata.cpsc233w24demo3.comparators.GamePlayerCountComparator;
@@ -18,9 +18,32 @@ import java.io.File;
 import java.util.*;
 
 public class Menu {
-    private static Data data = new Data();
     private static final Scanner scanner = new Scanner(System.in);
     private static final ArrayList<String> listOfOptions = new ArrayList<>();
+    //Formating variables set as static FINAL GAME_NAME_FORMAT is used for spacing (used in gameplayer list)
+    private static final String GAME_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s";
+    //Game Header uses GAME_NAME_FORMAT to do indentation for the Headings (used in gameplayer list)
+    private static final String GAME_HEADER = String.format(GAME_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version", "Player Name", "Player Record", "Player ID", "Player Rank");
+    //used in gameOnlyList
+    private static final String GAME_ONLY_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s";
+    //used in gameOnlyList
+    private static final String GAME_ONLY_HEADER = String.format(GAME_ONLY_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version");
+    //used in playerOnly list
+    private static final String PLAYER_ONLY_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s";
+    //used in playerOnly list
+    private static final String PLAYER_ONLY_HEADER = String.format(PLAYER_ONLY_NAME_FORMAT, "Player Name", "Player Record", "Player ID", "Player Rank");
+    private static Data data = new Data();
+    private static String optMessage = """
+            E-SPORTS TRACKER: Store games, players and their records for video games
+            \tFollowing are the menu Options
+            """;
+    // creates a "---------------" based on the length of the headings of the header used in gameplayerlist
+    private static String GAME_SEP = "";
+    // creates a "---------------" based on the length of the headings of the header used in gameonlylist
+    private static String GAME_ONLY_SEP = "";
+    // creates a "---------------" based on the length of the headings of the header used in playeronlylist
+    private static String PLAYER_ONLY_SEP = "";
+
     static {
         listOfOptions.add("Exit."); //0
         listOfOptions.add("Enter a new game and player record in the tracker"); //1
@@ -40,18 +63,33 @@ public class Menu {
         listOfOptions.add("Clear all data");//15
 
     }
-    private static String optMessage = """
-            E-SPORTS TRACKER: Store games, players and their records for video games
-            \tFollowing are the menu Options
-            """;
+
     static {
         StringBuilder sb = new StringBuilder();
         sb.append(optMessage);
-        for (int i = 0; i < listOfOptions.size(); i++)
-        {
+        for (int i = 0; i < listOfOptions.size(); i++) {
             sb.append(String.format("\t%d. %s\n", i, listOfOptions.get(i)));
         }
         optMessage = sb.toString();
+    }
+
+    static {
+        for (int i = 0; i < GAME_HEADER.length(); i++) {
+            GAME_SEP += "-";
+        }
+    }
+
+    static {
+        for (int i = 0; i < GAME_ONLY_HEADER.length(); i++) {
+            GAME_ONLY_SEP += "-";
+        }
+    }
+
+    static {
+
+        for (int i = 0; i < PLAYER_ONLY_HEADER.length(); i++) {
+            PLAYER_ONLY_SEP += "-";
+        }
     }
 
     /**
@@ -65,13 +103,13 @@ public class Menu {
      */
     public static void menuLoop(File file) {
         //initialized variables
-        if(file != null){
+        if (file != null) {
             menuLoad(file);
         }
         String choice;
         int option;
         //loop to display the menu options and get the user's choice
-        while (true){
+        while (true) {
             System.out.println(optMessage);
             choice = scanner.nextLine();
 
@@ -83,16 +121,16 @@ public class Menu {
                 continue;
             }
             //if the user enters 0, the loop breaks and the program ends displaying a message saying thanks for using the program
-            if(option == 0) {
+            if (option == 0) {
                 break;
             }
             //if the user enters a number that is out of range of the list, it will print a message saying the option is not recognized
-            if(option > 0 && option < listOfOptions.size()){
+            if (option > 0 && option < listOfOptions.size()) {
                 System.out.printf("Selected option %d. %s%n", option, listOfOptions.get(option));
                 System.out.println("Press Enter key to continue");
                 scanner.nextLine();
             }
-            switch (option){
+            switch (option) {
                 case 1 -> menuEnterNewRecord();
                 case 2 -> menuPrintAllRecord();
                 case 3 -> menuPrintAllGames();
@@ -115,46 +153,6 @@ public class Menu {
         }
         System.out.printf("Thanks for using this program.%nBye!%n");
     }
-
-
-
-    //Formating variables set as static FINAL GAME_NAME_FORMAT is used for spacing (used in gameplayer list)
-    private static final String GAME_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s\t%-15s";
-    //Game Header uses GAME_NAME_FORMAT to do indentation for the Headings (used in gameplayer list)
-    private static final String GAME_HEADER = String.format(GAME_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version", "Player Name", "Player Record", "Player ID", "Player Rank");
-    //used in gameOnlyList
-    private static final String GAME_ONLY_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s";
-    //used in gameOnlyList
-    private static final String GAME_ONLY_HEADER = String.format(GAME_ONLY_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version");
-    //used in playerOnly list
-    private static final String PLAYER_ONLY_NAME_FORMAT = "%-15s\t%-15s\t%-15s\t%-15s";
-    //used in playerOnly list
-    private static final String PLAYER_ONLY_HEADER = String.format(PLAYER_ONLY_NAME_FORMAT, "Player Name", "Player Record", "Player ID", "Player Rank");
-
-    // creates a "---------------" based on the length of the headings of the header used in gameplayerlist
-    private static String GAME_SEP = "";
-    static
-    {
-        for (int i = 0; i < GAME_HEADER.length(); i++) {
-            GAME_SEP += "-";
-        }
-    }
-    // creates a "---------------" based on the length of the headings of the header used in gameonlylist
-    private static String GAME_ONLY_SEP = "";
-    static {
-        for (int i = 0; i < GAME_ONLY_HEADER.length(); i++) {
-            GAME_ONLY_SEP += "-";
-        }
-    }
-    // creates a "---------------" based on the length of the headings of the header used in playeronlylist
-    private static String PLAYER_ONLY_SEP = "";
-    static {
-
-        for (int i = 0; i < PLAYER_ONLY_HEADER.length(); i++) {
-            PLAYER_ONLY_SEP += "-";
-        }
-    }
-
 
     /**
      * This method is used to get the name of the game from the user.
@@ -186,7 +184,7 @@ public class Menu {
      */
     private static String getGamePlatform() {
         int gamePlatform = 0;
-        while(gamePlatform != 1 && gamePlatform != 2){
+        while (gamePlatform != 1 && gamePlatform != 2) {
             // Ask the user to select the platform
             System.out.println("Press 1 for PC and 2 for console");
             // store the user's selection
@@ -202,7 +200,6 @@ public class Menu {
     }
 
 
-
     /**
      * This method is used to get the platform type of the game from the user.
      * asks the user to select a platform type (1 for Xbox, 2 for PS5, 0 for PC) and repeats until a valid selection is made.
@@ -213,7 +210,7 @@ public class Menu {
     private static int getGamePlatformType() {
         int gamePlatformType = -1;
         // Repeat the process until the user enters a valid platform type
-        while (gamePlatformType != 1 && gamePlatformType != 2 && gamePlatformType != 0){
+        while (gamePlatformType != 1 && gamePlatformType != 2 && gamePlatformType != 0) {
             // Ask the user to enter the platform type
             System.out.println("Please enter the platform type, for xbox press 1 and for PS5 press 2 \n " +
                     "(if you selected PC in the previous option select 0)");
@@ -274,12 +271,10 @@ public class Menu {
             // Read the input from the user and remove any leading or trailing spaces
             playerName = scanner.nextLine().trim();
             // Repeat the process until the user enters a non-empty name
-        }while (playerName.isEmpty());
+        } while (playerName.isEmpty());
         // Return the entered name
         return playerName;
     }
-
-
 
 
     /**
@@ -292,14 +287,14 @@ public class Menu {
      */
     private static boolean getPlayerRecord() {
         boolean playerRecord;
-        do{
+        do {
             // Ask the user if the player holds a record in the game
             System.out.println("Please enter whether the player holds a record in this particular game (true or false)");
             // Read the user's input
             playerRecord = scanner.hasNextBoolean();
             scanner.nextLine();
             // Repeat the process until the user enters a valid boolean value
-        }while(!playerRecord);
+        } while (!playerRecord);
         // Return the entered value
         return playerRecord;
     }
@@ -314,15 +309,14 @@ public class Menu {
     private static String getPlayerID() {
         String getPlayerID = "";
         System.out.println("Please enter a 5 digit player ID");
-        do{
+        do {
             // Read the user's input
             getPlayerID = scanner.nextLine();
             // Repeat the process until the user enters a 5 digit ID
-        }while(getPlayerID.length() != 5);
+        } while (getPlayerID.length() != 5);
         // Return the entered ID
         return getPlayerID;
     }
-
 
 
     /**
@@ -340,11 +334,10 @@ public class Menu {
             // Read the user's input
             playerRank = scanner.nextInt();
             // Repeat the process until the user enters a positive number
-        }while (playerRank == 0 || playerRank < 0);
+        } while (playerRank == 0 || playerRank < 0);
         // Return the entered rank
-        return  playerRank;
+        return playerRank;
     }
-
 
 
     /**
@@ -355,7 +348,7 @@ public class Menu {
      */
     private static void menuEnterNewRecord() {
         boolean doIT;
-        int count  = 0;
+        int count = 0;
         do {
             System.out.println("Enter information about a new game!");
             // Get the game details from the user
@@ -369,19 +362,20 @@ public class Menu {
             String playerID = getPlayerID();
             int playerRank = getPlayerRank();
             // Store the new game record
-            doIT = data.StoreNewGame(gameName, gamePlatform,  gamePlatformType, gameVersion, playerName, playerRecord, playerID, playerRank);
+            doIT = data.StoreNewGame(gameName, gamePlatform, gamePlatformType, gameVersion, playerName, playerRecord, playerID, playerRank);
             // Repeat the process until the game record is successfully stored
-            if(doIT == true){
+            if (doIT == true) {
                 System.out.println("Stored a new game");
-            } else if (doIT ==false) {
+            } else if (doIT == false) {
                 System.out.println("Could not add the game to the record due to duplication! ");
             }
             count++;
-        }while(count == 0);
+        } while (count == 0);
 
     }
 
 //sdnuahsa
+
     /**
      * This method is used to print all the game and player records.
      * uses a loop to print the header for the game records
@@ -394,11 +388,11 @@ public class Menu {
         // Print a separator line
         System.out.println(GAME_SEP);
         // Loop through each game record in the list of game records
-        for(GameAndPlayer a : data.getGameAndPlayerList()){
+        for (GameAndPlayer a : data.getGameAndPlayerList()) {
             // Print a new line for each game record
             System.out.println();
             // Print the details of the game record, including game name, platform, platform type, version, player name, player record, player ID, and player rank
-            System.out.printf(GAME_NAME_FORMAT,a.getGame().getGameName(), a.getGame().getGamePlatform(), a.getGame().getGamePlatformType(), a.getGame().getGameVersion(), a.getPlayer().getPlayerName(), a.getPlayer().isPlayerRecord(), a.getPlayer().getPlayerID(), a.getPlayer().getPlayerRank());
+            System.out.printf(GAME_NAME_FORMAT, a.getGame().getGameName(), a.getGame().getGamePlatform(), a.getGame().getGamePlatformType(), a.getGame().getGameVersion(), a.getPlayer().getPlayerName(), a.getPlayer().isPlayerRecord(), a.getPlayer().getPlayerID(), a.getPlayer().getPlayerRank());
         }
     }
 
@@ -485,13 +479,10 @@ public class Menu {
         //using the GamePlayerCountComparator (custom comparator)
         Collections.sort(games, new GamePlayerCountComparator(gamePlayerCounts));
         //printing the result
-        for (String gameName: games){
-            System.out.println("Game: " + gameName +  " , Players: " + gamePlayerCounts.get(gameName));
+        for (String gameName : games) {
+            System.out.println("Game: " + gameName + " , Players: " + gamePlayerCounts.get(gameName));
         }
     }
-
-
-
 
 
     /**
@@ -505,7 +496,7 @@ public class Menu {
      */
     private static void menuPrintTopPlayersToACertainGame() {
         //use hashset to store the game names and so it won't print the same game multiple times
-        HashSet<String>  gameNames = new HashSet<>();
+        HashSet<String> gameNames = new HashSet<>();
         //get entries from the Data class
         for (Game game : data.getGameOnlyList()) {
             gameNames.add(game.getGameName());
@@ -521,7 +512,7 @@ public class Menu {
         //create a string variable to store the user's input
         String gameName = "";
 
-            //use flag to check if input is valid
+        //use flag to check if input is valid
         boolean validInput = false;
 
         // loop until the user enters a valid input
@@ -570,13 +561,9 @@ public class Menu {
     }
 
 
-
-
     /**
      * This function allows you to search for a player and get their stats
      * */
-
-
 
 
     private static void menuSearchPlayerInfo() {
@@ -586,12 +573,11 @@ public class Menu {
         do {
             System.out.println("please enter the player name you want the stats of: ");
             selectName = scanner.nextLine();
-        }while (selectName.length() == 0);
+        } while (selectName.length() == 0);
         //boolean for counter
         boolean nameFound = false;
         //looping through playerOnlyList
-        for (GameAndPlayer a : data.getGameAndPlayerList())
-        {
+        for (GameAndPlayer a : data.getGameAndPlayerList()) {
             //casting String type to a[data.INDEX_PLAYER_NAME]
             String playerName = (String) a.getPlayer().getPlayerName();
             //checking condition
@@ -607,7 +593,7 @@ public class Menu {
             }
         }
         //if name not found
-        if (nameFound == false){
+        if (nameFound == false) {
             System.out.println("The following name does not exist");
         }
 
@@ -622,9 +608,8 @@ public class Menu {
             System.out.println("Would you like to clear all data? Yes/No ");
             selection = scanner.nextLine();
 
-        }while (!selection.equals("Yes") && !selection.equals("No"));
-        if (selection.equals("Yes"))
-        {
+        } while (!selection.equals("Yes") && !selection.equals("No"));
+        if (selection.equals("Yes")) {
             data.clearData(); //Goes to the clearData() in data.class which clears all data stored in ArrayLists/HM/HS
             System.out.println("Your data has now been cleared");
         } else {
@@ -913,9 +898,6 @@ public class Menu {
         }
 
 
-
-
-
         // prompt the user to select a certain to update
         System.out.println("What information do you want to update? Please enter a digit 1,2, or 3");
         System.out.println("1. Player name");
@@ -945,7 +927,6 @@ public class Menu {
                 System.out.println("Invalid input. Please enter 1, 2, or 3.");
             }
         }
-
 
 
         //use a switch statement to update the player's information
@@ -983,8 +964,7 @@ public class Menu {
                 break;
 
 
-
-                //for record changing true or false
+            //for record changing true or false
             case 2:
                 //create a flag for error checking
                 boolean validRecord = false;
@@ -1008,9 +988,6 @@ public class Menu {
                     }
                 }
                 break;
-
-
-
 
 
             //Rank changing, check if rank is already taken
@@ -1050,11 +1027,10 @@ public class Menu {
         }
 
 
-
-
         //if the user's choice is valid, print a message saying the player's information was updated successfully
         System.out.println("Player  information updated successfully.");
     }
+
     private static void menuSave() {
         String filename;
         File file;
@@ -1064,11 +1040,11 @@ public class Menu {
                 filename = scanner.nextLine().trim();
             } while (filename.isEmpty());
             file = new File(filename);
-        }while (!file.exists() && !file.canWrite());
+        } while (!file.exists() && !file.canWrite());
 
-        if(FileSaver.save(file, data)){
+        if (FileSaver.save(file, data)) {
             System.out.printf("Saved to file %s%n", file);
-        }else {
+        } else {
             System.err.printf("Failed to save to file %s%n", file);
         }
     }
@@ -1082,15 +1058,15 @@ public class Menu {
                 filename = scanner.nextLine().trim();
             } while (filename.isEmpty());
             file = new File(filename);
-        }while (!file.exists() || !file.canRead());
+        } while (!file.exists() || !file.canRead());
         menuLoad(file);
     }
 
-    private static void menuLoad(File file){
+    private static void menuLoad(File file) {
         Data data = FileLoader.load(file);
-        if(data == null){
+        if (data == null) {
             System.err.printf("Failed to load data from file %s%n", file);
-        }else {
+        } else {
             System.err.printf("Loaded data from file %s%n", file);
             Menu.data = data;
         }

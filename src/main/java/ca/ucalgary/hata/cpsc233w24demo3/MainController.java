@@ -33,16 +33,54 @@ import java.util.*;
 
 
 /**
-     * Load a file
-     *
-     * Johnathan Hudson
-     */
+ * Load a file
+ * <p>
+ * Johnathan Hudson
+ */
 public class MainController {
+
+    //Formating variables set as static FINAL GAME_NAME_FORMAT is used for spacing (used in gameplayer list)
+    private static final String GAME_NAME_FORMAT = "%-15s%-15s%-15s%-15s%-15s%-15s%-15s%-15s";
+    //Game Header uses GAME_NAME_FORMAT to do indentation for the Headings (used in gameplayer list)
+    private static final String GAME_HEADER = String.format(GAME_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version", "Player Name", "Player Record", "Player ID", "Player Rank");
+    //used in gameOnlyList
+    private static final String GAME_ONLY_NAME_FORMAT = "%-15s%-15s%-15s%-15s";
+    //used in gameOnlyList
+    private static final String GAME_ONLY_HEADER = String.format(GAME_ONLY_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version");
+    //used in playerOnly list
+    private static final String PLAYER_ONLY_NAME_FORMAT = "%-15s%-15s%-15s%-15s";
+    //used in playerOnly list
+    private static final String PLAYER_ONLY_HEADER = String.format(PLAYER_ONLY_NAME_FORMAT, "Player Name", "Player Record", "Player ID", "Player Rank");
+    @FXML
+    private static Label RecordLabel;
+    // creates a "---------------" based on the length of the headings of the header used in gameplayerlist
+    private static String GAME_SEP = "";
+    // creates a "---------------" based on the length of the headings of the header used in gameonlylist
+    private static String GAME_ONLY_SEP = "";
+    // creates a "---------------" based on the length of the headings of the header used in playeronlylist
+    private static String PLAYER_ONLY_SEP = "";
+
+    static {
+        for (int i = 0; i < GAME_HEADER.length(); i++) {
+            GAME_SEP += "-";
+        }
+    }
+
+    static {
+        for (int i = 0; i < GAME_ONLY_HEADER.length(); i++) {
+            GAME_ONLY_SEP += "-";
+        }
+    }
+
+    static {
+
+        for (int i = 0; i < PLAYER_ONLY_HEADER.length(); i++) {
+            PLAYER_ONLY_SEP += "-";
+        }
+    }
 
     public Button viewPlayerRankingsButton;
     public Button updatePlayerInformationButton;
-    private Data data;
-    private File loadFile;
     public Button gameAndPlayerButton;
     public Button gameOnlyButton;
     public Button playerOnlyButton;
@@ -57,91 +95,38 @@ public class MainController {
     public Label outputLabel;
     public Button addRecordButton;
     public Label displayRecords;
-
-    @FXML
-    private CheckBox consoleCheckBox;
-    @FXML
-    private static Label RecordLabel;
-    @FXML
-    private Label gameLabel;
-
-    @FXML
-    private TextField gameNameTextField;
-
-    @FXML
-    private TextField gameVersionTextField;
-
-    @FXML
-    private CheckBox pcCheckBox;
-
-    @FXML
-    private TextField playerIDTextField;
-
-    @FXML
-    private Label playerLabel;
-
-    @FXML
-    private TextField playerNameTextField;
-
-    @FXML
-    private TextField playerRankTextField;
-
-    @FXML
-    private CheckBox ps5CheckBox;
-
-    @FXML
-    private RadioButton playerRecordRadioButton;
-
-    @FXML
-    private CheckBox xboxCheckBox;
+    private Data data;
+    private File loadFile;
 
 
     ///FORMATTING VARIABLES
-
-    //Formating variables set as static FINAL GAME_NAME_FORMAT is used for spacing (used in gameplayer list)
-    private static final String GAME_NAME_FORMAT = "%-15s%-15s%-15s%-15s%-15s%-15s%-15s%-15s";
-    //Game Header uses GAME_NAME_FORMAT to do indentation for the Headings (used in gameplayer list)
-    private static final String GAME_HEADER = String.format(GAME_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version", "Player Name", "Player Record", "Player ID", "Player Rank");
-    //used in gameOnlyList
-    private static final String GAME_ONLY_NAME_FORMAT = "%-15s%-15s%-15s%-15s";
-    //used in gameOnlyList
-    private static final String GAME_ONLY_HEADER = String.format(GAME_ONLY_NAME_FORMAT, "Game Name", "Platform", "Platform type", "Version");
-    //used in playerOnly list
-    private static final String PLAYER_ONLY_NAME_FORMAT = "%-15s%-15s%-15s%-15s";
-    //used in playerOnly list
-    private static final String PLAYER_ONLY_HEADER = String.format(PLAYER_ONLY_NAME_FORMAT, "Player Name", "Player Record", "Player ID", "Player Rank");
-
-    // creates a "---------------" based on the length of the headings of the header used in gameplayerlist
-    private static String GAME_SEP = "";
-
-
-    static {
-        for (int i = 0; i < GAME_HEADER.length(); i++) {
-            GAME_SEP += "-";
-        }
-    }
-
-    // creates a "---------------" based on the length of the headings of the header used in gameonlylist
-    private static String GAME_ONLY_SEP = "";
-
-    static {
-        for (int i = 0; i < GAME_ONLY_HEADER.length(); i++) {
-            GAME_ONLY_SEP += "-";
-        }
-    }
-
-    // creates a "---------------" based on the length of the headings of the header used in playeronlylist
-    private static String PLAYER_ONLY_SEP = "";
-
-    static {
-
-        for (int i = 0; i < PLAYER_ONLY_HEADER.length(); i++) {
-            PLAYER_ONLY_SEP += "-";
-        }
-    }
+    @FXML
+    private CheckBox consoleCheckBox;
+    @FXML
+    private Label gameLabel;
+    @FXML
+    private TextField gameNameTextField;
+    @FXML
+    private TextField gameVersionTextField;
+    @FXML
+    private CheckBox pcCheckBox;
+    @FXML
+    private TextField playerIDTextField;
+    @FXML
+    private Label playerLabel;
+    @FXML
+    private TextField playerNameTextField;
+    @FXML
+    private TextField playerRankTextField;
+    @FXML
+    private CheckBox ps5CheckBox;
+    @FXML
+    private RadioButton playerRecordRadioButton;
+    @FXML
+    private CheckBox xboxCheckBox;
 
     @FXML
-    public void initialize () {
+    public void initialize() {
         data = new Data();
 
         // Add a listener to the pcCheckBox
@@ -174,7 +159,7 @@ public class MainController {
 
     /**
      * This function is takes multiple inputs from textFields, radio buttons and check boxes and stores a new record
-     * */
+     */
     @FXML
     public void addRecord() {
         try {
@@ -188,7 +173,7 @@ public class MainController {
             int playerRank = 0;
 
             // adding error checking for empty fields.
-            if(gameNameTextField.getText().isEmpty()){
+            if (gameNameTextField.getText().isEmpty()) {
                 //if the game name field is empty, display an error message
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Game name field is empty");
@@ -207,18 +192,18 @@ public class MainController {
             //if the pc checkbox is not selected and the console checkbox is not selected, display an error message
             String gamePlatform = null;
             //if the pc checkbox is selected, store the game platform as PC
-            if(pcCheckBox.isSelected() == false && consoleCheckBox.isSelected() == false){
+            if (pcCheckBox.isSelected() == false && consoleCheckBox.isSelected() == false) {
                 //if the pc checkbox is not selected and the console checkbox is not selected, display an error message
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please select at least one of the following game platform (PC or Console).");
                 return;
             }
             //if the pc checkbox is selected and the console checkbox is selected, display an error message
-            else if (pcCheckBox.isSelected() == true && consoleCheckBox.isSelected() == true){
+            else if (pcCheckBox.isSelected() == true && consoleCheckBox.isSelected() == true) {
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please select only one of the following either PC or Console");
                 return;
-            }else{
+            } else {
                 //if the pc checkbox is selected, store the game platform as PC
                 if (pcCheckBox.isSelected()) {
                     gamePlatform = "PC";
@@ -231,7 +216,7 @@ public class MainController {
             int gamePlatformType = 0;
 
             //if the game platform is console, check if the xbox checkbox is selected and the ps5 checkbox is selected
-          if(gamePlatform.equals("Console")) {
+            if (gamePlatform.equals("Console")) {
                 if (xboxCheckBox.isSelected() == false && ps5CheckBox.isSelected() == false) {
                     //if the xbox checkbox is not selected and the ps5 checkbox is not selected, display an error message
                     outputLabel.setTextFill(Color.RED);
@@ -252,11 +237,11 @@ public class MainController {
                 }
             }
             //if the game version text field is empty, display an error message
-            if(gameVersionTextField.getText().isEmpty()){
+            if (gameVersionTextField.getText().isEmpty()) {
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please enter a game version. ");
                 return;
-            }else {
+            } else {
                 try {
                     gameVersion = Double.parseDouble(gameVersionTextField.getText());
                 } catch (NumberFormatException e) {
@@ -265,29 +250,29 @@ public class MainController {
                     outputLabel.setText("Please enter a valid input for game version. ");
                 }
             }
-            if(playerNameTextField.getText().isEmpty()){
+            if (playerNameTextField.getText().isEmpty()) {
                 //if the player name field is empty, display an error message
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please enter a player name.");
                 return;
-            }else {
+            } else {
                 //if the player name field is not empty, store the player name
                 playerName = playerNameTextField.getText();
             }
             //if the player record radio button is not selected
             playerRecord = playerRecordRadioButton.isSelected();
             //if the player record radio button is not selected, display an error message
-            if(playerIDTextField.getText().isEmpty()){
+            if (playerIDTextField.getText().isEmpty()) {
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please enter a player ID.");
                 return;
                 //if the player ID field is not empty, store the player ID
-            }else if(playerIDTextField.getText().length() != 5){
+            } else if (playerIDTextField.getText().length() != 5) {
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Player ID can only be 5 digits long.");
                 return;
 
-            }else {
+            } else {
                 try {
                     //trim the player ID
                     playerID = playerIDTextField.getText().trim();
@@ -298,16 +283,16 @@ public class MainController {
                 }
             }
             //if the player rank field is empty, display an error message
-            if (playerRankTextField.getText().isEmpty()){
+            if (playerRankTextField.getText().isEmpty()) {
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Please enter the player's rank.");
                 return;
                 //if the player rank field is not empty, store the player rank
-            }else if (Integer.parseInt(playerRankTextField.getText()) <= 0){
+            } else if (Integer.parseInt(playerRankTextField.getText()) <= 0) {
                 outputLabel.setTextFill(Color.RED);
                 outputLabel.setText("Player's rank cannot be 0 or less.");
                 return;
-            }else {
+            } else {
                 try {
                     //parse the player rank so that it is an integer
                     playerRank = Integer.parseInt(playerRankTextField.getText());
@@ -335,7 +320,7 @@ public class MainController {
                 playerRecordRadioButton.setSelected(false);
                 playerIDTextField.clear();
                 playerRankTextField.clear();
-            //if the game is not stored, display an error message
+                //if the game is not stored, display an error message
             } else if (doIT == false) {
                 outputLabel.setText("Could not add the game to the record due to duplication.");
                 gameNameTextField.clear();
@@ -356,6 +341,7 @@ public class MainController {
             outputLabel.setText("One or more invalid entries");
         }
     }
+
     //this method is used disable the checkboxes when the pc checkbox is selected
     private void greyOutCheckBoxes() {
         //if the pc checkbox is selected
@@ -370,7 +356,6 @@ public class MainController {
 
         }
     }
-
 
 
     /**
@@ -405,16 +390,17 @@ public class MainController {
         }
     }
 
-        private void clearAllData() {
-            //Goes to the clearData() in data.class which clears all data stored in ArrayLists/HM/HS
-            data.clearData();
-            System.out.println("Your data has now been cleared");
-        }
+    private void clearAllData() {
+        //Goes to the clearData() in data.class which clears all data stored in ArrayLists/HM/HS
+        data.clearData();
+        System.out.println("Your data has now been cleared");
+    }
 
     /**
      * Close the application
      * creates a confirmation dialog alert to confirm if the user wants to quit the application
      * if the user clicks OK, close the application
+     *
      * @param event
      */
     @FXML
@@ -435,8 +421,6 @@ public class MainController {
     }
 
 
-
-
     @FXML
     // This method is called when the "Enable Filter" button is clicked
     public void enableVersionFilter() {
@@ -453,8 +437,6 @@ public class MainController {
         // Enable the gameVersionTextField
         gameVersionTextField.setDisable(false);
     }
-
-
 
 
     /**
@@ -511,15 +493,12 @@ public class MainController {
     }
 
 
-
-
-
     /**
-         * is an action event for the filterPlatformButton
-         * used to filter info by platform
-         * uses string builder to display the records
-         * catches exceptions and displays error messages
-         */
+     * is an action event for the filterPlatformButton
+     * used to filter info by platform
+     * uses string builder to display the records
+     * catches exceptions and displays error messages
+     */
     @FXML
     void filterPlatform(ActionEvent event) {
         try {
@@ -579,7 +558,7 @@ public class MainController {
                         }
                         if (ps5CheckBox.isSelected() && xboxCheckBox.isSelected()) {
                             //here we used a different helper function because the platformtype is actually an int
-                            filterAndDisplayResultsPlatformTypeBoth(1,2);
+                            filterAndDisplayResultsPlatformTypeBoth(1, 2);
                         }
                     }
                 }
@@ -606,7 +585,7 @@ public class MainController {
             displayRecords.setText(sb.toString());
         } else {
             outputLabel.setTextFill(Color.RED);
-            outputLabel.setText("No game found with platform console. " );
+            outputLabel.setText("No game found with platform console. ");
         }
     }
 
@@ -652,7 +631,7 @@ public class MainController {
 
 
     /**
-        * is an action event for the filterPlayerIDButton
+     * is an action event for the filterPlayerIDButton
      * used to filter info by player ID
      * uses string builder to display the records
      * catches exceptions and displays error messages
@@ -711,35 +690,34 @@ public class MainController {
     }
 
 
-
-
-
-        /**
-         * for printing both game and player data
-         * checks for exceptions and displays error messages
-         */
-        @FXML
-        void gameAndPlayer(ActionEvent event) {
-            // Try to view the records
-            try {
-                viewRecords();
-                // If successful, print a success message
-                outputLabel.setTextFill(Color.GREEN);
-                outputLabel.setText("Successfully loaded game and player data.");
-                // Catch exceptions and display error message
-            } catch (Exception e) {
-                outputLabel.setTextFill(Color.RED);
-                outputLabel.setText("Failed to load game and player data. Error: " + e.getMessage());
-            }
+    /**
+     * for printing both game and player data
+     * checks for exceptions and displays error messages
+     */
+    @FXML
+    void gameAndPlayer(ActionEvent event) {
+        // Try to view the records
+        try {
+            viewRecords();
+            // If successful, print a success message
+            outputLabel.setTextFill(Color.GREEN);
+            outputLabel.setText("Successfully loaded game and player data.");
+            // Catch exceptions and display error message
+        } catch (Exception e) {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Failed to load game and player data. Error: " + e.getMessage());
         }
+    }
+
     ///Helper methods: VIEW RECORDS
     private void viewRecords() {
-            // Get the list of game and player records from the Data class
+        // Get the list of game and player records from the Data class
         ArrayList<GameAndPlayer> gameAndPlayerList = data.getGameAndPlayerList();
         // Sort the list of game records in alphabetical order
         gameAndPlayerList.sort(new GameAndPlayerComparator());
         viewRecords(gameAndPlayerList);
     }
+
     ///Helper methods: VIEW RECORDS
     private void viewRecords(ArrayList<GameAndPlayer> gameAndPlayerList) {
         // Initialize a StringBuilder
@@ -761,27 +739,24 @@ public class MainController {
     }
 
 
-
-
-
     /**
      * for printing only game data
      * checks for exceptions and displays error messages
      */
     @FXML
-        void gameOnly(ActionEvent event) {
-            try {
-                // Try to view the games
-                viewGames();
-                // If successful, print a success message
-                outputLabel.setTextFill(Color.GREEN);
-                outputLabel.setText("Successfully loaded game data.");
-                // Catch exceptions and display error message
-            } catch (Exception e) {
-                outputLabel.setTextFill(Color.RED);
-                outputLabel.setText("Failed to load game data. Error: " + e.getMessage());
-            }
+    void gameOnly(ActionEvent event) {
+        try {
+            // Try to view the games
+            viewGames();
+            // If successful, print a success message
+            outputLabel.setTextFill(Color.GREEN);
+            outputLabel.setText("Successfully loaded game data.");
+            // Catch exceptions and display error message
+        } catch (Exception e) {
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Failed to load game data. Error: " + e.getMessage());
         }
+    }
 
     //Helper methods: VIEW GAME ONLY
     private void viewGames() {
@@ -791,6 +766,7 @@ public class MainController {
         gameOnlyList.sort(new GameComparator());
         viewGames(gameOnlyList);
     }
+
     ///Helper methods: VIEW GAME ONLY
     private void viewGames(ArrayList<Game> gameOnlyList) {
         StringBuilder sb = new StringBuilder();
@@ -812,9 +788,6 @@ public class MainController {
     }
 
 
-
-
-
     /**
      * for printing only player data
      * checks for exceptions and displays error messages
@@ -832,6 +805,7 @@ public class MainController {
             outputLabel.setText("Failed to load player data. Error: " + e.getMessage());
         }
     }
+
     ///Helper methods: VIEW PLAYER ONLY
     private void viewPlayers() {
         // Get the list of player records from the Data class
@@ -840,6 +814,7 @@ public class MainController {
         playerOnlyList.sort(new PlayerComparator());
         viewPlayers(playerOnlyList);
     }
+
     ///Helper methods: VIEW PLAYER ONLY
     private void viewPlayers(ArrayList<Player> playerOnlyList) {
         StringBuilder sb = new StringBuilder();
@@ -902,7 +877,6 @@ public class MainController {
     }
 
 
-
     /**
      * for removing player info
      * gets player name and player ID using dialog boxes
@@ -911,64 +885,64 @@ public class MainController {
      * checks for exceptions and displays error messages
      */
 
-        @FXML
-        void removePlayerInfo(ActionEvent event) {
-            //create a dialog for player name
-            TextInputDialog nameDialog = new TextInputDialog();
-            //set the title and Header of the dialog
-            nameDialog.setTitle("Remove Player");
-            nameDialog.setHeaderText("Enter the player name you want to remove:");
-            //show the dialog and wait for the user's response
-            Optional<String> nameResult = nameDialog.showAndWait();
-            //if the user did not enter anything, return
-            if (!nameResult.isPresent()) {
-                return;
-            }
-            //  get the player name
-            String name = nameResult.get();
-
-            // Create a dialog for player ID
-            TextInputDialog idDialog = new TextInputDialog();
-            // Set the title and header of the dialog
-            idDialog.setTitle("Remove Player");
-            idDialog.setHeaderText("Enter the player ID associated with player " + name + ":");
-            // Show the dialog and wait for the user's response
-            Optional<String> idResult = idDialog.showAndWait();
-            // If the user did not enter anything, return
-            if (!idResult.isPresent()) {
-                return;
-            }
-            // Get the player ID
-            String ID = idResult.get();
-
-            // Create a confirmation dialog
-            Alert confirmDialog = new Alert(Alert.AlertType.CONFIRMATION);
-            // Set the title, header text, and content text of the dialog
-            confirmDialog.setTitle("Confirmation Dialog");
-            confirmDialog.setHeaderText("Clear All Data");
-            confirmDialog.setContentText("Would you like to clear all data associated with " + name + ", player ID: " + ID + " ?");
-            // Show the dialog and wait for the user's response
-            Optional<ButtonType> confirmResult = confirmDialog.showAndWait();
-
-            // If the user confirmed
-            if (confirmResult.isPresent() && confirmResult.get() == ButtonType.OK) {
-                // Accessing data.deleteSpecificPlayer function
-                boolean isDeleted = data.deleteSpecificPlayer(name, ID);
-                // If the player is deleted successfully print a success message
-                if (isDeleted) {
-                    outputLabel.setTextFill(Color.GREEN);
-                    outputLabel.setText("Player information has been deleted");
-                } else {
-                    // If the player is not deleted print an error message
-                    outputLabel.setTextFill(Color.RED);
-                    outputLabel.setText("The player ID and player name you mentioned does not exist in the record.");
-                }
-            } else {
-                // If not confirmed a message will be printed
-                outputLabel.setTextFill(Color.RED);
-                outputLabel.setText("Data was not cleared. Returning back to main menu.");
-            }
+    @FXML
+    void removePlayerInfo(ActionEvent event) {
+        //create a dialog for player name
+        TextInputDialog nameDialog = new TextInputDialog();
+        //set the title and Header of the dialog
+        nameDialog.setTitle("Remove Player");
+        nameDialog.setHeaderText("Enter the player name you want to remove:");
+        //show the dialog and wait for the user's response
+        Optional<String> nameResult = nameDialog.showAndWait();
+        //if the user did not enter anything, return
+        if (!nameResult.isPresent()) {
+            return;
         }
+        //  get the player name
+        String name = nameResult.get();
+
+        // Create a dialog for player ID
+        TextInputDialog idDialog = new TextInputDialog();
+        // Set the title and header of the dialog
+        idDialog.setTitle("Remove Player");
+        idDialog.setHeaderText("Enter the player ID associated with player " + name + ":");
+        // Show the dialog and wait for the user's response
+        Optional<String> idResult = idDialog.showAndWait();
+        // If the user did not enter anything, return
+        if (!idResult.isPresent()) {
+            return;
+        }
+        // Get the player ID
+        String ID = idResult.get();
+
+        // Create a confirmation dialog
+        Alert confirmDialog = new Alert(Alert.AlertType.CONFIRMATION);
+        // Set the title, header text, and content text of the dialog
+        confirmDialog.setTitle("Confirmation Dialog");
+        confirmDialog.setHeaderText("Clear All Data");
+        confirmDialog.setContentText("Would you like to clear all data associated with " + name + ", player ID: " + ID + " ?");
+        // Show the dialog and wait for the user's response
+        Optional<ButtonType> confirmResult = confirmDialog.showAndWait();
+
+        // If the user confirmed
+        if (confirmResult.isPresent() && confirmResult.get() == ButtonType.OK) {
+            // Accessing data.deleteSpecificPlayer function
+            boolean isDeleted = data.deleteSpecificPlayer(name, ID);
+            // If the player is deleted successfully print a success message
+            if (isDeleted) {
+                outputLabel.setTextFill(Color.GREEN);
+                outputLabel.setText("Player information has been deleted");
+            } else {
+                // If the player is not deleted print an error message
+                outputLabel.setTextFill(Color.RED);
+                outputLabel.setText("The player ID and player name you mentioned does not exist in the record.");
+            }
+        } else {
+            // If not confirmed a message will be printed
+            outputLabel.setTextFill(Color.RED);
+            outputLabel.setText("Data was not cleared. Returning back to main menu.");
+        }
+    }
 
 
     /**
@@ -980,16 +954,16 @@ public class MainController {
     void save(ActionEvent event) {
         File saveFile = loadFile;
 
-        if(saveFile == null){
+        if (saveFile == null) {
             saveAs(event);
             return;
         }
         //print a success message if the data is saved successfully
-        if(FileSaver.save(saveFile, this.data)){
+        if (FileSaver.save(saveFile, this.data)) {
             outputLabel.setTextFill(Color.GREEN);
             outputLabel.setText("Data saved successfully to file: " + saveFile.getName());
             //print an error message if the data is not saved
-        }else {
+        } else {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Failed to save data to file: " + saveFile.getName());
         }
@@ -1000,7 +974,7 @@ public class MainController {
      * saves the data to a file
      */
     @FXML
-    void saveAs(ActionEvent event){
+    void saveAs(ActionEvent event) {
         // Create a file chooser
         FileChooser fileChooser = new FileChooser();
         // Set the title of the file chooser
@@ -1020,23 +994,22 @@ public class MainController {
             outputLabel.setText("Failed to open file chooser due to invalid folder. Please try again.");
         }
         //if the file is null, print an error message
-        if(file == null){
+        if (file == null) {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("No file selected.");
             return;
         }
         //print a success message if the data is saved successfully
-        if(FileSaver.save(file,this.data)){
+        if (FileSaver.save(file, this.data)) {
             loadFile = file;
             outputLabel.setTextFill(Color.GREEN);
             outputLabel.setText("Data saved successfully to file: " + file.getName());
             //print an error message if the data is not saved
-        }else {
+        } else {
             outputLabel.setTextFill(Color.RED);
             outputLabel.setText("Failed to save data to file: " + file.getName());
         }
     }
-
 
 
     /**
@@ -1048,71 +1021,69 @@ public class MainController {
      */
     @FXML
     void searchPlayerInfo(ActionEvent event) {
-            try {
-                // Create a dialog for player name
-                TextInputDialog playerNameDialog = new TextInputDialog();
-                // Set the title and header of the dialog
-                playerNameDialog.setTitle("Search for Player");
-                playerNameDialog.setHeaderText("Enter the player name you want to search:");
-                // Show the dialog and wait for the user's response
-                Optional<String> playerNameResult = playerNameDialog.showAndWait();
-                if (!playerNameResult.isPresent()) {
-                    return;
-                }
-                // Get the player name
-                String playerName = playerNameResult.get();
-                // Create a dialog for player ID
-                TextInputDialog playerIDDialog = new TextInputDialog();
-                // Set the title and header of the dialog
-                playerIDDialog.setTitle("Search for Player");
-                playerIDDialog.setHeaderText("Enter the player ID associated with player " + playerName + ":");
-                // Show the dialog and wait for the user's response
-                Optional<String> playerIDResult = playerIDDialog.showAndWait();
-                // If the user did not enter anything, return
-                if (!playerIDResult.isPresent()) {
-                    return;
-                }
-                // Get the player ID
-                String playerID = playerIDResult.get();
-
-                // Use flag to check if player is found
-                boolean isPlayerFound = false;
-
-                //loop through to see if any player name matches
-                for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
-                    // if player name is found
-                    if (gameAndPlayer.getPlayer().getPlayerName().equals(playerName) && gameAndPlayer.getPlayer().getPlayerID().equals(playerID)) {
-                        //put the details of the player in a string builder
-                        StringBuilder sb = new StringBuilder();
-                        // Print the header and separator
-                        sb.append(GAME_HEADER);
-                        sb.append("\n");
-                        sb.append(GAME_SEP);
-                        sb.append("\n");
-                        // Print the details attached to the player name
-                        sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
-                        sb.append("\n");
-                        displayRecords.setText(sb.toString());
-                        isPlayerFound = true;
-                        break;
-                    }
-                }
-
-                // If no player is found, print a message
-                if (!isPlayerFound) {
-                    outputLabel.setText("No player found with name " + playerName);
-                }
-                // Catch exceptions and display error message
-            } catch (Exception e) {
-                outputLabel.setText("An error occurred while searching for Player Info.");
+        try {
+            // Create a dialog for player name
+            TextInputDialog playerNameDialog = new TextInputDialog();
+            // Set the title and header of the dialog
+            playerNameDialog.setTitle("Search for Player");
+            playerNameDialog.setHeaderText("Enter the player name you want to search:");
+            // Show the dialog and wait for the user's response
+            Optional<String> playerNameResult = playerNameDialog.showAndWait();
+            if (!playerNameResult.isPresent()) {
+                return;
             }
+            // Get the player name
+            String playerName = playerNameResult.get();
+            // Create a dialog for player ID
+            TextInputDialog playerIDDialog = new TextInputDialog();
+            // Set the title and header of the dialog
+            playerIDDialog.setTitle("Search for Player");
+            playerIDDialog.setHeaderText("Enter the player ID associated with player " + playerName + ":");
+            // Show the dialog and wait for the user's response
+            Optional<String> playerIDResult = playerIDDialog.showAndWait();
+            // If the user did not enter anything, return
+            if (!playerIDResult.isPresent()) {
+                return;
+            }
+            // Get the player ID
+            String playerID = playerIDResult.get();
+
+            // Use flag to check if player is found
+            boolean isPlayerFound = false;
+
+            //loop through to see if any player name matches
+            for (GameAndPlayer gameAndPlayer : data.getGameAndPlayerList()) {
+                // if player name is found
+                if (gameAndPlayer.getPlayer().getPlayerName().equals(playerName) && gameAndPlayer.getPlayer().getPlayerID().equals(playerID)) {
+                    //put the details of the player in a string builder
+                    StringBuilder sb = new StringBuilder();
+                    // Print the header and separator
+                    sb.append(GAME_HEADER);
+                    sb.append("\n");
+                    sb.append(GAME_SEP);
+                    sb.append("\n");
+                    // Print the details attached to the player name
+                    sb.append(String.format(GAME_NAME_FORMAT, gameAndPlayer.getGame().getGameName(), gameAndPlayer.getGame().getGamePlatform(), gameAndPlayer.getGame().getGamePlatformType(), gameAndPlayer.getGame().getGameVersion(), gameAndPlayer.getPlayer().getPlayerName(), gameAndPlayer.getPlayer().isPlayerRecord(), gameAndPlayer.getPlayer().getPlayerID(), gameAndPlayer.getPlayer().getPlayerRank()));
+                    sb.append("\n");
+                    displayRecords.setText(sb.toString());
+                    isPlayerFound = true;
+                    break;
+                }
+            }
+
+            // If no player is found, print a message
+            if (!isPlayerFound) {
+                outputLabel.setText("No player found with name " + playerName);
+            }
+            // Catch exceptions and display error message
+        } catch (Exception e) {
+            outputLabel.setText("An error occurred while searching for Player Info.");
+        }
     }
 
 
-
-
     @FXML
-    void viewTopGames (ActionEvent event) {
+    void viewTopGames(ActionEvent event) {
         try {
             // Get the player counts for each game from the Data class
             HashMap<String, Integer> gamePlayerCounts = data.getGamesWithPlayerCounts();
@@ -1124,7 +1095,7 @@ public class MainController {
             // Initialize StringBuilder
             StringBuilder sb = new StringBuilder();
             // Loop through each game in the sorted list of games
-            for (String gameName: games){
+            for (String gameName : games) {
                 sb.append(String.format("Game: %s , Players: %d%n", gameName, gamePlayerCounts.get(gameName)));
             }
             // set this to a label of choice, i put it as Player Label as a placeholder
@@ -1200,7 +1171,6 @@ public class MainController {
         }
 
     }
-
 
 
     @FXML
@@ -1336,5 +1306,5 @@ public class MainController {
         // Show the dialog and wait for the user's response
         dialog.showAndWait();
     }
-    }
+}
 
