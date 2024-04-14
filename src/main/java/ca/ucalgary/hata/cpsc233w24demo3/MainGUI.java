@@ -31,7 +31,7 @@ public class MainGUI extends Application {
             }
         } else {
             System.out.println("Starting application without loading data from a file.");
-            // Initialize or reset controller to default values if necessary
+            //initialize using the initialize in controller
             cont.initialize();
         }
 
