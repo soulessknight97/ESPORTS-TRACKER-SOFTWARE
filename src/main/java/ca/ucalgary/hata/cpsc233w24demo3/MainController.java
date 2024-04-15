@@ -1242,7 +1242,7 @@ public class MainController {
         recordYes.setToggleGroup(recordToggleGroup);
         RadioButton recordNo = new RadioButton("No");
         recordNo.setToggleGroup(recordToggleGroup);
-        // Assume the player does not hold a record by default
+
         recordNo.setSelected(true);
 
         // Add the labels and fields to the grid and set their positions

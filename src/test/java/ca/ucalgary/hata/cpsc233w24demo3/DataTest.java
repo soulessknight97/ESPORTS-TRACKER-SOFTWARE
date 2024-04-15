@@ -1,18 +1,15 @@
 package ca.ucalgary.hata.cpsc233w24demo3;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-import org.junit.jupiter.api.Test;
-
-import ca.ucalgary.hata.cpsc233w24demo3.Data;
 import ca.ucalgary.hata.cpsc233w24demo3.objects.Game;
-import ca.ucalgary.hata.cpsc233w24demo3.objects.Player;
 import ca.ucalgary.hata.cpsc233w24demo3.objects.GameAndPlayer;
+import ca.ucalgary.hata.cpsc233w24demo3.objects.Player;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class DataTest {
 
@@ -246,10 +243,10 @@ class DataTest {
         data.getGameAndPlayerList().add(new GameAndPlayer(game5, player5));
         data.getGameAndPlayerList().add(new GameAndPlayer(game6, player6));
 
-        // This assumes getGameAndPlayerList actually returns a list of GameAndPlayer objects
+
         List<GameAndPlayer> actualList = data.getGameAndPlayerList();
 
-        // Expected list setup - assuming you meant to compare GameAndPlayer objects
+        // Expected list setup
         List<GameAndPlayer> expectedList = List.of(
                 new GameAndPlayer(game1, player1),
                 new GameAndPlayer(game2, player2),
